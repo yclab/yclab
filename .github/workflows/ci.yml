@@ -16,13 +16,13 @@ jobs:
         run: curl -LsSf https://astral.sh/uv/install.sh | sh
       - name: Install dependencies
         run: |
-          source ~/.cargo/env
-          ~/.cargo/bin/uv pip install --system -r requirements.txt
+          export PATH="$HOME/.cargo/bin:$PATH"
+          uv pip install --system -r requirements.txt
       - name: Build and Deploy
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config --global user.name "github-actions"
           git config --global user.email "github-actions@github.com"
-          source ~/.cargo/env
-          ~/.cargo/bin/uv run mkdocs gh-deploy --force
+          export PATH="$HOME/.cargo/bin:$PATH"
+          uv run mkdocs gh-deploy --force
