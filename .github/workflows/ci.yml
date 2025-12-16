@@ -29,4 +29,6 @@ jobs:
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           export PATH="$HOME/.cargo/bin:$PATH"
           git remote set-url origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}
-          uv run mkdocs gh-deploy --force
+          git config --global credential.helper store
+          echo "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com" > ~/.git-credentials
+          uv run mkdocs gh-deploy --force --remote-branch gh-pages
