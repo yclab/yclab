@@ -1,4 +1,5 @@
 site_name: Chang Ye Lab
+site_url: https://yech.science
 nav:
   - Home: index.md
   - Research: research.md
