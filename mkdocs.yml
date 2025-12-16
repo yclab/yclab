@@ -1,0 +1,31 @@
+site_name: Chang Ye Lab
+nav:
+  - Home: index.md
+  - Research: research.md
+  - Publications: publications.md
+  - People: people.md
+  - News: news.md
+  - Join Us: join.md
+  - Resources: resources.md
+theme:
+  name: material
+  logo: assets/logo.gif
+  custom_dir: docs/custom_theme
+  font:
+    text: Inter
+    code: 'JetBrains Mono'
+  palette:
+    primary: white
+    accent: red
+  features:
+    - navigation.tabs
+    - navigation.top
+    - navigation.tabs.integrate
+extra_css:
+  - stylesheets/extra.css
+extra_javascript:
+  - js/fix-header-attribute.js
+  - js/carousel.js
+  - js/keep-tabs-visible.js
+  - js/keep-header-visible.js
+plugins: []

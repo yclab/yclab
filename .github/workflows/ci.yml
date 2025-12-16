@@ -1,0 +1,25 @@
+name: build and deploy
+on:
+  push:
+    branches:
+      - main
+      - master
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Install uv
+        run: curl -LsSf https://astral.sh/uv/install.sh | sh
+      - name: Install dependencies
+        run: |
+          source ~/.cargo/env
+          uv pip install -r requirements.txt
+      - name: Build and Deploy
+        run: |
+          git config --global user.name "github-actions"
+          git config --global user.email "github-actions@github.com"
+          /home/runner/.cargo/bin/uv run mkdocs gh-deploy --force
