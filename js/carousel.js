@@ -38,8 +38,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function updateCarousel() {
         console.log(`Carousel script: updateCarousel called. Current index: ${currentIndex}`);
+        const slidesContainer = document.querySelector('.carousel-slides');
+        if (!slidesContainer) return;
+        
         const transformValue = `translateX(${-currentIndex * 100}%)`;
-        document.querySelector('.carousel-slides').style.transform = transformValue;
+        slidesContainer.style.transform = transformValue;
         console.log(`Carousel script: .carousel-slides transform set to: ${transformValue}`);
 
         // Update active class for slides
