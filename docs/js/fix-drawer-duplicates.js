@@ -54,7 +54,24 @@
             if (tocNav) {
                 tocNav.style.display = 'none';
                 tocNav.style.visibility = 'hidden';
+                tocNav.style.opacity = '0';
+                tocNav.style.height = '0';
+                tocNav.style.overflow = 'hidden';
             }
+            
+            // Also hide TOC list with data-md-component="toc"
+            const tocList = item.querySelector('.md-nav__list[data-md-component="toc"]');
+            if (tocList) {
+                tocList.style.display = 'none';
+                tocList.style.visibility = 'hidden';
+            }
+        });
+        
+        // Hide all TOC lists with data-md-component="toc" in drawer
+        const tocLists = drawer.querySelectorAll('.md-nav__list[data-md-component="toc"]');
+        tocLists.forEach(function(list) {
+            list.style.display = 'none';
+            list.style.visibility = 'hidden';
         });
     }
     
