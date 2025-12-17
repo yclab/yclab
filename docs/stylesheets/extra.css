@@ -763,11 +763,37 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   overflow: visible !important;
 }
 
-/* Make sure tabs dropdown items are clickable */
+/* Make sure tabs dropdown items are clickable and visible */
 .md-select__inner .md-nav__link {
   pointer-events: auto !important;
   cursor: pointer !important;
   z-index: 102 !important;
+  color: #555 !important;
+  background-color: white !important;
+}
+
+.md-select__inner .md-nav__link:hover {
+  color: var(--poly-red) !important;
+  background-color: rgba(162,0,52,0.05) !important;
+}
+
+.md-select__inner .md-nav__link--active {
+  color: var(--poly-red) !important;
+  background-color: rgba(162,0,52,0.1) !important;
+}
+
+/* Ensure dropdown menu text is always visible */
+.md-select__inner .md-nav__item {
+  color: #555 !important;
+}
+
+.md-select__inner .md-nav__item .md-ellipsis {
+  color: #555 !important;
+}
+
+.md-select__inner .md-nav__item:hover .md-ellipsis,
+.md-select__inner .md-nav__item:hover .md-nav__link {
+  color: var(--poly-red) !important;
 }
 
 /* Ensure tabs more button is clickable */
@@ -808,10 +834,23 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   display: block !important;
 }
 
+.md-nav__link {
+  color: #555 !important;
+}
+
 .md-nav__link:hover,
 .md-nav__link--active {
   color: var(--poly-red) !important;
   background-color: rgba(162,0,52,0.05) !important;
+}
+
+/* Ensure nav link text is always visible */
+.md-nav__link .md-ellipsis {
+  color: inherit !important;
+}
+
+.md-nav__item {
+  color: #555 !important;
 }
 
 /* Ensure navigation is visible in drawer */
