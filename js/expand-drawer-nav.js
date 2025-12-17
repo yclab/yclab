@@ -1,4 +1,4 @@
-// Expand all navigation items in drawer to show subdirectories
+// Expand all navigation items in drawer to show tabs and sections
 (function() {
     'use strict';
     
@@ -18,17 +18,59 @@
             toggle.checked = true;
         });
         
-        // Also ensure nested nav items are visible
-        const nestedNavs = drawer.querySelectorAll('.md-nav__item .md-nav');
+        // Ensure all primary nav items (tabs) are visible
+        const primaryNavItems = drawer.querySelectorAll('.md-nav--primary .md-nav__item');
+        primaryNavItems.forEach(function(item) {
+            item.style.display = 'block';
+            item.style.visibility = 'visible';
+            
+            // Find nested nav within this item and expand it
+            const nestedNav = item.querySelector('.md-nav:not(.md-nav--secondary)');
+            if (nestedNav) {
+                nestedNav.style.display = 'block';
+                nestedNav.style.visibility = 'visible';
+                nestedNav.style.opacity = '1';
+                
+                // Also check the toggle if it exists
+                const toggle = item.querySelector('.md-nav__toggle');
+                if (toggle && toggle.id !== '__toc') {
+                    toggle.checked = true;
+                }
+            }
+        });
+        
+        // Ensure all nested nav items (sections) are visible
+        const nestedNavs = drawer.querySelectorAll('.md-nav__item .md-nav:not(.md-nav--secondary)');
         nestedNavs.forEach(function(nav) {
-            // Skip TOC nav
-            if (nav.classList.contains('md-nav--secondary')) {
+            nav.style.display = 'block';
+            nav.style.visibility = 'visible';
+            nav.style.opacity = '1';
+            nav.style.height = 'auto';
+            nav.style.maxHeight = 'none';
+            nav.style.overflow = 'visible';
+        });
+        
+        // Expand all nested nav items recursively
+        const allNavItems = drawer.querySelectorAll('.md-nav__item');
+        allNavItems.forEach(function(item) {
+            // Skip if it's a TOC item
+            const link = item.querySelector('.md-nav__link');
+            if (link && link.getAttribute('href') && link.getAttribute('href').startsWith('#')) {
                 return;
             }
             
-            // Make sure nested nav is visible
-            nav.style.display = 'block';
-            nav.style.visibility = 'visible';
+            // Find toggle and check it
+            const toggle = item.querySelector('.md-nav__toggle');
+            if (toggle && toggle.id !== '__toc') {
+                toggle.checked = true;
+            }
+            
+            // Make nested nav visible
+            const nestedNav = item.querySelector('.md-nav:not(.md-nav--secondary)');
+            if (nestedNav) {
+                nestedNav.style.display = 'block';
+                nestedNav.style.visibility = 'visible';
+            }
         });
     }
     
