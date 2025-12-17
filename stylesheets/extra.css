@@ -772,13 +772,8 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
 }
 
 /* Hide TOC (Table of Contents) in drawer to prevent duplicates */
+/* Hide all secondary nav (TOC) in drawer */
 .md-drawer .md-nav--secondary {
-  display: none !important;
-  visibility: hidden !important;
-}
-
-/* Hide any nav in drawer that is not primary nav (TOC nav) */
-.md-drawer .md-nav:not(.md-nav--primary) {
   display: none !important;
   visibility: hidden !important;
 }
@@ -788,9 +783,28 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   display: none !important;
 }
 
-/* Hide parent items of TOC links */
+/* Hide parent nav items that contain TOC links */
 .md-drawer .md-nav__item:has(.md-nav__link[href^="#"]) {
   display: none !important;
+}
+
+/* Hide the entire TOC section within active nav items in drawer */
+.md-drawer .md-nav__item--active .md-nav--secondary {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Hide TOC list and items in drawer */
+.md-drawer .md-nav--secondary .md-nav__list,
+.md-drawer .md-nav--secondary .md-nav__item {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Hide TOC title in drawer */
+.md-drawer .md-nav--secondary .md-nav__title {
+  display: none !important;
+  visibility: hidden !important;
 }
 
 /* Hide duplicate page title in drawer */

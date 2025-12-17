@@ -6,11 +6,12 @@
         const drawer = document.querySelector('.md-drawer');
         if (!drawer) return;
         
-        // Hide secondary nav (TOC) in drawer
-        const secondaryNav = drawer.querySelector('.md-nav--secondary');
-        if (secondaryNav) {
-            secondaryNav.style.display = 'none';
-        }
+        // Hide all secondary nav (TOC) in drawer - multiple selectors to be thorough
+        const secondaryNavs = drawer.querySelectorAll('.md-nav--secondary');
+        secondaryNavs.forEach(function(nav) {
+            nav.style.display = 'none';
+            nav.style.visibility = 'hidden';
+        });
         
         // Hide any nav items that link to anchors (TOC items)
         const tocLinks = drawer.querySelectorAll('.md-nav__link[href^="#"]');
@@ -18,7 +19,10 @@
             const item = link.closest('.md-nav__item');
             if (item) {
                 item.style.display = 'none';
+                item.style.visibility = 'hidden';
             }
+            link.style.display = 'none';
+            link.style.visibility = 'hidden';
         });
         
         // Hide nav sections that contain TOC (check for "Table of contents" title)
@@ -31,7 +35,25 @@
                     titleText.includes('contents') ||
                     titleText.includes('toc')) {
                     nav.style.display = 'none';
+                    nav.style.visibility = 'hidden';
                 }
+            }
+            
+            // Also check if nav contains TOC items
+            const hasTOCLinks = nav.querySelectorAll('.md-nav__link[href^="#"]').length > 0;
+            if (hasTOCLinks && nav.classList.contains('md-nav--secondary')) {
+                nav.style.display = 'none';
+                nav.style.visibility = 'hidden';
+            }
+        });
+        
+        // Hide TOC within active nav items
+        const activeNavItems = drawer.querySelectorAll('.md-nav__item--active');
+        activeNavItems.forEach(function(item) {
+            const tocNav = item.querySelector('.md-nav--secondary');
+            if (tocNav) {
+                tocNav.style.display = 'none';
+                tocNav.style.visibility = 'hidden';
             }
         });
     }
