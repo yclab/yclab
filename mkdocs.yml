@@ -32,4 +32,5 @@ extra_javascript:
   - js/carousel.js
   - js/keep-tabs-visible.js
   - js/keep-header-visible.js
+  - js/fix-drawer-duplicates.js
 plugins: []
