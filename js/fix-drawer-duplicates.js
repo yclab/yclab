@@ -63,6 +63,12 @@
         const navItems = navList.querySelectorAll('.md-nav__item');
         if (navItems.length === 0) return;
         
+        // Ensure all nav items are visible first
+        navItems.forEach(function(item) {
+            item.style.setProperty('display', 'block', 'important');
+            item.style.setProperty('visibility', 'visible', 'important');
+        });
+        
         // Get the first nav item
         const firstItem = navItems[0];
         const firstLink = firstItem.querySelector('.md-nav__link:not([for])');
@@ -73,6 +79,14 @@
         const firstItemText = firstLink.textContent.trim();
         const firstItemHref = firstLink.getAttribute('href');
         
+        // Normalize hrefs for comparison (remove trailing slashes)
+        const normalizeHref = function(href) {
+            if (!href) return '';
+            return href.replace(/\/$/, '') || '.';
+        };
+        
+        const firstHrefNormalized = normalizeHref(firstItemHref);
+        
         // Check if this page also appears later in the nav list (duplicate)
         let isDuplicate = false;
         for (let i = 1; i < navItems.length; i++) {
@@ -81,19 +95,26 @@
             if (otherLink) {
                 const otherText = otherLink.textContent.trim();
                 const otherHref = otherLink.getAttribute('href');
+                const otherHrefNormalized = normalizeHref(otherHref);
                 
-                // If same text or same href, it's a duplicate
-                if (otherText === firstItemText || otherHref === firstItemHref) {
+                // If same text AND same href (normalized), it's a duplicate
+                // Only hide if both text and href match exactly
+                if (otherText === firstItemText && otherHrefNormalized === firstHrefNormalized) {
                     isDuplicate = true;
                     break;
                 }
             }
         }
         
-        // If it's a duplicate, hide the first item
-        if (isDuplicate) {
+        // Only hide if it's truly a duplicate (same text AND same href)
+        // Don't hide if it's just the active page showing at the top
+        if (isDuplicate && firstItemText !== 'Home') {
             firstItem.style.setProperty('display', 'none', 'important');
             firstItem.style.setProperty('visibility', 'hidden', 'important');
+        } else {
+            // Ensure first item is visible
+            firstItem.style.setProperty('display', 'block', 'important');
+            firstItem.style.setProperty('visibility', 'visible', 'important');
         }
     }
     
