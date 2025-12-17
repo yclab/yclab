@@ -399,6 +399,17 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   order: -1 !important;
 }
 
+/* Ensure menu button is always on the left on mobile */
+@media screen and (max-width: 76.1875em) {
+  .md-header__button[for="__drawer"],
+  .md-header__button[aria-label="Open navigation"] {
+    order: -1 !important;
+    margin-left: 0 !important;
+    margin-right: 0.5rem !important;
+    flex-shrink: 0 !important;
+  }
+}
+
 .md-header__button {
   color: #555 !important;
   display: flex !important;
@@ -640,7 +651,7 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
 /* Fix drawer/overlay styling for mobile menu */
 .md-drawer {
   background-color: white !important;
-  z-index: 5 !important;
+  z-index: 200 !important;
 }
 
 .md-drawer__inner {
@@ -653,7 +664,7 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   visibility: hidden !important;
   opacity: 0 !important;
   pointer-events: none !important;
-  z-index: 3 !important;
+  z-index: 199 !important;
   background-color: rgba(0, 0, 0, 0.54) !important;
   position: fixed !important;
   top: 0 !important;
@@ -1369,6 +1380,19 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   z-index: 1;
 }
 
+/* Ensure main content doesn't cover mobile drawer */
+@media screen and (max-width: 76.1875em) {
+  .md-main,
+  .md-main__inner,
+  .md-content,
+  .hero-carousel,
+  .hero-overlay-content,
+  .page-sections {
+    z-index: 1 !important;
+    position: relative !important;
+  }
+}
+
 /* Ensure container doesn't clip tabs and allows sticky positioning */
 /* Note: overflow settings are defined at the top of the file */
 .md-container {
@@ -1495,6 +1519,7 @@ html[data-md-state="hidden"] .md-tabs {
     padding: 0 1rem !important;
     gap: 0.5rem !important;
     justify-content: flex-start !important;
+    align-items: center !important;
   }
   /* Ensure menu button is on the left, then logo, then title */
   .md-header__button[for="__drawer"],
@@ -1502,6 +1527,9 @@ html[data-md-state="hidden"] .md-tabs {
     display: flex !important;
     order: -1 !important;
     margin-right: 0.5rem !important;
+    margin-left: 0 !important;
+    position: relative !important;
+    z-index: 201 !important;
   }
   .md-logo {
     order: 0 !important;
