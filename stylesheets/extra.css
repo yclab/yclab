@@ -84,7 +84,8 @@ p {
     letter-spacing: -0.02em;
     margin-bottom: 1.5rem;
     /* Add scroll offset to prevent header from遮挡ing when clicking TOC links */
-    scroll-margin-top: calc(var(--header-height) + 4rem);
+    scroll-margin-top: calc(var(--header-height) + 5rem) !important;
+    scroll-padding-top: calc(var(--header-height) + 5rem) !important;
 }
 
 .md-main h2 { 
@@ -95,7 +96,8 @@ p {
     letter-spacing: -0.015em;
     margin-bottom: 1.25rem;
     /* Add scroll offset to prevent header from遮挡ing when clicking TOC links */
-    scroll-margin-top: calc(var(--header-height) + 4rem);
+    scroll-margin-top: calc(var(--header-height) + 5rem) !important;
+    scroll-padding-top: calc(var(--header-height) + 5rem) !important;
 }
 
 .md-main h3 { 
@@ -106,7 +108,8 @@ p {
     letter-spacing: -0.01em;
     margin-bottom: 1rem;
     /* Add scroll offset to prevent header from遮挡ing when clicking TOC links */
-    scroll-margin-top: calc(var(--header-height) + 4rem);
+    scroll-margin-top: calc(var(--header-height) + 5rem) !important;
+    scroll-padding-top: calc(var(--header-height) + 5rem) !important;
 }
 
 .md-main h4 {
@@ -117,7 +120,8 @@ p {
     letter-spacing: -0.01em;
     margin-bottom: 0.875rem;
     /* Add scroll offset to prevent header from遮挡ing when clicking TOC links */
-    scroll-margin-top: calc(var(--header-height) + 4rem);
+    scroll-margin-top: calc(var(--header-height) + 5rem) !important;
+    scroll-padding-top: calc(var(--header-height) + 5rem) !important;
 }
 
 /* Add scroll offset for all anchor targets */
@@ -133,16 +137,26 @@ p {
 .md-typeset h4[id],
 .md-typeset h5[id],
 .md-typeset h6[id] {
-    scroll-margin-top: calc(var(--header-height) + 4rem) !important;
+    scroll-margin-top: calc(var(--header-height) + 5rem) !important;
+    scroll-padding-top: calc(var(--header-height) + 5rem) !important;
 }
 
-/* On desktop with tabs, add extra offset for tabs height */
+/* Set scroll-padding on html/body for all anchor links */
+html {
+    scroll-padding-top: calc(var(--header-height) + 5rem) !important;
+}
+
 @media screen and (min-width: 76.1875em) {
+    html {
+        scroll-padding-top: calc(var(--header-height) + 6rem) !important;
+    }
+    
     .md-main h1,
     .md-main h2,
     .md-main h3,
     .md-main h4 {
-        scroll-margin-top: calc(var(--header-height) + 5rem) !important;
+        scroll-margin-top: calc(var(--header-height) + 6rem) !important;
+        scroll-padding-top: calc(var(--header-height) + 6rem) !important;
     }
     
     .md-content h1[id],
@@ -157,7 +171,8 @@ p {
     .md-typeset h4[id],
     .md-typeset h5[id],
     .md-typeset h6[id] {
-        scroll-margin-top: calc(var(--header-height) + 5rem) !important;
+        scroll-margin-top: calc(var(--header-height) + 6rem) !important;
+        scroll-padding-top: calc(var(--header-height) + 6rem) !important;
     }
 }
 a {
