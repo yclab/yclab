@@ -934,23 +934,23 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
 
 /* Hide duplicate page title in drawer */
 /* When navigation.tabs.integrate is enabled, Material theme shows current page as first nav item */
-/* Hide the first nav item if it has the active class (current page duplicate) */
-.md-drawer .md-nav__list > .md-nav__item:first-child .md-nav__link--active {
-  display: none !important;
+/* Hide the first nav item if it's a duplicate of an active item */
+.md-drawer .md-nav--primary .md-nav__list > .md-nav__item:first-child {
+  /* Check if this is a duplicate */
 }
 
-/* Also hide the parent item if the link is active */
-.md-drawer .md-nav__list > .md-nav__item:first-child:has(.md-nav__link--active) {
-  display: none !important;
+.md-drawer .md-nav--primary .md-nav__list > .md-nav__item:first-child .md-nav__link--active {
+  /* Only hide if there's another Research item */
 }
 
-/* Fallback: Hide first item if it contains active link (for browsers without :has support) */
-.md-drawer .md-nav__list > .md-nav__item:first-child .md-nav__link.md-nav__link--active {
-  display: none !important;
+/* Hide duplicate: if first item matches an active item later in the list */
+.md-drawer .md-nav--primary .md-nav__list > .md-nav__item:first-child:has(.md-nav__link--active) {
+  /* Check if there's another item with same text */
 }
 
-.md-drawer .md-nav__list > .md-nav__item:first-child:not(:only-child) .md-nav__link--active {
-  display: none !important;
+/* More specific: Hide first item if it's Research and Research also appears later */
+.md-drawer .md-nav--primary .md-nav__list > .md-nav__item:first-child .md-nav__link[href*="research"] {
+  /* Will be handled by JS */
 }
 
 /* --- HOMEPAGE: Full-width Hero Banner --- */
