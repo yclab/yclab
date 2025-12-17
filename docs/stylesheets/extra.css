@@ -1068,26 +1068,18 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   opacity: 1 !important;
 }
 
-/* Hide duplicate page title in drawer */
-/* When navigation.tabs.integrate is enabled, Material theme shows current page as first nav item */
-/* Hide the first nav item if it's a duplicate of an active item */
+/* Ensure first nav item in drawer is visible */
 .md-drawer .md-nav--primary .md-nav__list > .md-nav__item:first-child {
-  /* Check if this is a duplicate */
+  display: block !important;
+  visibility: visible !important;
 }
 
-.md-drawer .md-nav--primary .md-nav__list > .md-nav__item:first-child .md-nav__link--active {
-  /* Only hide if there's another Research item */
+.md-drawer .md-nav--primary .md-nav__list > .md-nav__item:first-child .md-nav__link {
+  display: block !important;
+  visibility: visible !important;
 }
 
-/* Hide duplicate: if first item matches an active item later in the list */
-.md-drawer .md-nav--primary .md-nav__list > .md-nav__item:first-child:has(.md-nav__link--active) {
-  /* Check if there's another item with same text */
-}
-
-/* More specific: Hide first item if it's Research and Research also appears later */
-.md-drawer .md-nav--primary .md-nav__list > .md-nav__item:first-child .md-nav__link[href*="research"] {
-  /* Will be handled by JS */
-}
+/* Don't hide first item - let JavaScript handle duplicate detection */
 
 /* --- HOMEPAGE: Full-width Hero Banner --- */
 .hero-banner {
