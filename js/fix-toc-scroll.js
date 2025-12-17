@@ -16,11 +16,12 @@
             e.preventDefault();
             
             // Calculate offset: header height + tabs height (if visible) + small padding
+            // Ensure section title appears right below header/tabs
             const header = document.querySelector('.md-header');
             const tabs = document.querySelector('.md-tabs');
             const headerHeight = header ? header.offsetHeight : 72; // 4.5rem = 72px
-            const tabsHeight = tabs && window.innerWidth >= 1219 ? tabs.offsetHeight : 0; // tabs visible on desktop (about 48px)
-            const extraPadding = 16; // Small padding to ensure title is visible below header
+            const tabsHeight = tabs && window.innerWidth >= 1219 ? tabs.offsetHeight : 0; // tabs visible on desktop (about 56px)
+            const extraPadding = 8; // Minimal padding to ensure title is visible
             
             const offset = headerHeight + tabsHeight + extraPadding;
             const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - offset;
@@ -58,7 +59,7 @@
                     const tabs = document.querySelector('.md-tabs');
                     const headerHeight = header ? header.offsetHeight : 72;
                     const tabsHeight = tabs && window.innerWidth >= 1219 ? tabs.offsetHeight : 0;
-                    const extraPadding = 16; // Small padding to ensure title is visible below header
+                    const extraPadding = 8; // Minimal padding to ensure title is visible
                     
                     const offset = headerHeight + tabsHeight + extraPadding;
                     const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - offset;

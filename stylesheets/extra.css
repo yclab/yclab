@@ -178,17 +178,18 @@ html {
 }
 
 /* Desktop: header + tabs */
+/* Header: 4.5rem (72px) + Tabs: ~3.5rem (56px) = 8rem (128px) */
 @media screen and (min-width: 76.1875em) {
     html {
-        scroll-padding-top: 8rem !important;
+        scroll-padding-top: 8.5rem !important; /* 136px: header + tabs + small gap */
     }
     
     .md-main h1,
     .md-main h2,
     .md-main h3,
     .md-main h4 {
-        scroll-margin-top: 8rem !important;
-        scroll-padding-top: 8rem !important;
+        scroll-margin-top: 8.5rem !important;
+        scroll-padding-top: 8.5rem !important;
     }
     
     .md-content h1[id],
@@ -203,8 +204,8 @@ html {
     .md-typeset h4[id],
     .md-typeset h5[id],
     .md-typeset h6[id] {
-        scroll-margin-top: 8rem !important;
-        scroll-padding-top: 8rem !important;
+        scroll-margin-top: 8.5rem !important;
+        scroll-padding-top: 8.5rem !important;
     }
 }
 a {
