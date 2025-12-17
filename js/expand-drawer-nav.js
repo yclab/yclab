@@ -45,20 +45,31 @@
             nav.style.overflow = 'visible';
         });
         
-        // Ensure TOC (sections) are visible for active items
+        // Ensure TOC (sections) are visible for active items and force expansion
         const activeItems = drawer.querySelectorAll('.md-nav__item--active');
         activeItems.forEach(function(item) {
             const tocNav = item.querySelector('.md-nav--secondary');
             if (tocNav) {
-                tocNav.style.display = 'block';
-                tocNav.style.visibility = 'visible';
-                tocNav.style.opacity = '1';
+                tocNav.style.setProperty('display', 'block', 'important');
+                tocNav.style.setProperty('visibility', 'visible', 'important');
+                tocNav.style.setProperty('opacity', '1', 'important');
+                tocNav.style.setProperty('height', 'auto', 'important');
+                tocNav.style.setProperty('max-height', 'none', 'important');
+                tocNav.style.setProperty('overflow', 'visible', 'important');
             }
             
             // Check TOC toggle to expand sections
             const tocToggle = item.querySelector('input#__toc');
             if (tocToggle) {
                 tocToggle.checked = true;
+            }
+            
+            // Also ensure TOC list is visible
+            const tocList = item.querySelector('.md-nav__list[data-md-component="toc"]');
+            if (tocList) {
+                tocList.style.setProperty('display', 'block', 'important');
+                tocList.style.setProperty('visibility', 'visible', 'important');
+                tocList.style.setProperty('opacity', '1', 'important');
             }
         });
         

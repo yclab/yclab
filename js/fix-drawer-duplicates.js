@@ -65,29 +65,35 @@
         
         // Get the first nav item
         const firstItem = navItems[0];
-        const firstLink = firstItem.querySelector('.md-nav__link');
+        const firstLink = firstItem.querySelector('.md-nav__link:not([for])');
         
         if (!firstLink) return;
         
-        // Check if first item is active (current page)
-        if (firstLink.classList.contains('md-nav__link--active')) {
-            // Check if this page also appears in the main nav list
-            const firstItemText = firstLink.textContent.trim();
-            let isDuplicate = false;
-            
-            // Check other nav items to see if they have the same text
-            for (let i = 1; i < navItems.length; i++) {
-                const otherLink = navItems[i].querySelector('.md-nav__link');
-                if (otherLink && otherLink.textContent.trim() === firstItemText) {
+        // Get the text and href of first item
+        const firstItemText = firstLink.textContent.trim();
+        const firstItemHref = firstLink.getAttribute('href');
+        
+        // Check if this page also appears later in the nav list (duplicate)
+        let isDuplicate = false;
+        for (let i = 1; i < navItems.length; i++) {
+            const otherItem = navItems[i];
+            const otherLink = otherItem.querySelector('.md-nav__link:not([for])');
+            if (otherLink) {
+                const otherText = otherLink.textContent.trim();
+                const otherHref = otherLink.getAttribute('href');
+                
+                // If same text or same href, it's a duplicate
+                if (otherText === firstItemText || otherHref === firstItemHref) {
                     isDuplicate = true;
                     break;
                 }
             }
-            
-            // If it's a duplicate, hide the first item
-            if (isDuplicate) {
-                firstItem.style.display = 'none';
-            }
+        }
+        
+        // If it's a duplicate, hide the first item
+        if (isDuplicate) {
+            firstItem.style.setProperty('display', 'none', 'important');
+            firstItem.style.setProperty('visibility', 'hidden', 'important');
         }
     }
     
@@ -139,7 +145,7 @@
         const childObserver = new MutationObserver(function(mutations) {
             if (drawer.getAttribute('data-md-state') === 'open') {
                 removeDuplicateNavItems();
-                hideTOCInDrawer();
+                ensureTOCVisible();
             }
         });
         
