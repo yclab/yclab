@@ -925,6 +925,8 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   will-change: transform;
   /* Ensure slides container spans full width */
   min-width: 100%;
+  /* Ensure flex container doesn't wrap */
+  flex-wrap: nowrap;
 }
 
 .carousel-slide {
@@ -944,6 +946,9 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   box-sizing: border-box;
   /* Ensure slide doesn't overflow */
   overflow: hidden;
+  /* Ensure slide takes exactly 100% of container width */
+  flex-shrink: 0;
+  flex-grow: 0;
 }
 
 .carousel-slide::before {

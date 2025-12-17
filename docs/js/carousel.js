@@ -44,13 +44,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const transformValue = `translateX(${-currentIndex * 100}%)`;
         slidesContainer.style.transform = transformValue;
         console.log(`Carousel script: .carousel-slides transform set to: ${transformValue}`);
-        
-        // Ensure slides container width is correct
-        const slideCount = slides.length;
-        if (slideCount > 0) {
-            slidesContainer.style.width = `${slideCount * 100}%`;
-            console.log(`Carousel script: Set slides container width to ${slideCount * 100}%`);
-        }
 
         // Update active class for slides
         slides.forEach((slide, index) => {
