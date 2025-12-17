@@ -771,6 +771,21 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   visibility: visible !important;
 }
 
+/* Hide duplicate page title in drawer when it matches nav items */
+.md-drawer .md-nav__title:first-child {
+  display: none !important;
+}
+
+/* Hide duplicate nav items that match the current page */
+.md-drawer .md-nav__item .md-nav__link--active {
+  /* Keep active link visible but ensure no duplicates */
+}
+
+/* Hide the page title section in drawer if it duplicates nav */
+.md-drawer .md-nav__title + .md-nav__list .md-nav__item:first-child .md-nav__link[href*="#"] {
+  display: none !important;
+}
+
 /* --- HOMEPAGE: Full-width Hero Banner --- */
 .hero-banner {
   width: 100vw;
