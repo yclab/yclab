@@ -112,18 +112,18 @@
                     if (drawer.getAttribute('data-md-state') === 'open') {
                         // Run immediately and then again after delays
                         removeDuplicateNavItems();
-                        hideTOCInDrawer();
+                        ensureTOCVisible();
                         setTimeout(function() {
                             removeDuplicateNavItems();
-                            hideTOCInDrawer();
+                            ensureTOCVisible();
                         }, 50);
                         setTimeout(function() {
                             removeDuplicateNavItems();
-                            hideTOCInDrawer();
+                            ensureTOCVisible();
                         }, 200);
                         setTimeout(function() {
                             removeDuplicateNavItems();
-                            hideTOCInDrawer();
+                            ensureTOCVisible();
                         }, 500);
                     }
                 }
