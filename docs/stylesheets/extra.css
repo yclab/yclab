@@ -822,8 +822,7 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   height: 60vh;
   min-height: 400px;
   overflow: hidden; /* Hide overflow from slides */
-  display: flex; /* Use flexbox for centering overlay content */
-  align-items: center;
+  display: block; /* Changed from flex to block */
   background-color: transparent; /* Transparent fallback */
 }
 
@@ -896,18 +895,24 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   width: 100%; /* Ensure it takes full width */
   transition: transform 0.5s ease-in-out;
   position: relative;
+  margin: 0;
+  padding: 0;
 }
 
 .carousel-slide {
   flex-shrink: 0; /* Prevent slides from shrinking */
   flex-basis: 100%; /* Ensure each slide takes 100% width of the container */
+  min-width: 100%; /* Ensure minimum width */
   width: 100%;
   height: 100%;
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
   color: white;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
   position: relative;
+  margin: 0;
+  padding: 0;
 }
 
 .carousel-slide::before {
