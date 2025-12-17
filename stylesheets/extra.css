@@ -845,6 +845,8 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   overflow: hidden; /* Hide overflow from slides */
   display: block; /* Changed from flex to block */
   background-color: transparent; /* Transparent fallback */
+  /* Ensure carousel doesn't get clipped */
+  box-sizing: border-box;
 }
 
 .hero-overlay-content {
