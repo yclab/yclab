@@ -38,9 +38,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function updateCarousel() {
         console.log(`Carousel script: updateCarousel called. Current index: ${currentIndex}`);
+        const slidesContainer = document.querySelector('.carousel-slides');
+        if (!slidesContainer) return;
+        
         const transformValue = `translateX(${-currentIndex * 100}%)`;
-        document.querySelector('.carousel-slides').style.transform = transformValue;
+        slidesContainer.style.transform = transformValue;
         console.log(`Carousel script: .carousel-slides transform set to: ${transformValue}`);
+        
+        // Ensure slides container width is correct
+        const slideCount = slides.length;
+        if (slideCount > 0) {
+            slidesContainer.style.width = `${slideCount * 100}%`;
+            console.log(`Carousel script: Set slides container width to ${slideCount * 100}%`);
+        }
 
         // Update active class for slides
         slides.forEach((slide, index) => {
