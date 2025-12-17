@@ -1031,18 +1031,16 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   background-color: rgba(162,0,52,0.1) !important;
 }
 
-/* Ensure first nav item in drawer is visible */
-.md-drawer .md-nav--primary .md-nav__list > .md-nav__item:first-child {
+/* Ensure all nav items in drawer are visible */
+.md-drawer .md-nav--primary .md-nav__list > .md-nav__item {
   display: block !important;
   visibility: visible !important;
 }
 
-.md-drawer .md-nav--primary .md-nav__list > .md-nav__item:first-child .md-nav__link {
+.md-drawer .md-nav--primary .md-nav__list > .md-nav__item .md-nav__link {
   display: block !important;
   visibility: visible !important;
 }
-
-/* Don't hide first item - let JavaScript handle duplicate detection */
 
 /* --- HOMEPAGE: Full-width Hero Banner --- */
 .hero-banner {
