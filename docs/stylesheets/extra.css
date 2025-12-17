@@ -771,6 +771,68 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   visibility: visible !important;
 }
 
+/* Ensure drawer nav items can expand/collapse */
+.md-drawer .md-nav__item {
+  position: relative !important;
+}
+
+.md-drawer .md-nav__toggle {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  cursor: pointer !important;
+}
+
+.md-drawer .md-nav__toggle:checked ~ .md-nav {
+  display: block !important;
+  visibility: visible !important;
+}
+
+.md-drawer .md-nav__toggle:checked ~ .md-nav__link {
+  display: block !important;
+}
+
+/* Ensure nested nav items are visible when expanded */
+.md-drawer .md-nav__item .md-nav:not(.md-nav--secondary) {
+  display: none !important;
+}
+
+.md-drawer .md-nav__item .md-nav__toggle:checked ~ .md-nav:not(.md-nav--secondary),
+.md-drawer .md-nav__item .md-nav__toggle:checked + .md-nav__link ~ .md-nav:not(.md-nav--secondary),
+.md-drawer .md-nav__item .md-nav__toggle:checked ~ label ~ .md-nav:not(.md-nav--secondary) {
+  display: block !important;
+  visibility: visible !important;
+}
+
+/* Ensure nested nav items are visible when parent is active */
+.md-drawer .md-nav__item--active .md-nav:not(.md-nav--secondary) {
+  display: block !important;
+  visibility: visible !important;
+}
+
+/* Ensure nav items with children show toggle icon */
+.md-drawer .md-nav__item--nested .md-nav__link {
+  padding-right: 3rem !important;
+}
+
+.md-drawer .md-nav__item--nested .md-nav__link::after {
+  content: '';
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 4px solid currentColor;
+  transition: transform 0.2s ease;
+}
+
+.md-drawer .md-nav__item--nested .md-nav__toggle:checked ~ .md-nav__link::after {
+  transform: translateY(-50%) rotate(180deg);
+}
+
 /* Hide TOC (Table of Contents) in drawer to prevent duplicates */
 /* Use very specific selectors with high specificity to override Material theme */
 
