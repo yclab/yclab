@@ -772,37 +772,98 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
 }
 
 /* Hide TOC (Table of Contents) in drawer to prevent duplicates */
+/* Use very specific selectors with high specificity to override Material theme */
+
 /* Hide all secondary nav (TOC) in drawer */
-.md-drawer .md-nav--secondary {
+.md-drawer .md-nav--secondary,
+.md-drawer nav.md-nav--secondary,
+.md-drawer .md-nav.md-nav--secondary,
+.md-drawer .md-sidebar .md-nav--secondary,
+.md-drawer .md-sidebar__inner .md-nav--secondary {
   display: none !important;
   visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  position: absolute !important;
+  left: -9999px !important;
 }
 
 /* Hide TOC nav items in drawer (items that link to page anchors) */
-.md-drawer .md-nav__item .md-nav__link[href^="#"] {
+.md-drawer .md-nav__item .md-nav__link[href^="#"],
+.md-drawer .md-nav__link[href^="#"],
+.md-drawer a.md-nav__link[href^="#"] {
   display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
 }
 
 /* Hide parent nav items that contain TOC links */
-.md-drawer .md-nav__item:has(.md-nav__link[href^="#"]) {
+.md-drawer .md-nav__item:has(.md-nav__link[href^="#"]),
+.md-drawer .md-nav__item:has(a[href^="#"]) {
   display: none !important;
 }
 
-/* Hide the entire TOC section within active nav items in drawer */
-.md-drawer .md-nav__item--active .md-nav--secondary {
+/* Hide the entire TOC section within active nav items in drawer - CRITICAL */
+.md-drawer .md-nav__item--active .md-nav--secondary,
+.md-drawer .md-nav__item--active nav.md-nav--secondary,
+.md-drawer .md-nav__item--active .md-nav.md-nav--secondary,
+.md-drawer .md-nav__item.md-nav__item--active > .md-nav--secondary,
+.md-drawer li.md-nav__item--active > nav.md-nav--secondary {
   display: none !important;
   visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  position: absolute !important;
+  left: -9999px !important;
 }
 
 /* Hide TOC list and items in drawer */
 .md-drawer .md-nav--secondary .md-nav__list,
-.md-drawer .md-nav--secondary .md-nav__item {
+.md-drawer .md-nav--secondary .md-nav__item,
+.md-drawer .md-nav--secondary .md-nav__link,
+.md-drawer nav.md-nav--secondary .md-nav__list,
+.md-drawer nav.md-nav--secondary .md-nav__item,
+.md-drawer nav.md-nav--secondary .md-nav__link {
   display: none !important;
   visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
 }
 
 /* Hide TOC title in drawer */
-.md-drawer .md-nav--secondary .md-nav__title {
+.md-drawer .md-nav--secondary .md-nav__title,
+.md-drawer .md-nav__title:has(+ .md-nav__list[data-md-component="toc"]),
+.md-drawer nav.md-nav--secondary .md-nav__title {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Hide any nav item that contains TOC data attribute */
+.md-drawer .md-nav__list[data-md-component="toc"],
+.md-drawer ul.md-nav__list[data-md-component="toc"],
+.md-drawer .md-nav__item .md-nav__list[data-md-component="toc"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Hide TOC toggle checkbox and label in drawer */
+.md-drawer .md-nav__toggle[for="__toc"],
+.md-drawer label[for="__toc"],
+.md-drawer input#__toc {
   display: none !important;
   visibility: hidden !important;
 }
