@@ -839,6 +839,13 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   animation: fadeIn 1s ease-in-out;
 }
 
+/* On mobile, ensure hero content doesn't cover drawer */
+@media screen and (max-width: 76.1875em) {
+  .hero-overlay-content {
+    z-index: 2 !important;
+  }
+}
+
 .hero-overlay-content h1 {
   font-size: 5rem;
   font-weight: 900;
@@ -1387,9 +1394,30 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   .md-content,
   .hero-carousel,
   .hero-overlay-content,
+  .hero-overlay-content h1,
+  .hero-overlay-content h3,
   .page-sections {
     z-index: 1 !important;
     position: relative !important;
+  }
+  
+  /* Ensure hero carousel and overlay don't cover drawer */
+  .hero-carousel {
+    z-index: 1 !important;
+  }
+  
+  .hero-overlay-content {
+    z-index: 2 !important;
+  }
+  
+  .carousel-slides,
+  .carousel-slide {
+    z-index: 1 !important;
+  }
+  
+  .carousel-control,
+  .carousel-dots {
+    z-index: 3 !important;
   }
 }
 
