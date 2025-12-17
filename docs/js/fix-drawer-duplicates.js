@@ -139,7 +139,7 @@
         const childObserver = new MutationObserver(function(mutations) {
             if (drawer.getAttribute('data-md-state') === 'open') {
                 removeDuplicateNavItems();
-                hideTOCInDrawer();
+                ensureTOCVisible();
             }
         });
         

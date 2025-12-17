@@ -913,9 +913,23 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   visibility: visible !important;
 }
 
-.md-drawer input#__toc:checked ~ .md-nav--secondary {
+/* TOC should be expanded by default */
+.md-drawer input#__toc:checked ~ .md-nav--secondary,
+.md-drawer .md-nav__item--active input#__toc ~ .md-nav--secondary,
+.md-drawer .md-nav__item--active .md-nav--secondary {
   display: block !important;
   visibility: visible !important;
+  opacity: 1 !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* Force TOC to be visible for active items */
+.md-drawer .md-nav__item--active .md-nav--secondary {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
 }
 
 /* Hide duplicate page title in drawer */
