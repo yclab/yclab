@@ -83,6 +83,8 @@ p {
     line-height: 1.2;
     letter-spacing: -0.02em;
     margin-bottom: 1.5rem;
+    /* Add scroll offset to prevent header from遮挡ing when clicking TOC links */
+    scroll-margin-top: calc(var(--header-height) + 3rem);
 }
 
 .md-main h2 { 
@@ -92,6 +94,8 @@ p {
     line-height: 1.3;
     letter-spacing: -0.015em;
     margin-bottom: 1.25rem;
+    /* Add scroll offset to prevent header from遮挡ing when clicking TOC links */
+    scroll-margin-top: calc(var(--header-height) + 2rem);
 }
 
 .md-main h3 { 
@@ -101,6 +105,8 @@ p {
     line-height: 1.4;
     letter-spacing: -0.01em;
     margin-bottom: 1rem;
+    /* Add scroll offset to prevent header from遮挡ing when clicking TOC links */
+    scroll-margin-top: calc(var(--header-height) + 1.5rem);
 }
 
 .md-main h4 {
@@ -110,6 +116,49 @@ p {
     line-height: 1.5;
     letter-spacing: -0.01em;
     margin-bottom: 0.875rem;
+    /* Add scroll offset to prevent header from遮挡ing when clicking TOC links */
+    scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+/* Add scroll offset for all anchor targets */
+.md-content h1[id],
+.md-content h2[id],
+.md-content h3[id],
+.md-content h4[id],
+.md-content h5[id],
+.md-content h6[id],
+.md-typeset h1[id],
+.md-typeset h2[id],
+.md-typeset h3[id],
+.md-typeset h4[id],
+.md-typeset h5[id],
+.md-typeset h6[id] {
+    scroll-margin-top: calc(var(--header-height) + 2rem);
+}
+
+/* On desktop with tabs, add extra offset */
+@media screen and (min-width: 76.1875em) {
+    .md-main h1,
+    .md-main h2,
+    .md-main h3,
+    .md-main h4 {
+        scroll-margin-top: calc(var(--header-height) + 3rem);
+    }
+    
+    .md-content h1[id],
+    .md-content h2[id],
+    .md-content h3[id],
+    .md-content h4[id],
+    .md-content h5[id],
+    .md-content h6[id],
+    .md-typeset h1[id],
+    .md-typeset h2[id],
+    .md-typeset h3[id],
+    .md-typeset h4[id],
+    .md-typeset h5[id],
+    .md-typeset h6[id] {
+        scroll-margin-top: calc(var(--header-height) + 3rem);
+    }
 }
 a {
     color: var(--poly-red);
