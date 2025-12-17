@@ -771,6 +771,34 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   visibility: visible !important;
 }
 
+/* Hide TOC (Table of Contents) in drawer to prevent duplicates */
+.md-drawer .md-nav--secondary,
+.md-drawer .md-nav[data-md-level="1"]:not(.md-nav--primary) {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Hide TOC title in drawer */
+.md-drawer .md-nav__title:contains("Table of contents"),
+.md-drawer .md-nav__title:contains("Contents") {
+  display: none !important;
+}
+
+/* More specific: Hide any nav in drawer that contains TOC items */
+.md-drawer .md-nav__list .md-nav__item .md-nav__link[href^="#"] {
+  /* Hide anchor links (TOC items) in drawer */
+  display: none !important;
+}
+
+.md-drawer .md-nav__item .md-nav__link[href^="#"] {
+  display: none !important;
+}
+
+/* Hide TOC nav items in drawer (items that link to page anchors) */
+.md-drawer .md-nav__list .md-nav__item:has(.md-nav__link[href^="#"]) {
+  display: none !important;
+}
+
 /* Hide duplicate page title in drawer */
 /* When navigation.tabs.integrate is enabled, Material theme shows current page as first nav item */
 /* Hide the first nav item if it has the active class (current page duplicate) */
@@ -935,9 +963,9 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   height: 100%;
   min-width: 100%;
   max-width: 100%;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
   color: white;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
   position: relative;
@@ -949,6 +977,8 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   /* Ensure slide takes exactly 100% of container width */
   flex-shrink: 0;
   flex-grow: 0;
+  /* Ensure background image covers entire slide */
+  display: block;
 }
 
 .carousel-slide::before {
