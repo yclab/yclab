@@ -34,4 +34,5 @@ extra_javascript:
   - js/keep-header-visible.js
   - js/fix-drawer-duplicates.js
   - js/expand-drawer-nav.js
+  - js/fix-toc-scroll.js
 plugins: []
