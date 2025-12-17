@@ -894,9 +894,12 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   height: 100%;
   width: 100%; /* Ensure it takes full width */
   transition: transform 0.5s ease-in-out;
-  position: relative;
+  position: absolute;
+  top: 0;
+  left: 0;
   margin: 0;
   padding: 0;
+  will-change: transform;
 }
 
 .carousel-slide {
@@ -913,6 +916,7 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   position: relative;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 .carousel-slide::before {
