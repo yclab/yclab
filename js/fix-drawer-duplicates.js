@@ -1,109 +1,61 @@
-// Fix duplicate nav items in drawer menu and hide TOC
+// Fix duplicate nav items in drawer menu and ensure TOC (sections) are visible
 (function() {
     'use strict';
     
-    function hideTOCInDrawer() {
+    function ensureTOCVisible() {
         const drawer = document.querySelector('.md-drawer');
         if (!drawer) return;
         
-        // Hide all secondary nav (TOC) in drawer - multiple selectors to be thorough
-        const secondaryNavs = drawer.querySelectorAll('.md-nav--secondary');
-        secondaryNavs.forEach(function(nav) {
-            nav.style.setProperty('display', 'none', 'important');
-            nav.style.setProperty('visibility', 'hidden', 'important');
-            nav.style.setProperty('opacity', '0', 'important');
-            nav.style.setProperty('height', '0', 'important');
-            nav.style.setProperty('max-height', '0', 'important');
-            nav.style.setProperty('overflow', 'hidden', 'important');
-            nav.style.setProperty('position', 'absolute', 'important');
-            nav.style.setProperty('left', '-9999px', 'important');
-        });
-        
-        // Hide any nav items that link to anchors (TOC items)
-        const tocLinks = drawer.querySelectorAll('.md-nav__link[href^="#"]');
-        tocLinks.forEach(function(link) {
-            const item = link.closest('.md-nav__item');
-            if (item) {
-                item.style.setProperty('display', 'none', 'important');
-                item.style.setProperty('visibility', 'hidden', 'important');
-            }
-            link.style.setProperty('display', 'none', 'important');
-            link.style.setProperty('visibility', 'hidden', 'important');
-        });
-        
-        // Hide nav sections that contain TOC (check for "Table of contents" title)
-        const navSections = drawer.querySelectorAll('.md-nav');
-        navSections.forEach(function(nav) {
-            const title = nav.querySelector('.md-nav__title');
-            if (title) {
-                const titleText = title.textContent.trim().toLowerCase();
-                if (titleText.includes('table of contents') || 
-                    titleText.includes('contents') ||
-                    titleText.includes('toc')) {
-                    nav.style.setProperty('display', 'none', 'important');
-                    nav.style.setProperty('visibility', 'hidden', 'important');
-                }
-            }
-            
-            // Also check if nav contains TOC items
-            const hasTOCLinks = nav.querySelectorAll('.md-nav__link[href^="#"]').length > 0;
-            if (hasTOCLinks && nav.classList.contains('md-nav--secondary')) {
-                nav.style.setProperty('display', 'none', 'important');
-                nav.style.setProperty('visibility', 'hidden', 'important');
-            }
-        });
-        
-        // Hide TOC within active nav items - CRITICAL
+        // Ensure TOC is visible for active nav items (to show page sections as subdirectories)
         const activeNavItems = drawer.querySelectorAll('.md-nav__item--active');
         activeNavItems.forEach(function(item) {
             const tocNav = item.querySelector('.md-nav--secondary');
             if (tocNav) {
-                tocNav.style.setProperty('display', 'none', 'important');
-                tocNav.style.setProperty('visibility', 'hidden', 'important');
-                tocNav.style.setProperty('opacity', '0', 'important');
-                tocNav.style.setProperty('height', '0', 'important');
-                tocNav.style.setProperty('max-height', '0', 'important');
-                tocNav.style.setProperty('overflow', 'hidden', 'important');
-                tocNav.style.setProperty('position', 'absolute', 'important');
-                tocNav.style.setProperty('left', '-9999px', 'important');
+                tocNav.style.setProperty('display', 'block', 'important');
+                tocNav.style.setProperty('visibility', 'visible', 'important');
+                tocNav.style.setProperty('opacity', '1', 'important');
+                tocNav.style.setProperty('height', 'auto', 'important');
+                tocNav.style.setProperty('max-height', 'none', 'important');
+                tocNav.style.setProperty('overflow', 'visible', 'important');
+                tocNav.style.setProperty('position', 'relative', 'important');
+                tocNav.style.setProperty('left', 'auto', 'important');
             }
             
-            // Also hide TOC list with data-md-component="toc"
+            // Ensure TOC list is visible
             const tocList = item.querySelector('.md-nav__list[data-md-component="toc"]');
             if (tocList) {
-                tocList.style.setProperty('display', 'none', 'important');
-                tocList.style.setProperty('visibility', 'hidden', 'important');
+                tocList.style.setProperty('display', 'block', 'important');
+                tocList.style.setProperty('visibility', 'visible', 'important');
+                tocList.style.setProperty('opacity', '1', 'important');
+                tocList.style.setProperty('height', 'auto', 'important');
+                tocList.style.setProperty('max-height', 'none', 'important');
+                tocList.style.setProperty('overflow', 'visible', 'important');
+            }
+            
+            // Ensure TOC toggle is checked to expand sections
+            const tocToggle = item.querySelector('input#__toc');
+            if (tocToggle) {
+                tocToggle.checked = true;
             }
         });
         
-        // Hide all TOC lists with data-md-component="toc" in drawer
-        const tocLists = drawer.querySelectorAll('.md-nav__list[data-md-component="toc"]');
-        tocLists.forEach(function(list) {
-            list.style.setProperty('display', 'none', 'important');
-            list.style.setProperty('visibility', 'hidden', 'important');
-            list.style.setProperty('opacity', '0', 'important');
-            list.style.setProperty('height', '0', 'important');
-            list.style.setProperty('max-height', '0', 'important');
-            list.style.setProperty('overflow', 'hidden', 'important');
+        // Ensure TOC links (sections) are visible
+        const tocLinks = drawer.querySelectorAll('.md-nav__item--active .md-nav--secondary .md-nav__link[href^="#"]');
+        tocLinks.forEach(function(link) {
+            link.style.setProperty('display', 'block', 'important');
+            link.style.setProperty('visibility', 'visible', 'important');
+            link.style.setProperty('opacity', '1', 'important');
+            link.style.setProperty('height', 'auto', 'important');
+            link.style.setProperty('overflow', 'visible', 'important');
         });
-        
-        // Hide TOC toggle checkbox and label
-        const tocToggle = drawer.querySelector('input#__toc');
-        if (tocToggle) {
-            tocToggle.style.setProperty('display', 'none', 'important');
-        }
-        const tocLabel = drawer.querySelector('label[for="__toc"]');
-        if (tocLabel) {
-            tocLabel.style.setProperty('display', 'none', 'important');
-        }
     }
     
     function removeDuplicateNavItems() {
         const drawer = document.querySelector('.md-drawer');
         if (!drawer) return;
         
-        // Hide TOC first
-        hideTOCInDrawer();
+        // Ensure TOC is visible for sections
+        ensureTOCVisible();
         
         const navList = drawer.querySelector('.md-nav--primary .md-nav__list');
         if (!navList) return;
@@ -143,11 +95,11 @@
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', function() {
             removeDuplicateNavItems();
-            hideTOCInDrawer();
+            ensureTOCVisible();
         });
     } else {
         removeDuplicateNavItems();
-        hideTOCInDrawer();
+        ensureTOCVisible();
     }
     
     // Also run when drawer opens and continuously monitor
@@ -160,18 +112,18 @@
                     if (drawer.getAttribute('data-md-state') === 'open') {
                         // Run immediately and then again after delays
                         removeDuplicateNavItems();
-                        hideTOCInDrawer();
+                        ensureTOCVisible();
                         setTimeout(function() {
                             removeDuplicateNavItems();
-                            hideTOCInDrawer();
+                            ensureTOCVisible();
                         }, 50);
                         setTimeout(function() {
                             removeDuplicateNavItems();
-                            hideTOCInDrawer();
+                            ensureTOCVisible();
                         }, 200);
                         setTimeout(function() {
                             removeDuplicateNavItems();
-                            hideTOCInDrawer();
+                            ensureTOCVisible();
                         }, 500);
                     }
                 }
@@ -203,15 +155,15 @@
                 if (this.checked) {
                     setTimeout(function() {
                         removeDuplicateNavItems();
-                        hideTOCInDrawer();
+                        ensureTOCVisible();
                     }, 50);
                     setTimeout(function() {
                         removeDuplicateNavItems();
-                        hideTOCInDrawer();
+                        ensureTOCVisible();
                     }, 200);
                     setTimeout(function() {
                         removeDuplicateNavItems();
-                        hideTOCInDrawer();
+                        ensureTOCVisible();
                     }, 500);
                 }
             });

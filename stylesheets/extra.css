@@ -854,101 +854,68 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   transform: translateY(-50%) rotate(180deg);
 }
 
-/* Hide TOC (Table of Contents) in drawer to prevent duplicates */
-/* Use very specific selectors with high specificity to override Material theme */
+/* Show TOC (Table of Contents) in drawer as subdirectories for page sections */
+/* TOC should be visible in drawer to show page sections as subdirectories */
 
-/* Hide all secondary nav (TOC) in drawer */
-.md-drawer .md-nav--secondary,
-.md-drawer nav.md-nav--secondary,
-.md-drawer .md-nav.md-nav--secondary,
-.md-drawer .md-sidebar .md-nav--secondary,
-.md-drawer .md-sidebar__inner .md-nav--secondary {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  height: 0 !important;
-  max-height: 0 !important;
-  overflow: hidden !important;
-  position: absolute !important;
-  left: -9999px !important;
+/* Ensure TOC is visible in drawer for active nav items */
+.md-drawer .md-nav__item--active .md-nav--secondary {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  position: relative !important;
+  left: auto !important;
 }
 
-/* Hide TOC nav items in drawer (items that link to page anchors) */
-.md-drawer .md-nav__item .md-nav__link[href^="#"],
-.md-drawer .md-nav__link[href^="#"],
-.md-drawer a.md-nav__link[href^="#"] {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  height: 0 !important;
-  overflow: hidden !important;
+/* Ensure TOC nav items (sections) are visible in drawer */
+.md-drawer .md-nav__item--active .md-nav--secondary .md-nav__item,
+.md-drawer .md-nav__item--active .md-nav--secondary .md-nav__link {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  height: auto !important;
+  overflow: visible !important;
 }
 
-/* Hide parent nav items that contain TOC links */
-.md-drawer .md-nav__item:has(.md-nav__link[href^="#"]),
-.md-drawer .md-nav__item:has(a[href^="#"]) {
-  display: none !important;
+/* Ensure TOC list is visible */
+.md-drawer .md-nav__item--active .md-nav__list[data-md-component="toc"] {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
 }
 
-/* Hide the entire TOC section within active nav items in drawer - CRITICAL */
-.md-drawer .md-nav__item--active .md-nav--secondary,
-.md-drawer .md-nav__item--active nav.md-nav--secondary,
-.md-drawer .md-nav__item--active .md-nav.md-nav--secondary,
-.md-drawer .md-nav__item.md-nav__item--active > .md-nav--secondary,
-.md-drawer li.md-nav__item--active > nav.md-nav--secondary {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  height: 0 !important;
-  max-height: 0 !important;
-  overflow: hidden !important;
-  position: absolute !important;
-  left: -9999px !important;
+/* Style TOC items in drawer */
+.md-drawer .md-nav--secondary .md-nav__link {
+  padding-left: 2rem !important;
+  font-size: 0.9rem !important;
+  color: #666 !important;
 }
 
-/* Hide TOC list and items in drawer */
-.md-drawer .md-nav--secondary .md-nav__list,
-.md-drawer .md-nav--secondary .md-nav__item,
-.md-drawer .md-nav--secondary .md-nav__link,
-.md-drawer nav.md-nav--secondary .md-nav__list,
-.md-drawer nav.md-nav--secondary .md-nav__item,
-.md-drawer nav.md-nav--secondary .md-nav__link {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  height: 0 !important;
-  overflow: hidden !important;
+.md-drawer .md-nav--secondary .md-nav__link:hover {
+  color: var(--poly-red) !important;
+  background-color: rgba(162,0,52,0.05) !important;
 }
 
-/* Hide TOC title in drawer */
-.md-drawer .md-nav--secondary .md-nav__title,
-.md-drawer .md-nav__title:has(+ .md-nav__list[data-md-component="toc"]),
-.md-drawer nav.md-nav--secondary .md-nav__title {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  height: 0 !important;
-  overflow: hidden !important;
+.md-drawer .md-nav--secondary .md-nav__link--active {
+  color: var(--poly-red) !important;
+  background-color: rgba(162,0,52,0.1) !important;
 }
 
-/* Hide any nav item that contains TOC data attribute */
-.md-drawer .md-nav__list[data-md-component="toc"],
-.md-drawer ul.md-nav__list[data-md-component="toc"],
-.md-drawer .md-nav__item .md-nav__list[data-md-component="toc"] {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  height: 0 !important;
-  max-height: 0 !important;
-  overflow: hidden !important;
-}
-
-/* Hide TOC toggle checkbox and label in drawer */
+/* Ensure TOC toggle is visible and functional */
 .md-drawer .md-nav__toggle[for="__toc"],
-.md-drawer label[for="__toc"],
-.md-drawer input#__toc {
-  display: none !important;
-  visibility: hidden !important;
+.md-drawer label[for="__toc"] {
+  display: block !important;
+  visibility: visible !important;
+}
+
+.md-drawer input#__toc:checked ~ .md-nav--secondary {
+  display: block !important;
+  visibility: visible !important;
 }
 
 /* Hide duplicate page title in drawer */
