@@ -15,13 +15,14 @@
         if (targetElement) {
             e.preventDefault();
             
-            // Calculate offset: header height + tabs height (if visible) + small padding
+            // Calculate offset: header height + tabs height (if visible) + padding
             // Ensure section title appears right below header/tabs
             const header = document.querySelector('.md-header');
             const tabs = document.querySelector('.md-tabs');
             const headerHeight = header ? header.offsetHeight : 72; // 4.5rem = 72px
-            const tabsHeight = tabs && window.innerWidth >= 1219 ? tabs.offsetHeight : 0; // tabs visible on desktop (about 56px)
-            const extraPadding = 8; // Minimal padding to ensure title is visible
+            const isDesktop = window.innerWidth >= 1219; // Material theme breakpoint
+            const tabsHeight = tabs && isDesktop ? tabs.offsetHeight : 0; // tabs visible on desktop (~56px)
+            const extraPadding = isDesktop ? 8 : 16; // Padding to ensure title is visible
             
             const offset = headerHeight + tabsHeight + extraPadding;
             const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - offset;
@@ -58,8 +59,9 @@
                     const header = document.querySelector('.md-header');
                     const tabs = document.querySelector('.md-tabs');
                     const headerHeight = header ? header.offsetHeight : 72;
-                    const tabsHeight = tabs && window.innerWidth >= 1219 ? tabs.offsetHeight : 0;
-                    const extraPadding = 8; // Minimal padding to ensure title is visible
+                    const isDesktop = window.innerWidth >= 1219;
+                    const tabsHeight = tabs && isDesktop ? tabs.offsetHeight : 0;
+                    const extraPadding = isDesktop ? 8 : 16;
                     
                     const offset = headerHeight + tabsHeight + extraPadding;
                     const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - offset;
