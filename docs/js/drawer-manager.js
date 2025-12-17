@@ -82,6 +82,7 @@
     
     /**
      * Remove duplicate nav items (when navigation.tabs.integrate creates duplicates)
+     * Strategy: Find all duplicates, keep the last one (usually the active/current page), hide others
      */
     function removeDuplicateNavItems() {
         const drawer = document.querySelector(DRAWER_SELECTOR);
@@ -90,7 +91,7 @@
         const navList = drawer.querySelector('.md-nav--primary .md-nav__list');
         if (!navList) return;
         
-        const navItems = navList.querySelectorAll('.md-nav__item');
+        const navItems = Array.from(navList.querySelectorAll('.md-nav__item'));
         if (navItems.length === 0) return;
         
         // Ensure all nav items are visible first
@@ -99,48 +100,73 @@
             item.style.setProperty('visibility', 'visible', 'important');
         });
         
-        // Check first item for duplicates
-        const firstItem = navItems[0];
-        const firstLink = firstItem.querySelector('.md-nav__link:not([for])');
-        if (!firstLink) return;
-        
-        const firstItemText = firstLink.textContent.trim();
-        const firstItemHref = firstLink.getAttribute('href');
-        
         // Normalize hrefs for comparison
         const normalizeHref = function(href) {
             if (!href) return '';
+            // Remove trailing slash and normalize
             return href.replace(/\/$/, '') || '.';
         };
         
-        const firstHrefNormalized = normalizeHref(firstItemHref);
+        // Build a map of items by their normalized href and text
+        const itemMap = new Map();
         
-        // Check for duplicates
-        let isDuplicate = false;
-        for (let i = 1; i < navItems.length; i++) {
-            const otherItem = navItems[i];
-            const otherLink = otherItem.querySelector('.md-nav__link:not([for])');
-            if (otherLink) {
-                const otherText = otherLink.textContent.trim();
-                const otherHref = otherLink.getAttribute('href');
-                const otherHrefNormalized = normalizeHref(otherHref);
-                
-                // Only hide if both text AND href match exactly
-                if (otherText === firstItemText && otherHrefNormalized === firstHrefNormalized) {
-                    isDuplicate = true;
-                    break;
-                }
+        navItems.forEach(function(item, index) {
+            const link = item.querySelector('.md-nav__link:not([for])');
+            if (!link) return;
+            
+            const text = link.textContent.trim();
+            const href = link.getAttribute('href');
+            const normalizedHref = normalizeHref(href);
+            const key = text + '|' + normalizedHref;
+            
+            // Skip TOC toggle labels and other non-navigation links
+            if (!href || href.startsWith('#')) return;
+            
+            if (!itemMap.has(key)) {
+                itemMap.set(key, []);
             }
-        }
+            itemMap.get(key).push({
+                item: item,
+                index: index,
+                text: text,
+                href: normalizedHref,
+                isActive: item.classList.contains('md-nav__item--active')
+            });
+        });
         
-        // Only hide if truly duplicate (and not Home)
-        if (isDuplicate && firstItemText !== 'Home') {
-            firstItem.style.setProperty('display', 'none', 'important');
-            firstItem.style.setProperty('visibility', 'hidden', 'important');
-        } else {
-            firstItem.style.setProperty('display', 'block', 'important');
-            firstItem.style.setProperty('visibility', 'visible', 'important');
-        }
+        // For each group of duplicates, keep the last one (or active one), hide others
+        itemMap.forEach(function(group) {
+            if (group.length <= 1) return; // No duplicates
+            
+            // Sort: active items first, then by index (last = higher priority)
+            group.sort(function(a, b) {
+                if (a.isActive && !b.isActive) return -1;
+                if (!a.isActive && b.isActive) return 1;
+                return b.index - a.index; // Keep the last one
+            });
+            
+            // Keep the first item in sorted array (highest priority)
+            const keepItem = group[0].item;
+            const keepText = group[0].text;
+            
+            // Hide all others, but never hide "Home"
+            for (let i = 1; i < group.length; i++) {
+                const hideItem = group[i].item;
+                const hideText = group[i].text;
+                
+                // Never hide "Home" page
+                if (hideText === 'Home' || hideText === '首页') {
+                    continue;
+                }
+                
+                hideItem.style.setProperty('display', 'none', 'important');
+                hideItem.style.setProperty('visibility', 'hidden', 'important');
+            }
+            
+            // Ensure the kept item is visible
+            keepItem.style.setProperty('display', 'block', 'important');
+            keepItem.style.setProperty('visibility', 'visible', 'important');
+        });
     }
     
     /**
