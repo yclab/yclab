@@ -9,12 +9,7 @@
         // Find all nav toggles in drawer and check them to expand
         const navToggles = drawer.querySelectorAll('.md-nav__toggle');
         navToggles.forEach(function(toggle) {
-            // Skip TOC toggle
-            if (toggle.id === '__toc' || toggle.getAttribute('for') === '__toc') {
-                return;
-            }
-            
-            // Check the toggle to expand the nav item
+            // Check ALL toggles including TOC toggle to expand sections
             toggle.checked = true;
         });
         
@@ -39,8 +34,8 @@
             }
         });
         
-        // Ensure all nested nav items (sections) are visible
-        const nestedNavs = drawer.querySelectorAll('.md-nav__item .md-nav:not(.md-nav--secondary)');
+        // Ensure all nested nav items (sections) are visible, including TOC
+        const nestedNavs = drawer.querySelectorAll('.md-nav__item .md-nav');
         nestedNavs.forEach(function(nav) {
             nav.style.display = 'block';
             nav.style.visibility = 'visible';
@@ -50,23 +45,34 @@
             nav.style.overflow = 'visible';
         });
         
+        // Ensure TOC (sections) are visible for active items
+        const activeItems = drawer.querySelectorAll('.md-nav__item--active');
+        activeItems.forEach(function(item) {
+            const tocNav = item.querySelector('.md-nav--secondary');
+            if (tocNav) {
+                tocNav.style.display = 'block';
+                tocNav.style.visibility = 'visible';
+                tocNav.style.opacity = '1';
+            }
+            
+            // Check TOC toggle to expand sections
+            const tocToggle = item.querySelector('input#__toc');
+            if (tocToggle) {
+                tocToggle.checked = true;
+            }
+        });
+        
         // Expand all nested nav items recursively
         const allNavItems = drawer.querySelectorAll('.md-nav__item');
         allNavItems.forEach(function(item) {
-            // Skip if it's a TOC item
-            const link = item.querySelector('.md-nav__link');
-            if (link && link.getAttribute('href') && link.getAttribute('href').startsWith('#')) {
-                return;
-            }
-            
-            // Find toggle and check it
+            // Find toggle and check it (including TOC toggle)
             const toggle = item.querySelector('.md-nav__toggle');
-            if (toggle && toggle.id !== '__toc') {
+            if (toggle) {
                 toggle.checked = true;
             }
             
-            // Make nested nav visible
-            const nestedNav = item.querySelector('.md-nav:not(.md-nav--secondary)');
+            // Make nested nav visible (including TOC)
+            const nestedNav = item.querySelector('.md-nav');
             if (nestedNav) {
                 nestedNav.style.display = 'block';
                 nestedNav.style.visibility = 'visible';
