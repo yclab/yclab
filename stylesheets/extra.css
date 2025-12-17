@@ -1042,17 +1042,47 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   background-color: rgba(162,0,52,0.1) !important;
 }
 
-/* Ensure TOC toggle is visible and functional */
-.md-drawer .md-nav__toggle[for="__toc"],
+/* Ensure TOC toggle checkbox and label are visible */
+.md-drawer input#__toc {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
 .md-drawer label[for="__toc"] {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.md-drawer .md-nav__toggle[for="__toc"] {
   display: block !important;
   visibility: visible !important;
 }
 
-/* TOC should be expanded by default */
-.md-drawer input#__toc:checked ~ .md-nav--secondary,
-.md-drawer .md-nav__item--active input#__toc ~ .md-nav--secondary,
-.md-drawer .md-nav__item--active .md-nav--secondary {
+/* TOC should be expanded by default - force visibility */
+.md-drawer .md-nav__item--active .md-nav--secondary,
+.md-drawer .md-nav__item--active nav.md-nav--secondary {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  position: relative !important;
+  left: auto !important;
+}
+
+/* Ensure TOC title is visible */
+.md-drawer .md-nav--secondary .md-nav__title {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Ensure TOC list and items are visible */
+.md-drawer .md-nav--secondary .md-nav__list,
+.md-drawer .md-nav--secondary .md-nav__list[data-md-component="toc"] {
   display: block !important;
   visibility: visible !important;
   opacity: 1 !important;
@@ -1061,11 +1091,14 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   overflow: visible !important;
 }
 
-/* Force TOC to be visible for active items */
-.md-drawer .md-nav__item--active .md-nav--secondary {
+/* Ensure TOC links (sections) are visible */
+.md-drawer .md-nav--secondary .md-nav__item,
+.md-drawer .md-nav--secondary .md-nav__link {
   display: block !important;
   visibility: visible !important;
   opacity: 1 !important;
+  height: auto !important;
+  overflow: visible !important;
 }
 
 /* Ensure first nav item in drawer is visible */
