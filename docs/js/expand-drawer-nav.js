@@ -9,12 +9,7 @@
         // Find all nav toggles in drawer and check them to expand
         const navToggles = drawer.querySelectorAll('.md-nav__toggle');
         navToggles.forEach(function(toggle) {
-            // Skip TOC toggle
-            if (toggle.id === '__toc' || toggle.getAttribute('for') === '__toc') {
-                return;
-            }
-            
-            // Check the toggle to expand the nav item
+            // Check ALL toggles including TOC toggle to expand sections
             toggle.checked = true;
         });
         
