@@ -771,19 +771,21 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   visibility: visible !important;
 }
 
-/* Hide duplicate page title in drawer when it matches nav items */
-.md-drawer .md-nav__title:first-child {
+/* Hide duplicate page title in drawer */
+/* When navigation.tabs.integrate is enabled, Material theme may show current page as first nav item */
+/* Hide the first nav item if it's the current page (duplicate) */
+.md-drawer .md-nav__list > .md-nav__item:first-child .md-nav__link--active {
+  /* This is the current page - check if it's a duplicate */
+}
+
+/* Hide duplicate: first nav item that matches current page */
+.md-drawer .md-nav__list > .md-nav__item:first-child:has(.md-nav__link--active) {
   display: none !important;
 }
 
-/* Hide duplicate nav items that match the current page */
-.md-drawer .md-nav__item .md-nav__link--active {
-  /* Keep active link visible but ensure no duplicates */
-}
-
-/* Hide the page title section in drawer if it duplicates nav */
-.md-drawer .md-nav__title + .md-nav__list .md-nav__item:first-child .md-nav__link[href*="#"] {
-  display: none !important;
+/* Alternative approach: Hide first item if it has same text as an active tab */
+.md-drawer .md-nav__list > .md-nav__item:first-child .md-nav__link {
+  /* Will be hidden if it's a duplicate */
 }
 
 /* --- HOMEPAGE: Full-width Hero Banner --- */
