@@ -6,77 +6,27 @@
     const TOC_TOGGLE_ID = '__toc';
     
     /**
-     * Ensure TOC is visible and expanded for active nav items
+     * Hide TOC in drawer to avoid duplicates
      */
-    function ensureTOCVisible() {
+    function hideTOCInDrawer() {
         const drawer = document.querySelector(DRAWER_SELECTOR);
         if (!drawer) return;
         
-        const activeItems = drawer.querySelectorAll('.md-nav__item--active');
-        activeItems.forEach(function(item) {
-            // TOC toggle checkbox
-            const tocToggle = item.querySelector('input#' + TOC_TOGGLE_ID);
-            if (tocToggle) {
-                tocToggle.style.setProperty('display', 'block', 'important');
-                tocToggle.style.setProperty('visibility', 'visible', 'important');
-                tocToggle.style.setProperty('opacity', '1', 'important');
-                tocToggle.checked = true; // Auto-expand TOC
-            }
-            
-            // TOC toggle label
-            const tocLabel = item.querySelector('label[for="' + TOC_TOGGLE_ID + '"]');
-            if (tocLabel) {
-                tocLabel.style.setProperty('display', 'block', 'important');
-                tocLabel.style.setProperty('visibility', 'visible', 'important');
-                tocLabel.style.setProperty('opacity', '1', 'important');
-            }
-            
-            // TOC navigation container
-            const tocNav = item.querySelector('.md-nav--secondary');
-            if (tocNav) {
-                tocNav.style.setProperty('display', 'block', 'important');
-                tocNav.style.setProperty('visibility', 'visible', 'important');
-                tocNav.style.setProperty('opacity', '1', 'important');
-                tocNav.style.setProperty('height', 'auto', 'important');
-                tocNav.style.setProperty('max-height', 'none', 'important');
-                tocNav.style.setProperty('overflow', 'visible', 'important');
-                tocNav.style.setProperty('position', 'relative', 'important');
-                tocNav.style.setProperty('left', 'auto', 'important');
-            }
-            
-            // TOC title
-            const tocTitle = item.querySelector('.md-nav--secondary .md-nav__title');
-            if (tocTitle) {
-                tocTitle.style.setProperty('display', 'block', 'important');
-                tocTitle.style.setProperty('visibility', 'visible', 'important');
-                tocTitle.style.setProperty('opacity', '1', 'important');
-            }
-            
-            // TOC list
-            const tocList = item.querySelector('.md-nav__list[data-md-component="toc"]');
-            if (tocList) {
-                tocList.style.setProperty('display', 'block', 'important');
-                tocList.style.setProperty('visibility', 'visible', 'important');
-                tocList.style.setProperty('opacity', '1', 'important');
-                tocList.style.setProperty('height', 'auto', 'important');
-                tocList.style.setProperty('max-height', 'none', 'important');
-                tocList.style.setProperty('overflow', 'visible', 'important');
-            }
-            
-            // TOC items and links
-            const tocItems = item.querySelectorAll('.md-nav--secondary .md-nav__item');
-            tocItems.forEach(function(tocItem) {
-                tocItem.style.setProperty('display', 'block', 'important');
-                tocItem.style.setProperty('visibility', 'visible', 'important');
-                tocItem.style.setProperty('opacity', '1', 'important');
-            });
-            
-            const tocLinks = item.querySelectorAll('.md-nav--secondary .md-nav__link');
-            tocLinks.forEach(function(tocLink) {
-                tocLink.style.setProperty('display', 'block', 'important');
-                tocLink.style.setProperty('visibility', 'visible', 'important');
-                tocLink.style.setProperty('opacity', '1', 'important');
-            });
+        // Hide all TOC elements in drawer
+        const tocElements = drawer.querySelectorAll(
+            'input#' + TOC_TOGGLE_ID + ', ' +
+            'label[for="' + TOC_TOGGLE_ID + '"], ' +
+            '.md-nav--secondary, ' +
+            '.md-nav__list[data-md-component="toc"]'
+        );
+        
+        tocElements.forEach(function(element) {
+            element.style.setProperty('display', 'none', 'important');
+            element.style.setProperty('visibility', 'hidden', 'important');
+            element.style.setProperty('opacity', '0', 'important');
+            element.style.setProperty('height', '0', 'important');
+            element.style.setProperty('max-height', '0', 'important');
+            element.style.setProperty('overflow', 'hidden', 'important');
         });
     }
     
@@ -202,8 +152,8 @@
      * Main function to initialize drawer
      */
     function initializeDrawer() {
+        hideTOCInDrawer(); // Hide TOC to avoid duplicates
         removeDuplicateNavItems();
-        ensureTOCVisible();
         expandAllNavItems();
     }
     

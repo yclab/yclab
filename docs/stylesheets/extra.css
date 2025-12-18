@@ -451,19 +451,36 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
 }
 
 /* --- Header Buttons --- */
-.md-header__button[for="__drawer"],
-.md-header__button[aria-label="Open navigation"] {
-  order: -1 !important;
-}
-
 /* Ensure menu button is always on the left on mobile */
 @media screen and (max-width: 76.1875em) {
+  .md-header__inner {
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+  }
+  
   .md-header__button[for="__drawer"],
-  .md-header__button[aria-label="Open navigation"] {
-    order: -1 !important;
+  .md-header__button[aria-label="Open navigation"],
+  .md-header__button[data-md-toggle="drawer"] {
+    order: -10 !important;
     margin-left: 0 !important;
     margin-right: 0.5rem !important;
     flex-shrink: 0 !important;
+    position: relative !important;
+    z-index: 201 !important;
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  
+  .md-logo {
+    order: -5 !important;
+    margin-right: 0.5rem !important;
+  }
+  
+  .md-header__title {
+    order: 0 !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
   }
 }
 
@@ -951,84 +968,64 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
 }
 
 /* ============================================
-   DRAWER: TOC (Table of Contents) as Subdirectories
+   DRAWER: Hide TOC to avoid duplicates
    ============================================ */
-/* TOC should be visible in drawer to show page sections as subdirectories */
+/* Hide TOC in drawer to prevent duplicate navigation items */
 
-/* TOC Toggle: Ensure checkbox and label are visible */
+/* Hide TOC toggle checkbox and label */
 .md-drawer input#__toc {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  position: absolute !important;
-  left: -9999px !important; /* Hidden visually but functional */
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
 }
 
 .md-drawer label[for="__toc"] {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
 }
 
-/* TOC Container: Force visible for active items */
+/* Hide TOC Container */
 .md-drawer .md-nav__item--active .md-nav--secondary,
-.md-drawer .md-nav__item--active nav.md-nav--secondary {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  height: auto !important;
-  max-height: none !important;
-  overflow: visible !important;
-  position: relative !important;
-  left: auto !important;
+.md-drawer .md-nav__item--active nav.md-nav--secondary,
+.md-drawer .md-nav--secondary {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
 }
 
-/* TOC Title */
+/* Hide TOC Title */
 .md-drawer .md-nav--secondary .md-nav__title {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
 }
 
-/* TOC List */
+/* Hide TOC List */
 .md-drawer .md-nav--secondary .md-nav__list,
 .md-drawer .md-nav--secondary .md-nav__list[data-md-component="toc"],
 .md-drawer .md-nav__item--active .md-nav__list[data-md-component="toc"] {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  height: auto !important;
-  max-height: none !important;
-  overflow: visible !important;
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
 }
 
-/* TOC Items and Links */
+/* Hide TOC Items and Links */
 .md-drawer .md-nav--secondary .md-nav__item,
 .md-drawer .md-nav--secondary .md-nav__link,
 .md-drawer .md-nav__item--active .md-nav--secondary .md-nav__item,
 .md-drawer .md-nav__item--active .md-nav--secondary .md-nav__link {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  height: auto !important;
-  overflow: visible !important;
-}
-
-/* TOC Link Styling */
-.md-drawer .md-nav--secondary .md-nav__link {
-  padding-left: 2rem !important;
-  font-size: 0.9rem !important;
-  color: #666 !important;
-}
-
-.md-drawer .md-nav--secondary .md-nav__link:hover {
-  color: var(--poly-red) !important;
-  background-color: rgba(162,0,52,0.05) !important;
-}
-
-.md-drawer .md-nav--secondary .md-nav__link--active {
-  color: var(--poly-red) !important;
-  background-color: rgba(162,0,52,0.1) !important;
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
 }
 
 /* Ensure all nav items in drawer are visible */
@@ -1847,29 +1844,7 @@ html[data-md-state="hidden"] .md-tabs {
     align-items: center !important;
   }
   /* Ensure menu button is on the left, then logo, then title */
-  .md-header__button[for="__drawer"],
-  .md-header__button[aria-label="Open navigation"] {
-    display: flex !important;
-    order: -1 !important;
-    margin-right: 0.5rem !important;
-    margin-left: 0 !important;
-    position: relative !important;
-    z-index: 201 !important;
-  }
-  .md-logo {
-    order: 0 !important;
-    margin-right: 0.5rem !important;
-  }
-  .md-header__title {
-    order: 1 !important;
-    flex: 0 0 auto !important;
-    padding-left: 0.5rem !important;
-    font-size: 0.95rem !important;
-    min-width: auto !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    display: flex !important;
-  }
+  /* Button order is already set above in the mobile media query */
   .md-header__topic {
     font-size: 0.95rem !important;
   }
