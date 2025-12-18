@@ -456,12 +456,15 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   .md-header__inner {
     flex-direction: row !important;
     justify-content: flex-start !important;
+    align-items: center !important;
   }
   
-  .md-header__button[for="__drawer"],
-  .md-header__button[aria-label="Open navigation"],
-  .md-header__button[data-md-toggle="drawer"] {
-    order: -10 !important;
+  /* Force drawer button to be first and on the left */
+  .md-header__inner > label[for="__drawer"],
+  .md-header__inner > .md-header__button[for="__drawer"],
+  .md-header__inner > .md-header__button[aria-label="Open navigation"],
+  .md-header__inner > .md-header__button[data-md-toggle="drawer"] {
+    order: -999 !important;
     margin-left: 0 !important;
     margin-right: 0.5rem !important;
     flex-shrink: 0 !important;
@@ -472,15 +475,17 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
     opacity: 1 !important;
   }
   
-  .md-logo {
+  .md-header__inner > .md-logo {
     order: -5 !important;
     margin-right: 0.5rem !important;
+    flex-shrink: 0 !important;
   }
   
-  .md-header__title {
+  .md-header__inner > .md-header__title {
     order: 0 !important;
     flex: 1 1 auto !important;
     min-width: 0 !important;
+    overflow: hidden !important;
   }
 }
 
