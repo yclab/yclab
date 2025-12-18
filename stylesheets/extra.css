@@ -455,10 +455,9 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
 @media screen and (max-width: 76.1875em) {
   .md-header__inner {
     flex-direction: row !important;
-    justify-content: space-between !important;
+    justify-content: center !important; /* Center other content */
     align-items: center !important;
-    padding-left: 0 !important; /* Remove left padding so button can align to edge */
-    padding-right: 1rem !important;
+    position: relative !important;
   }
   
   /* Force drawer button to be first and on the left edge */
@@ -470,28 +469,19 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   .md-header__inner label[for="__drawer"],
   .md-header__inner label.md-header__button.md-icon {
     order: -9999 !important;
+    position: absolute !important; /* Absolute positioning to place at left edge */
+    left: 0 !important;
     margin-left: 0 !important;
-    margin-right: 0.5rem !important;
+    margin-right: 0 !important;
     flex-shrink: 0 !important;
-    position: relative !important;
     z-index: 201 !important;
     display: flex !important;
     visibility: visible !important;
     opacity: 1 !important;
     align-items: center !important;
-    cursor: pointer !important;
-    pointer-events: auto !important;
   }
   
-  /* Logo and title container - centered */
-  .md-header__inner > .md-logo,
-  .md-header__inner > .md-header__title {
-    flex: 1 1 auto !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-  }
-  
+  /* Logo and title stay in normal flow, centered */
   .md-header__inner > .md-logo {
     order: -5 !important;
     margin-right: 0.5rem !important;
@@ -500,6 +490,7 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   
   .md-header__inner > .md-header__title {
     order: 0 !important;
+    flex: 0 1 auto !important;
     min-width: 0 !important;
     overflow: hidden !important;
   }
