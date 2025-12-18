@@ -20,23 +20,15 @@
             headerInner.insertBefore(drawerButton, headerInner.firstChild);
         }
         
-        // Ensure button styles - absolute position to left edge
-        drawerButton.style.setProperty('order', '-9999', 'important');
-        drawerButton.style.setProperty('position', 'absolute', 'important');
-        drawerButton.style.setProperty('left', '0', 'important');
+        // Ensure button styles
+        drawerButton.style.setProperty('order', '-999', 'important');
         drawerButton.style.setProperty('margin-left', '0', 'important');
-        drawerButton.style.setProperty('margin-right', '0', 'important');
+        drawerButton.style.setProperty('margin-right', '0.5rem', 'important');
         drawerButton.style.setProperty('flex-shrink', '0', 'important');
         drawerButton.style.setProperty('display', 'flex', 'important');
         drawerButton.style.setProperty('visibility', 'visible', 'important');
         drawerButton.style.setProperty('opacity', '1', 'important');
         drawerButton.style.setProperty('z-index', '201', 'important');
-        drawerButton.style.setProperty('align-items', 'center', 'important');
-        
-        // Ensure header inner uses center for other content
-        headerInner.style.setProperty('position', 'relative', 'important');
-        headerInner.style.setProperty('justify-content', 'center', 'important');
-        headerInner.style.setProperty('align-items', 'center', 'important');
         
         // Ensure logo comes after button
         if (logo) {
