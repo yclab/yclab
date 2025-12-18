@@ -32,6 +32,7 @@ extra_javascript:
   - js/carousel.js
   - js/keep-tabs-visible.js
   - js/keep-header-visible.js
+  - js/fix-mobile-header.js
   - js/drawer-manager.js
   - js/fix-toc-scroll.js
 plugins: []

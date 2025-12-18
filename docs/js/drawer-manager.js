@@ -6,33 +6,50 @@
     const TOC_TOGGLE_ID = '__toc';
     
     /**
-     * Hide TOC in drawer to avoid duplicates
+     * Hide TOC in drawer to avoid duplicates - more aggressive approach
      */
     function hideTOCInDrawer() {
         const drawer = document.querySelector(DRAWER_SELECTOR);
         if (!drawer) return;
         
-        // Hide all TOC elements in drawer
-        const tocElements = drawer.querySelectorAll(
-            'input#' + TOC_TOGGLE_ID + ', ' +
-            'label[for="' + TOC_TOGGLE_ID + '"], ' +
-            '.md-nav--secondary, ' +
-            '.md-nav__list[data-md-component="toc"]'
-        );
+        // Hide all TOC elements in drawer - comprehensive selectors
+        const tocSelectors = [
+            'input#' + TOC_TOGGLE_ID,
+            'label[for="' + TOC_TOGGLE_ID + '"]',
+            '.md-nav--secondary',
+            '.md-nav__list[data-md-component="toc"]',
+            '.md-nav__item--active .md-nav--secondary',
+            '.md-nav__item--active nav.md-nav--secondary',
+            '.md-nav__item--active .md-nav__list[data-md-component="toc"]'
+        ];
         
-        tocElements.forEach(function(element) {
-            element.style.setProperty('display', 'none', 'important');
-            element.style.setProperty('visibility', 'hidden', 'important');
-            element.style.setProperty('opacity', '0', 'important');
-            element.style.setProperty('height', '0', 'important');
-            element.style.setProperty('max-height', '0', 'important');
-            element.style.setProperty('overflow', 'hidden', 'important');
+        tocSelectors.forEach(function(selector) {
+            const elements = drawer.querySelectorAll(selector);
+            elements.forEach(function(element) {
+                element.style.setProperty('display', 'none', 'important');
+                element.style.setProperty('visibility', 'hidden', 'important');
+                element.style.setProperty('opacity', '0', 'important');
+                element.style.setProperty('height', '0', 'important');
+                element.style.setProperty('max-height', '0', 'important');
+                element.style.setProperty('overflow', 'hidden', 'important');
+                element.style.setProperty('padding', '0', 'important');
+                element.style.setProperty('margin', '0', 'important');
+            });
+        });
+        
+        // Also hide TOC items and links
+        const tocItems = drawer.querySelectorAll('.md-nav--secondary .md-nav__item, .md-nav--secondary .md-nav__link');
+        tocItems.forEach(function(item) {
+            item.style.setProperty('display', 'none', 'important');
+            item.style.setProperty('visibility', 'hidden', 'important');
+            item.style.setProperty('opacity', '0', 'important');
+            item.style.setProperty('height', '0', 'important');
         });
     }
     
     /**
-     * Remove duplicate nav items (when navigation.tabs.integrate creates duplicates)
-     * Strategy: Find all duplicates, keep the last one (usually the active/current page), hide others
+     * Remove duplicate nav items - more aggressive approach
+     * Strategy: Find all duplicates, keep only one instance (prefer active), remove others completely
      */
     function removeDuplicateNavItems() {
         const drawer = document.querySelector(DRAWER_SELECTOR);
@@ -44,78 +61,73 @@
         const navItems = Array.from(navList.querySelectorAll('.md-nav__item'));
         if (navItems.length === 0) return;
         
-        // Ensure all nav items are visible first
-        navItems.forEach(function(item) {
-            item.style.setProperty('display', 'block', 'important');
-            item.style.setProperty('visibility', 'visible', 'important');
-        });
-        
         // Normalize hrefs for comparison
         const normalizeHref = function(href) {
             if (!href) return '';
-            // Remove trailing slash and normalize
             return href.replace(/\/$/, '') || '.';
         };
         
-        // Build a map of items by their normalized href and text
-        const itemMap = new Map();
+        // Track seen items
+        const seenItems = new Map();
+        const itemsToRemove = [];
         
         navItems.forEach(function(item, index) {
-            const link = item.querySelector('.md-nav__link:not([for])');
+            const link = item.querySelector('.md-nav__link:not([for]):not([href^="#"])');
             if (!link) return;
             
             const text = link.textContent.trim();
             const href = link.getAttribute('href');
             const normalizedHref = normalizeHref(href);
-            const key = text + '|' + normalizedHref;
             
-            // Skip TOC toggle labels and other non-navigation links
+            // Skip if no href or is anchor link
             if (!href || href.startsWith('#')) return;
             
-            if (!itemMap.has(key)) {
-                itemMap.set(key, []);
+            const key = text.toLowerCase() + '|' + normalizedHref.toLowerCase();
+            const isActive = item.classList.contains('md-nav__item--active');
+            
+            if (seenItems.has(key)) {
+                // We've seen this before - decide which to keep
+                const existing = seenItems.get(key);
+                
+                // Prefer active item, otherwise keep first occurrence
+                if (isActive && !existing.isActive) {
+                    // Current is active, remove the existing one
+                    itemsToRemove.push(existing.item);
+                    seenItems.set(key, { item: item, index: index, isActive: isActive });
+                } else {
+                    // Keep existing, remove current
+                    itemsToRemove.push(item);
+                }
+            } else {
+                // First time seeing this
+                seenItems.set(key, { item: item, index: index, isActive: isActive });
             }
-            itemMap.get(key).push({
-                item: item,
-                index: index,
-                text: text,
-                href: normalizedHref,
-                isActive: item.classList.contains('md-nav__item--active')
-            });
         });
         
-        // For each group of duplicates, keep the last one (or active one), hide others
-        itemMap.forEach(function(group) {
-            if (group.length <= 1) return; // No duplicates
-            
-            // Sort: active items first, then by index (last = higher priority)
-            group.sort(function(a, b) {
-                if (a.isActive && !b.isActive) return -1;
-                if (!a.isActive && b.isActive) return 1;
-                return b.index - a.index; // Keep the last one
-            });
-            
-            // Keep the first item in sorted array (highest priority)
-            const keepItem = group[0].item;
-            const keepText = group[0].text;
-            
-            // Hide all others, but never hide "Home"
-            for (let i = 1; i < group.length; i++) {
-                const hideItem = group[i].item;
-                const hideText = group[i].text;
-                
-                // Never hide "Home" page
-                if (hideText === 'Home' || hideText === '首页') {
-                    continue;
+        // Remove duplicate items (but never remove "Home")
+        itemsToRemove.forEach(function(item) {
+            const link = item.querySelector('.md-nav__link:not([for])');
+            if (link) {
+                const text = link.textContent.trim();
+                // Never remove "Home"
+                if (text === 'Home' || text === '首页') {
+                    return;
                 }
-                
-                hideItem.style.setProperty('display', 'none', 'important');
-                hideItem.style.setProperty('visibility', 'hidden', 'important');
             }
             
-            // Ensure the kept item is visible
-            keepItem.style.setProperty('display', 'block', 'important');
-            keepItem.style.setProperty('visibility', 'visible', 'important');
+            // Completely remove from DOM
+            item.style.setProperty('display', 'none', 'important');
+            item.style.setProperty('visibility', 'hidden', 'important');
+            item.style.setProperty('height', '0', 'important');
+            item.style.setProperty('overflow', 'hidden', 'important');
+            item.style.setProperty('padding', '0', 'important');
+            item.style.setProperty('margin', '0', 'important');
+        });
+        
+        // Ensure remaining items are visible
+        seenItems.forEach(function(data) {
+            data.item.style.setProperty('display', 'block', 'important');
+            data.item.style.setProperty('visibility', 'visible', 'important');
         });
     }
     
