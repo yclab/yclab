@@ -20,15 +20,21 @@
             headerInner.insertBefore(drawerButton, headerInner.firstChild);
         }
         
-        // Ensure button styles
-        drawerButton.style.setProperty('order', '-999', 'important');
+        // Ensure button styles - force to left edge
+        drawerButton.style.setProperty('order', '-9999', 'important');
         drawerButton.style.setProperty('margin-left', '0', 'important');
         drawerButton.style.setProperty('margin-right', '0.5rem', 'important');
+        drawerButton.style.setProperty('padding-left', '0', 'important');
         drawerButton.style.setProperty('flex-shrink', '0', 'important');
         drawerButton.style.setProperty('display', 'flex', 'important');
         drawerButton.style.setProperty('visibility', 'visible', 'important');
         drawerButton.style.setProperty('opacity', '1', 'important');
         drawerButton.style.setProperty('z-index', '201', 'important');
+        drawerButton.style.setProperty('align-self', 'flex-start', 'important');
+        
+        // Ensure header inner has no left padding
+        headerInner.style.setProperty('padding-left', '0', 'important');
+        headerInner.style.setProperty('justify-content', 'flex-start', 'important');
         
         // Ensure logo comes after button
         if (logo) {
