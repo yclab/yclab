@@ -51,18 +51,8 @@
         fixMobileHeaderButton();
         window.addEventListener('resize', fixMobileHeaderButton);
         
-        // Also observe header changes
-        const header = document.querySelector('.md-header');
-        if (header) {
-            const observer = new MutationObserver(function() {
-                fixMobileHeaderButton();
-            });
-            observer.observe(header, {
-                childList: true,
-                subtree: true,
-                attributes: true
-            });
-        }
+        // Don't use MutationObserver to avoid infinite loops
+        // The function will run on load and resize only
     }
     
     if (document.readyState === 'loading') {
