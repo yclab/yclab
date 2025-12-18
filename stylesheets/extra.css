@@ -451,16 +451,16 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
 }
 
 /* --- Header Buttons --- */
-/* Ensure menu button is always on the left on mobile */
+/* Ensure menu button is always on the left on mobile, while other content stays centered */
 @media screen and (max-width: 76.1875em) {
   .md-header__inner {
     flex-direction: row !important;
-    justify-content: flex-start !important;
+    justify-content: center !important; /* Center other content */
     align-items: center !important;
-    /* Keep padding for proper spacing, but button will use negative margin */
+    position: relative !important;
   }
   
-  /* Force drawer button to be first and on the left */
+  /* Force drawer button to be first and on the left edge */
   .md-header__inner > label[for="__drawer"],
   .md-header__inner > label.md-header__button[for="__drawer"],
   .md-header__inner > .md-header__button[for="__drawer"],
@@ -469,10 +469,11 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   .md-header__inner label[for="__drawer"],
   .md-header__inner label.md-header__button.md-icon {
     order: -9999 !important;
-    margin-left: -2rem !important; /* Negative margin to offset header padding */
-    margin-right: 0.5rem !important;
+    position: absolute !important; /* Absolute positioning to place at left edge */
+    left: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
     flex-shrink: 0 !important;
-    position: relative !important;
     z-index: 201 !important;
     display: flex !important;
     visibility: visible !important;
@@ -480,6 +481,7 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
     align-items: center !important;
   }
   
+  /* Logo and title stay in normal flow, centered */
   .md-header__inner > .md-logo {
     order: -5 !important;
     margin-right: 0.5rem !important;
@@ -488,7 +490,7 @@ body[data-md-state] .md-header__title .md-header__topic .md-ellipsis {
   
   .md-header__inner > .md-header__title {
     order: 0 !important;
-    flex: 1 1 auto !important;
+    flex: 0 1 auto !important;
     min-width: 0 !important;
     overflow: hidden !important;
   }
