@@ -84,20 +84,8 @@ document.getElementById('user-ip-info').innerHTML = 'Could not fetch IP info (bl
 <!-- Global Distribution Map (ClustrMaps) -->
 <div style="padding: 2rem; background: #fff; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
 <h3 style="margin-top: 0; color: #333;">Global Visitor Map</h3>
-<div style="margin-top: 1rem; text-align: center;">
-<!-- 
-INSTRUCTIONS TO ACTIVATE MAP:
-1. Go to https://clustrmaps.com/
-2. Enter your site URL: yech.science
-3. Register (free).
-4. Select the "Map Widget" (Globe or Flat map).
-5. Copy the provided script code.
-6. Replace the placeholder below with your script.
--->
-<div style="padding: 2rem; background: #f8f9fa; border: 2px dashed #ddd; border-radius: 8px; color: #888;">
-<p style="margin-bottom: 1rem;">Map Widget Placeholder</p>
-<a href="https://clustrmaps.com/" target="_blank" style="font-size: 0.8rem; background: #333; color: #fff; padding: 6px 12px; text-decoration: none; border-radius: 4px;">Get ClustrMaps Code</a>
-</div>
+<div style="margin-top: 1rem; text-align: center; display: flex; justify-content: center;">
+<script type="text/javascript" id="clstr_globe" src="//clustrmaps.com/globe.js?d=dP22PMYANRZlWVfwm3qfSXQ2tTipAmg_LqwCETW3ypQ"></script>
 </div>
 </div>
 
