@@ -2,6 +2,33 @@
 
 {% block content %}
   {% if page.is_homepage %}
+    <style>
+      /* Homepage-specific overrides to ensure full-width hero */
+      .md-container {
+        margin-top: 0 !important;
+      }
+      .md-main {
+        padding-top: 0 !important;
+      }
+      .md-content {
+        padding: 0 !important;
+        max-width: none !important;
+      }
+      .md-content__inner {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+      }
+      .md-main__inner {
+        padding-top: 0 !important;
+        margin-top: 0 !important;
+        max-width: none !important;
+      }
+      .hero-carousel {
+        margin-top: 0 !important; /* Remove negative margin that might cause overlapping or gaps */
+        top: 0 !important;
+      }
+    </style>
     {{ page.content }}
   {% else %}
     {{ super() }}

@@ -1,4 +1,10 @@
-  <div class="hero-carousel">
+---
+is_homepage: true
+hide:
+  - navigation
+  - toc
+---
+<div class="hero-carousel">
     <div class="hero-overlay-content">
       <h1>Chang Ye Lab</h1>
       <h3>Exploring the frontiers of RNA biology and sequencing technology.</h3>
