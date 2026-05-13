@@ -1206,6 +1206,28 @@ a:hover, .md-main .md-content ul li a:hover {
   margin-right: .35rem;
 }
 
+.resource-section {
+  margin: 1.2rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 1.1rem;
+  background: rgba(255,255,255,.03);
+}
+
+.resource-section h2 {
+  margin-top: 0;
+}
+
+.resource-section ul {
+  padding-left: 1.2rem;
+}
+
+.resource-section li {
+  margin: .35rem 0;
+  color: rgba(230,237,247,.68);
+  font-size: .88rem;
+}
+
 @media (max-width: 720px) {
   .featured-grid {
     grid-template-columns: 1fr;
