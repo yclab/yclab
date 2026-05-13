@@ -1490,6 +1490,23 @@ a:hover, .md-main .md-content ul li a:hover {
   color: inherit;
 }
 
+.cartogram-warning-note {
+  background: rgba(162,0,52,.12);
+  border-left: 3px solid var(--lab-gold);
+  padding: .6rem 1rem;
+  border-radius: .5rem;
+  font-size: .82rem;
+  margin: .75rem 0;
+  color: var(--lab-muted);
+}
+
+.md-typeset h2 {
+  margin-top: 2.25rem;
+  margin-bottom: .6rem;
+  font-family: 'Fraunces', Georgia, serif;
+  font-variation-settings: 'SOFT' 45, 'WONK' 1;
+}
+
 /* Print: light background, dark text, no decoration */
 @media print {
   body {
