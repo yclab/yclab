@@ -212,6 +212,10 @@ a:hover, .md-main .md-content ul li a:hover {
   scroll-margin-top: 5rem;
 }
 
+.carousel-slides {
+  transition: transform .55s cubic-bezier(.25,.1,.25,1);
+}
+
 .hero-carousel::before {
   content: '';
   position: absolute;
@@ -1305,4 +1309,27 @@ a:hover, .md-main .md-content ul li a:hover {
   .featured-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Dark table theme */
+.md-typeset table:not(.md-typeset__scrollwrap) {
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: .85rem;
+  background: rgba(255,255,255,.03);
+  overflow: hidden;
+}
+
+.md-typeset table th {
+  background: rgba(162,0,52,.6);
+  color: #f5f8ff;
+  font-weight: 750;
+}
+
+.md-typeset table td {
+  border-top: 1px solid rgba(255,255,255,.06);
+  color: rgba(230,237,247,.72);
+}
+
+.md-typeset table tr:nth-child(even) {
+  background: rgba(255,255,255,.025);
 }
