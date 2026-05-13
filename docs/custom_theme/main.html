@@ -44,37 +44,25 @@
   {% if page.is_homepage %}
     <style>
       /* Homepage-specific full-bleed layout */
-      .md-container {
-        margin-top: 0 !important;
-      }
-      .md-main {
-        padding-top: 0 !important;
-      }
+      .md-container { margin-top: 0 !important; }
+      .md-main { padding-top: 0 !important; }
       .md-content {
-        padding: 0 !important;
-        max-width: none !important;
-        margin: 0 !important;
-        border: 0 !important;
-        border-radius: 0 !important;
-        background: transparent !important;
+        padding: 0 !important; max-width: none !important;
+        margin: 0 !important; border: 0 !important;
+        border-radius: 0 !important; background: transparent !important;
         box-shadow: none !important;
       }
-      .md-content__inner {
-        padding: 0 !important;
-        margin: 0 !important;
-        max-width: none !important;
-      }
-      .md-main__inner {
-        padding-top: 0 !important;
-        margin-top: 0 !important;
-        max-width: none !important;
-      }
-      .hero-carousel {
-        margin-top: 0 !important;
-        top: 0 !important;
-      }
+      .md-content__inner { padding: 0 !important; margin: 0 !important; max-width: none !important; }
+      .md-main__inner { padding-top: 0 !important; margin-top: 0 !important; max-width: none !important; }
+      .hero-carousel { margin-top: 0 !important; top: 0 !important; }
     </style>
     {{ page.content }}
+  {% elif page.is_error_404 %}
+    <div class="error-404">
+      <h1>404</h1>
+      <p>This page doesn't exist.</p>
+      <a href="{{ base_url }}/">Back to home</a>
+    </div>
   {% else %}
     {{ super() }}
   {% endif %}
