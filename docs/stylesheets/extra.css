@@ -147,11 +147,11 @@ body::before {
 }
 
 .md-main {
-  background: transparent;
+  background: transparent !important;
 }
 
 .md-content {
-  background: var(--lab-panel);
+  background: var(--lab-panel) !important;
   border: 1px solid var(--lab-line);
   border-radius: var(--lab-radius-xl);
   box-shadow: var(--lab-shadow);
