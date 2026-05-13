@@ -1,103 +1,112 @@
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('Carousel script: DOMContentLoaded fired.');
     const carousel = document.querySelector('.hero-carousel');
-    if (!carousel) {
-        console.log('Carousel script: .hero-carousel not found. Exiting.');
-        return;
-    }
+    if (!carousel) return;
 
-    const slides = document.querySelectorAll('.carousel-slide');
-    const prevBtn = document.querySelector('.carousel-control.prev');
-    const nextBtn = document.querySelector('.carousel-control.next');
-    const dotsContainer = document.querySelector('.carousel-dots');
-    
-    if (slides.length <= 1) { // If only one or no slides, hide controls and exit
-        console.log('Carousel script: Less than 2 slides found. Hiding controls and exiting.');
-        if (prevBtn) prevBtn.style.display = 'none';
-        if (nextBtn) nextBtn.style.display = 'none';
-        if (dotsContainer) dotsContainer.style.display = 'none';
+    const slidesContainer = carousel.querySelector('.carousel-slides');
+    const slides = Array.from(carousel.querySelectorAll('.carousel-slide'));
+    const prevBtn = carousel.querySelector('.carousel-control.prev');
+    const nextBtn = carousel.querySelector('.carousel-control.next');
+    const dotsContainer = carousel.querySelector('.carousel-dots');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!slidesContainer || slides.length <= 1) {
+        if (prevBtn) prevBtn.hidden = true;
+        if (nextBtn) nextBtn.hidden = true;
+        if (dotsContainer) dotsContainer.hidden = true;
         return;
     }
 
     let currentIndex = 0;
-    let autoSlideInterval;
+    let autoSlideInterval = null;
+    let isPaused = reduceMotion;
 
-    // Create dots if they don't exist in HTML
-    if (!dotsContainer.hasChildNodes()) {
-        console.log('Carousel script: Creating dots dynamically.');
+    if (dotsContainer && !dotsContainer.hasChildNodes()) {
         slides.forEach((_, index) => {
-            const dot = document.createElement('span');
-            dot.classList.add('dot');
-            if (index === 0) dot.classList.add('active');
+            const dot = document.createElement('button');
+            dot.className = 'dot';
+            dot.type = 'button';
+            dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
             dot.addEventListener('click', () => goToSlide(index));
             dotsContainer.appendChild(dot);
         });
     }
 
-    const dots = document.querySelectorAll('.carousel-dots .dot');
-
-    function updateCarousel() {
-        console.log(`Carousel script: updateCarousel called. Current index: ${currentIndex}`);
-        const slidesContainer = document.querySelector('.carousel-slides');
-        if (!slidesContainer) return;
-        
-        const transformValue = `translateX(${-currentIndex * 100}%)`;
-        slidesContainer.style.transform = transformValue;
-        console.log(`Carousel script: .carousel-slides transform set to: ${transformValue}`);
-
-        // Update active class for slides
-        slides.forEach((slide, index) => {
-            slide.classList.toggle('active', index === currentIndex);
-            if (index === currentIndex) {
-                console.log(`Carousel script: Slide ${index} set to active.`);
-            }
+    const dots = dotsContainer ? Array.from(dotsContainer.querySelectorAll('.dot')) : [];
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => goToSlide(index));
+            dot.setAttribute('role', 'button');
+            dot.setAttribute('tabindex', '0');
+            dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
+            dot.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    goToSlide(index);
+                }
+            });
         });
 
-        // Update active class for dots
+    function updateCarousel() {
+        slidesContainer.style.transform = `translateX(${-currentIndex * 100}%)`;
+        slides.forEach((slide, index) => slide.classList.toggle('active', index === currentIndex));
         dots.forEach((dot, index) => {
-            dot.classList.toggle('active', index === currentIndex);
-            if (index === currentIndex) {
-                console.log(`Carousel script: Dot ${index} set to active.`);
-            }
+            const isActive = index === currentIndex;
+            dot.classList.toggle('active', isActive);
+            dot.setAttribute('aria-current', isActive ? 'true' : 'false');
         });
     }
 
     function goToSlide(index) {
-        console.log(`Carousel script: goToSlide called with index: ${index}`);
-        currentIndex = index;
+        currentIndex = (index + slides.length) % slides.length;
         updateCarousel();
         resetAutoSlide();
     }
 
     function showNextSlide() {
-        console.log('Carousel script: showNextSlide called.');
-        currentIndex = (currentIndex + 1) % slides.length;
-        updateCarousel();
+        goToSlide(currentIndex + 1);
     }
 
     function showPrevSlide() {
-        console.log('Carousel script: showPrevSlide called.');
-        currentIndex = (currentIndex - 1 + slides.length) % slides.length;
-        updateCarousel();
+        goToSlide(currentIndex - 1);
+    }
+
+    function stopAutoSlide() {
+        if (autoSlideInterval) {
+            clearInterval(autoSlideInterval);
+            autoSlideInterval = null;
+        }
     }
 
     function startAutoSlide() {
-        console.log('Carousel script: Auto slide started.');
-        autoSlideInterval = setInterval(showNextSlide, 5000); // Change slide every 5 seconds
+        if (isPaused || reduceMotion || autoSlideInterval) return;
+        autoSlideInterval = setInterval(showNextSlide, 6000);
     }
 
     function resetAutoSlide() {
-        console.log('Carousel script: Auto slide reset.');
-        clearInterval(autoSlideInterval);
+        stopAutoSlide();
         startAutoSlide();
     }
 
-    prevBtn.addEventListener('click', showPrevSlide);
-    nextBtn.addEventListener('click', showNextSlide);
+    function pause() {
+        isPaused = true;
+        stopAutoSlide();
+    }
 
-    // Initialize carousel
-    console.log('Carousel script: Initializing carousel.');
+    function resume() {
+        isPaused = false;
+        startAutoSlide();
+    }
+
+    prevBtn?.addEventListener('click', showPrevSlide);
+    nextBtn?.addEventListener('click', showNextSlide);
+    carousel.addEventListener('mouseenter', pause);
+    carousel.addEventListener('mouseleave', resume);
+    carousel.addEventListener('focusin', pause);
+    carousel.addEventListener('focusout', resume);
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) pause();
+        else resume();
+    });
+
+    updateCarousel();
     startAutoSlide();
-    updateCarousel(); // Initial positioning
-    console.log('Carousel script: Initialization complete.');
 });
