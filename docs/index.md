@@ -20,9 +20,9 @@ hide:
       </div>
     </div>
     <div class="carousel-slides">
-      <div class="carousel-slide active" style="background-image: url('./assets/image1.png');">
+      <div class="carousel-slide active" style="background-image: url('./assets/image1.webp');">
       </div>
-      <div class="carousel-slide" style="background-image: url('./assets/image2.png');">
+      <div class="carousel-slide" style="background-image: url('./assets/image2.webp');">
       </div>
     </div>
     <button class="carousel-control prev" aria-label="Previous slide">&#10094;</button>
@@ -43,13 +43,13 @@ hide:
     <p class="section-lede">The lab connects chemical biology, quantitative sequencing and computational modeling to measure signals that are difficult to observe directly: epigenetic marks, RNA structures, protein-RNA interactions and cell ancestry.</p>
     <div class="highlights-grid">
       <div class="highlight-card">
-        <img src="./assets/image1.png" alt="RNA modification sequencing data visualization">
+        <img src="./assets/image1.webp" alt="RNA modification sequencing data visualization" loading="lazy" class="progressive-img">
         <span class="card-label">Epitranscriptomics</span>
         <h3>Quantitative RNA modification maps</h3>
         <p>We build sequencing strategies for RNA marks such as m<sup>6</sup>A, pseudouridine and 5-methylcytosine, aiming for precise transcriptome-wide and single-base readouts.</p>
       </div>
       <div class="highlight-card">
-        <img src="./assets/image2.png" alt="Cell lineage tracing scientific illustration">
+        <img src="./assets/image2.webp" alt="Cell lineage tracing scientific illustration" loading="lazy" class="progressive-img">
         <span class="card-label">Cell history</span>
         <h3>Lineage tracing and cellular ancestry</h3>
         <p>We reconstruct how cells diversify over time by combining lineage recording, single-cell measurements and computational phylogeny.</p>

@@ -7,7 +7,7 @@
 {% endif %}
 <header class="{{ class }} lab-header" data-md-component="header">
   <nav class="md-header__inner md-grid lab-header__inner" aria-label="{{ lang.t('header') }}">
-    <label class="md-header__button md-icon lab-header__menu" for="__drawer">
+    <label class="md-header__button md-icon lab-header__menu" for="__drawer" aria-label="Open navigation menu">
       {% set icon = config.theme.icon.drawer or "material/menu" %}
       {% include ".icons/" ~ icon ~ ".svg" %}
     </label>

@@ -181,6 +181,7 @@ a:hover, .md-main .md-content ul li a:hover {
   background: var(--lab-ink);
   isolation: isolate;
   margin-top: 0;
+  scroll-margin-top: 5rem;
 }
 
 .hero-carousel::before {
@@ -289,7 +290,7 @@ a:hover, .md-main .md-content ul li a:hover {
   height: .24rem;
   border: 0;
   border-radius: 999px;
-  background: rgba(255,255,255,.25);
+  background: rgba(255,255,255,.45);
 }
 
 .dot.active, .dot:hover, .dot:focus-visible {
@@ -1017,7 +1018,15 @@ a:hover, .md-main .md-content ul li a:hover {
   }
 
   .hero-metrics {
-    display: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+  .hero-metrics span {
+    flex: 1 1 calc(50% - 0.25rem);
+    min-height: auto;
+    padding: 0.5rem;
   }
   .page-sections h2 {
     font-size: clamp(2rem, 11vw, 3rem);
@@ -1063,4 +1072,15 @@ a:hover, .md-main .md-content ul li a:hover {
   .hero-metrics, .highlights-grid, .platform-grid {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+/* Progressive image loading */
+.progressive-img {
+  filter: blur(8px);
+  transition: filter .5s ease, opacity .5s ease;
+  opacity: .85;
+}
+.progressive-img.loaded {
+  filter: blur(0);
+  opacity: 1;
 }
