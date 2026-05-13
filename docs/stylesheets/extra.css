@@ -1305,6 +1305,24 @@ a:hover, .md-main .md-content ul li a:hover {
   font-size: .88rem;
 }
 
+.resource-badge {
+  display: inline-block;
+  font-size: .65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  padding: .12em .6em;
+  border-radius: 4px;
+  background: rgba(162,0,52,.45);
+  color: #e6edf7;
+  vertical-align: middle;
+  line-height: 1.4;
+}
+
+.resource-badge:nth-of-type(bio) {
+  background: rgba(79,209,232,.35);
+}
+
 @media (max-width: 720px) {
   .featured-grid {
     grid-template-columns: 1fr;
@@ -1405,6 +1423,35 @@ a:hover, .md-main .md-content ul li a:hover {
 * {
   scrollbar-width: thin;
   scrollbar-color: rgba(162,0,52,.5) rgba(8,13,25,.95);
+}
+
+/* Code blocks */
+.md-typeset code {
+  background: rgba(255,255,255,.07);
+  border-radius: .35rem;
+  padding: .1em .3em;
+  color: #c9dbfc;
+  font-size: .85em;
+}
+
+.md-typeset pre {
+  border-radius: .85rem;
+  background: rgba(5,8,15,.85) !important;
+  border: 1px solid rgba(255,255,255,.08);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 620px) {
+  .platform-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.md-typeset pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
 }
 
 /* Print: light background, dark text, no decoration */

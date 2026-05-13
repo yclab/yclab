@@ -19,8 +19,8 @@ Here are some useful links and resources for our research.
 
 <div class="resource-section">
 ## Tools
-- [**cfutils**](https://github.com/y9c/cfutils) — 🧬 Chromatogram File Utils
-- [**cutseq**](https://github.com/y9c/cutseq) — ✂️ Adapter removal for NGS data
+- [**cfutils**](https://github.com/y9c/cfutils) <span class="resource-badge">bio</span> Chromatogram File Utils
+- [**cutseq**](https://github.com/y9c/cutseq) <span class="resource-badge">tool</span> Adapter removal for NGS data
 - [**mpileup**](https://github.com/y9c/mpileup) — Extract nucleotide/read counts from multiple bam files
 - [**cpup**](https://github.com/y9c/cpup) — Convert mpileup to base count tsv
 </div>
