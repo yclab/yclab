@@ -771,11 +771,11 @@ a:hover, .md-main .md-content ul li a:hover {
     radial-gradient(circle at 100% 20%, rgba(79,209,232,.12), transparent 14rem),
     linear-gradient(180deg, rgba(8,13,25,.98), rgba(5,8,15,.98));
   box-shadow: 22px 0 80px rgba(0,0,0,.42);
-  transform: translateX(0);
   transition: transform .25s ease;
+  transform: translateX(0);
 }
 
-[data-md-toggle="drawer"]:not(:checked) ~ .md-overlay + .md-drawer .md-drawer__inner {
+#__drawer:not(:checked) ~ .md-overlay .md-drawer__inner {
   transform: translateX(-100%);
 }
 
