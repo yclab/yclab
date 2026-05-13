@@ -450,6 +450,16 @@ a:hover, .md-main .md-content ul li a:hover {
   font-weight: 800;
   letter-spacing: .16em;
   text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+}
+
+.lab-footer__logo {
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+  object-fit: contain;
 }
 
 .lab-footer__title {
