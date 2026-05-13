@@ -7,11 +7,11 @@ Here are some useful links and resources for our research.
 
 ## Pipelines
 - [**m5C-UBSseq**](https://github.com/y9c/m5C-UBSseq) - Pipeline for m5C UBS-seq analysis.
-- [**m6A-CAMseq**](https://github.com/y9c/m6A-CAMseq) - Pipeline for m<sup>6</sup>A CAM-seq analysis.
+- [**m<sup>6</sup>A-CAMseq**](https://github.com/y9c/m6A-CAMseq) - Pipeline for m<sup>6</sup>A CAM-seq analysis.
 - [**pseudoU-BIDseq**](https://github.com/y9c/pseudoU-BIDseq) - Pipeline for pseudoU BID-seq analysis.
-- [**m6A-SACseq**](https://github.com/y9c/m6A-SACseq) - Pipeline for m<sup>6</sup>A SAC-seq analysis.
+- [**m<sup>6</sup>A-SACseq**](https://github.com/y9c/m6A-SACseq) - Pipeline for m<sup>6</sup>A SAC-seq analysis.
 - [**pseudoU-PUMseq**](https://github.com/y9c/pseudoU-PUMseq) - Pipeline for pseudoU PUM-seq analysis.
-- [**m6A-eTAMseq**](https://github.com/y9c/m6A-eTAMseq) - Pipeline for m<sup>6</sup>A eTAM-seq analysis.
+- [**m<sup>6</sup>A-eTAMseq**](https://github.com/y9c/m6A-eTAMseq) - Pipeline for m<sup>6</sup>A eTAM-seq analysis.
 
 ## Tools
 - [**cfutils**](https://github.com/y9c/cfutils) - 🧬 Chromatogram File Utils, a package that integrates trace visualization, mutation calling and quality control for Sanger sequencing data.

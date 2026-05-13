@@ -2,6 +2,12 @@
 
 We are looking for new members to join our team. Our lab works at the intersection of RNA biology, sequencing technology, and computational biology.
 
+We believe science thrives when curiosity meets rigor. Our lab culture is built on open discussion, mutual respect, and the freedom to chase bold ideas. Everyone shapes their own path while contributing to the team.
+
+## How to Apply
+
+Send your application to <a href="mailto:chang.ye@polyu.edu.hk">chang.ye@polyu.edu.hk</a> with subject line <code>[Prospective Student/Postdoc] Your Name</code>. Include your CV, a brief statement of research interests, and contact information for two references.
+
 ## What We Look For
 
 We seek individuals who are:
