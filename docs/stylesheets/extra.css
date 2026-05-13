@@ -499,6 +499,13 @@ a:hover, .md-main .md-content ul li a:hover {
   gap: 1.35rem;
 }
 
+.interest-card {
+  padding: 1.25rem;
+  border-radius: 1.25rem;
+  border-left: 3px solid var(--lab-cyan);
+  background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.035));
+}
+
 .hero-kicker, .section-eyebrow, .card-label {
   display: inline-flex;
   align-items: center;
