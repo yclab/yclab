@@ -21,7 +21,7 @@
     </div>
     <h3>Graduate Students</h3>
     <p class="title">MPhil / PhD</p>
-    <p class="bio">Join us to be here!</p>
+    <p class="bio">Positions available — contact us to learn more.</p>
   </div>
   <div class="team-member placeholder-card">
     <div class="avatar-placeholder">
@@ -29,7 +29,7 @@
     </div>
     <h3>Postdoctoral Fellows</h3>
     <p class="title">Postdoc</p>
-    <p class="bio">Join us to be here!</p>
+    <p class="bio">Positions available — contact us to learn more.</p>
   </div>
 
 <div class="join-us-section">
