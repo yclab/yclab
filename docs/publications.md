@@ -1,14 +1,35 @@
 # Publications
 
-> **Contribution badges:** [First Author] indicates shared first authorship. [Co-corresponding] indicates shared corresponding authorship.
-> **Symbols:** ‡ equal contribution; *** corresponding author.
+<div class="pub-legend">
+  <p><strong>Contribution badges:</strong> <span class="badge">[First Author]</span> shared first authorship. <span class="badge">[Co-corresponding]</span> shared corresponding authorship.</p>
+  <p><strong>Symbols:</strong> ‡ equal contribution; *** corresponding author.</p>
+</div>
 
-## Featured Publications
+<div class="featured-grid">
+<div class="featured-card">
+  <span class="badge">[First Author]</span><span class="badge">[Co-corresponding]</span>
+  <p><strong>Small-molecule-catalysed deamination enables transcriptome-wide profiling of N6-methyladenosine in RNA.</strong> <em>Nat Chem.</em> 2025.</p>
+  <p>First chemical catalysis approach for m6A profiling, enabling transcriptome-wide detection through small-molecule deamination.</p>
+</div>
 
-- **Small-molecule-catalysed deamination enables transcriptome-wide profiling of N6-methyladenosine in RNA.** *Nat Chem.* 2025. [First Author] [Co-corresponding] — First chemical catalysis approach for m6A profiling, enabling transcriptome-wide detection through small-molecule deamination.
-- **Ultrafast bisulfite sequencing detection of 5-methylcytosine in DNA and RNA.** *Nat Biotechnol.* 2024. [First Author] — Ultrafast bisulfite sequencing method for single-base 5mC detection in both DNA and RNA.
-- **Profiling of RNA-binding protein binding sites by in situ reverse transcription-based sequencing.** *Nat Methods.* 2024. [Co-corresponding] — In situ RT-based sequencing approach for transcriptome-wide mapping of RNA-binding protein footprints.
-- **Mapping single-cell-resolution cell phylogeny reveals cell population dynamics during organ development.** *Nat Methods.* 2021. [First Author] — Single-cell lineage tracing framework using CRISPR barcodes to reconstruct cell phylogeny during zebrafish organ development.
+<div class="featured-card">
+  <span class="badge">[First Author]</span>
+  <p><strong>Ultrafast bisulfite sequencing detection of 5-methylcytosine in DNA and RNA.</strong> <em>Nat Biotechnol.</em> 2024.</p>
+  <p>Ultrafast bisulfite sequencing method for single-base 5mC detection in both DNA and RNA.</p>
+</div>
+
+<div class="featured-card">
+  <span class="badge">[Co-corresponding]</span>
+  <p><strong>Profiling of RNA-binding protein binding sites by in situ reverse transcription-based sequencing.</strong> <em>Nat Methods.</em> 2024.</p>
+  <p>In situ RT-based sequencing approach for transcriptome-wide mapping of RNA-binding protein footprints.</p>
+</div>
+
+<div class="featured-card">
+  <span class="badge">[First Author]</span>
+  <p><strong>Mapping single-cell-resolution cell phylogeny reveals cell population dynamics during organ development.</strong> <em>Nat Methods.</em> 2021.</p>
+  <p>Single-cell lineage tracing framework using CRISPR barcodes to reconstruct cell phylogeny during zebrafish organ development.</p>
+</div>
+</div>
 
 ---
 

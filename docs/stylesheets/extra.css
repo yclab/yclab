@@ -1147,3 +1147,67 @@ a:hover, .md-main .md-content ul li a:hover {
 .md-nav--primary .md-nav__title {
   font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
+
+.pub-legend {
+  margin: 1rem 0 2rem;
+  padding: .85rem 1.1rem;
+  border: 1px solid rgba(215,181,109,.2);
+  border-radius: .95rem;
+  background: rgba(215,181,109,.06);
+  color: rgba(230,237,247,.72);
+  font-size: .82rem;
+  line-height: 1.65;
+}
+
+.pub-legend p { margin: .2rem 0; }
+.pub-legend strong { color: #ecf3ff; }
+
+.badge {
+  display: inline-block;
+  padding: .12rem .5rem;
+  border: 1px solid rgba(79,209,232,.25);
+  border-radius: .45rem;
+  background: rgba(79,209,232,.07);
+  color: var(--lab-cyan);
+  font-size: .72rem;
+  font-weight: 750;
+  letter-spacing: .02em;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.featured-card {
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 1.1rem;
+  background: linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.025));
+  box-shadow: 0 16px 40px rgba(0,0,0,.18);
+}
+
+.featured-card p {
+  margin: .35rem 0;
+  color: rgba(230,237,247,.65);
+  font-size: .82rem;
+  line-height: 1.55;
+}
+
+.featured-card p:first-of-type { margin-top: .5rem; }
+.featured-card strong {
+  color: #f2f6ff;
+  font-size: .86rem;
+}
+
+.featured-card .badge {
+  margin-right: .35rem;
+}
+
+@media (max-width: 720px) {
+  .featured-grid {
+    grid-template-columns: 1fr;
+  }
+}
