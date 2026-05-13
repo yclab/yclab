@@ -20,7 +20,7 @@ hide:
       </div>
     </div>
     <div class="carousel-slides">
-      <div class="carousel-slide active" style="background-image: url('./assets/image1.webp');">
+      <div class="carousel-slide active" style="background-image: url('./assets/image1.webp');" fetchpriority="high">
       </div>
       <div class="carousel-slide" style="background-image: url('./assets/image2.webp');">
       </div>

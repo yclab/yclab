@@ -2,7 +2,7 @@
 
 <div class="team-grid">
   <div class="team-member">
-    <img src="/assets/chang_ye_pi.jpeg" alt="Dr. Chang Ye">
+    <img src="./assets/chang_ye_pi.jpeg" alt="Dr. Chang Ye">
     <h3>Dr. Chang Ye</h3>
     <p class="title">Principal Investigator / Assistant Professor</p>
     <p class="bio">Dr. Chang Ye is an Assistant Professor at The Hong Kong Polytechnic University. His research focuses on developing innovative sequencing technologies and computational approaches to decipher epigenetic regulation in RNA and DNA, and to trace cell lineages. He is passionate about exploring the evolutionary roles of these molecular mechanisms.</p>
