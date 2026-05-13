@@ -202,6 +202,27 @@ a:hover, .md-main .md-content ul li a:hover {
   color: var(--lab-gold);
 }
 
+.team-member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.5rem 1rem;
+  border-radius: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.team-member .avatar-placeholder {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(162,0,52,.35), rgba(79,209,232,.18));
+  border: 2px solid rgba(255,255,255,.1);
+  margin-bottom: .75rem;
+  flex-shrink: 0;
+}
+
 .hero-carousel {
   height: clamp(29rem, 54vh, 36rem);
   min-height: 29rem;
