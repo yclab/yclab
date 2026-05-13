@@ -1,5 +1,6 @@
 site_name: Chang Ye Lab
 site_url: https://yech.science
+site_description: "Chang Ye Lab at The Hong Kong Polytechnic University — Computational epigenetics and lineage tracing"
 extra:
   version:
     provider: none
@@ -15,12 +16,10 @@ theme:
   name: material
   logo: assets/logo.gif
   custom_dir: docs/custom_theme
-  font:
-    text: Inter
-    code: 'JetBrains Mono'
+  # font: { text: Manrope, code: JetBrains Mono }  # disabled — fonts block overridden in main.html
   palette:
-    primary: white
-    accent: red
+    primary: red
+    accent: amber
   features:
     - navigation.tabs
     - navigation.top
@@ -29,8 +28,5 @@ extra_css:
   - stylesheets/extra.css
 extra_javascript:
   - js/carousel.js
-  - js/keep-tabs-visible.js
-  - js/keep-header-visible.js
-  - js/drawer-manager.js
-  - js/fix-toc-scroll.js
-plugins: []
+plugins:
+  - search

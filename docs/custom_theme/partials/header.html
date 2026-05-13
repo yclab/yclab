@@ -5,25 +5,29 @@
 {% elif "navigation.tabs" not in features %}
   {% set class = class ~ " md-header--shadow" %}
 {% endif %}
-<header class="{{ class }}" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
-    {#- Drawer button MUST be first for mobile -#}
-    <label class="md-header__button md-icon" for="__drawer">
-      {% include ".icons/material/menu" ~ ".svg" %}
+<header class="{{ class }} lab-header" data-md-component="header">
+  <nav class="md-header__inner md-grid lab-header__inner" aria-label="{{ lang.t('header') }}">
+    <label class="md-header__button md-icon lab-header__menu" for="__drawer">
+      {% set icon = config.theme.icon.drawer or "material/menu" %}
+      {% include ".icons/" ~ icon ~ ".svg" %}
     </label>
     {% if config.theme.logo %}
-      <a href="{{ config.site_url | default(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="md-header__button md-logo" aria-label="{{ config.site_name }}" data-md-component="logo">
+      <a href="{{ config.site_url | default(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="md-header__button md-logo lab-header__logo" aria-label="{{ config.site_name }}" data-md-component="logo">
         <img src="{{ config.theme.logo | url }}" alt="{{ config.site_name }}" />
       </a>
     {% endif %}
-    <div class="md-header__title" data-md-component="header-title">
+    <div class="md-header__title lab-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
-          <span class="md-ellipsis">
-            {{ config.site_name }}
-          </span>
+          <span class="md-ellipsis">{{ config.site_name }}</span>
+          <span class="lab-header__tagline">Computational epigenetics & lineage tracing</span>
         </div>
       </div>
     </div>
+    <label class="md-header__button md-icon lab-header__search-toggle" for="__search" aria-label="Search">
+      {% set icon = config.theme.icon.search or "material/magnify" %}
+      {% include ".icons/" ~ icon ~ ".svg" %}
+    </label>
+    {% include "partials/search.html" %}
   </nav>
 </header>
