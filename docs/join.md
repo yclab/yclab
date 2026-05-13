@@ -12,9 +12,9 @@ Send your application to <a href="mailto:chang.ye@polyu.edu.hk">chang.ye@polyu.e
 
 We seek individuals who are:
 
-- **<span class="c-letter">C</span>urious:** Driven by fundamental questions and eager to explore the unknown.
-- **<span class="c-letter">C</span>ollaborative:** Open to discussion, willing to share ideas, and comfortable working in a team.
-- **<span class="c-letter">C</span>ritical:** Committed to high-quality science and careful experimental design.
+- **Curious:** Driven by fundamental questions and eager to explore the unknown.
+- **Collaborative:** Open to discussion, willing to share ideas, and comfortable working in a team.
+- **Critical:** Committed to high-quality science and careful experimental design.
 
 Background in molecular biology, biochemistry, bioinformatics, computational biology, or related quantitative fields is preferred but not required.
 
