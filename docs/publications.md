@@ -1,5 +1,17 @@
 # Publications
 
+> **Contribution badges:** [First Author] indicates shared first authorship. [Co-corresponding] indicates shared corresponding authorship.
+> **Symbols:** ‡ equal contribution; *** corresponding author.
+
+## Featured Publications
+
+- **Small-molecule-catalysed deamination enables transcriptome-wide profiling of N6-methyladenosine in RNA.** *Nat Chem.* 2025. [First Author] [Co-corresponding] — First chemical catalysis approach for m6A profiling, enabling transcriptome-wide detection through small-molecule deamination.
+- **Ultrafast bisulfite sequencing detection of 5-methylcytosine in DNA and RNA.** *Nat Biotechnol.* 2024. [First Author] — Ultrafast bisulfite sequencing method for single-base 5mC detection in both DNA and RNA.
+- **Profiling of RNA-binding protein binding sites by in situ reverse transcription-based sequencing.** *Nat Methods.* 2024. [Co-corresponding] — In situ RT-based sequencing approach for transcriptome-wide mapping of RNA-binding protein footprints.
+- **Mapping single-cell-resolution cell phylogeny reveals cell population dynamics during organ development.** *Nat Methods.* 2021. [First Author] — Single-cell lineage tracing framework using CRISPR barcodes to reconstruct cell phylogeny during zebrafish organ development.
+
+---
+
 ## 2025
 
 - Wang P, **Ye C**, Zhao M, Jiang B, He C. Small-molecule-catalysed deamination enables transcriptome-wide profiling of N6-methyladenosine in RNA. *Nat Chem.* 2025 Jul;17(7):1042-1052. doi: 10.1038/s41557-025-01801-3. Epub 2025 Apr 17. PMID: 40247118; PMCID: PMC12345379.
