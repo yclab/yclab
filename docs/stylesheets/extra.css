@@ -161,7 +161,23 @@ body::before {
 .md-typeset h1 {
   font-family: 'Fraunces', 'Manrope', Georgia, serif;
   font-variation-settings: 'SOFT' 35, 'WONK' 1;
-  font-weight: 800;
+  font-weight: 750;
+}
+
+/* Subtle content fade-in */
+.md-main {
+  animation: fadeIn .35s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-main {
+    animation: none;
+  }
 }
 
 @media (max-width: 640px) {
