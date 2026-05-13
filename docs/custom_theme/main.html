@@ -58,12 +58,6 @@
       .hero-carousel { margin-top: 0 !important; top: 0 !important; }
     </style>
     {{ page.content }}
-  {% elif page.is_error_404 %}
-    <div class="error-404">
-      <h1>404</h1>
-      <p>This page doesn't exist.</p>
-      <a href="{{ base_url }}/">Back to home</a>
-    </div>
   {% else %}
     {{ super() }}
   {% endif %}
