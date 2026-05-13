@@ -1406,3 +1406,24 @@ a:hover, .md-main .md-content ul li a:hover {
   scrollbar-width: thin;
   scrollbar-color: rgba(162,0,52,.5) rgba(8,13,25,.95);
 }
+
+/* Print: light background, dark text, no decoration */
+@media print {
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .md-header, .md-footer, .md-drawer, .hero-carousel, .hero-metrics,
+  .carousel-controls, .progressive-img, .error-404 {
+    display: none !important;
+  }
+  .md-main, .md-content, .md-typeset {
+    background: #fff !important;
+    color: #111 !important;
+    box-shadow: none !important;
+  }
+  .md-typeset a {
+    color: #004 !important;
+    text-decoration: underline;
+  }
+}
