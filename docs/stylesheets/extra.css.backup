@@ -1,3 +1,0 @@
-/* --- PolyU Red Primary --- */
-html { --poly-red: #A20034; text: white; }
-body { --poly-red: #A20034; font-family: Inter, system-ui; }

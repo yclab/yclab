@@ -291,9 +291,9 @@ a:hover, .md-main .md-content ul li a:hover {
 }
 
 .hero-overlay-content h1 {
-  max-width: 11.5ch;
+  max-width: 14ch;
   font-size: clamp(2.8rem, 5.8vw, 5.15rem);
-  line-height: .92;
+  line-height: 1.1;
   letter-spacing: -.075em;
   text-wrap: balance;
   color: transparent;
@@ -369,7 +369,7 @@ a:hover, .md-main .md-content ul li a:hover {
   font-size: clamp(2rem, 3.45vw, 3.35rem);
   letter-spacing: -.065em;
   margin-bottom: clamp(1.75rem, 3.2vw, 2.65rem);
-  line-height: .98;
+  line-height: 1.15;
   font-weight: 820;
 }
 
@@ -433,7 +433,7 @@ a:hover, .md-main .md-content ul li a:hover {
 .lab-footer {
   margin-top: 0;
   padding: 2.5rem 0;
-  background: linear-gradient(180deg, rgba(6,9,18,.92), #04060a) !important;
+  background: transparent !important;
   border-top: 1px solid rgba(215,181,109,.22);
 }
 
@@ -1094,7 +1094,7 @@ a:hover, .md-main .md-content ul li a:hover {
   }
 
   .hero-overlay-content h1 {
-    max-width: 11ch;
+    max-width: 14ch;
     font-size: clamp(2rem, 10vw, 2.7rem);
     letter-spacing: -.05em;
   }
