@@ -1,6 +1,6 @@
 # Resources
 
-Here are some useful links and resources for our research.
+Useful links and resources for our research.
 
 <div class="resource-section">
 ## Lab Links

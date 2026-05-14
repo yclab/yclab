@@ -7,19 +7,19 @@ Our research decodes the dynamic information of biological systems, including ep
 <div class="research-interests-grid">
   <div class="interest-card">
     <h4>Sequencing Technology for Biological Dynamics</h4>
-    <p>Our lab focuses on developing and optimizing novel high-throughput sequencing methods to study biological dynamics, including cell lineage tracing and RNA modifications (e.g., m<sup>6</sup>A, m5C, Ψ) at single-base resolution. We pioneer techniques like CAM-seq, PUM-seq, and RAD-seq to push the boundaries of epitranscriptomics and single-cell analysis.[^seq-pub]</p>
+    <p>Our lab develops and optimizes high-throughput sequencing methods to study biological dynamics, including cell lineage tracing and RNA modifications (e.g., m<sup>6</sup>A, m5C, Ψ) at single-base resolution. We pioneer techniques such as CAM-seq, PUM-seq, and RAD-seq to push the boundaries of epitranscriptomics and single-cell analysis.[1]</p>
   </div>
   <div class="interest-card">
-    <h4>Small RNA Targetome & RBP Footprinting</h4>
-    <p>We develop and apply advanced sequencing technologies for RBP (RNA-Binding Protein) footprinting to map protein-RNA interactions across the transcriptome. Our research focuses on identifying small RNAs and non-coding RNAs, characterizing their targetomes, quantifying their abundance and proportions, and tracking their dynamic changes across different conditions.[^rbp-pub] We investigate the diversity of RNA species, their biogenesis pathways, and how their targetome dynamics relate to biological processes.</p>
+    <h4>Small RNA Targetome and RBP Footprinting</h4>
+    <p>We develop and apply advanced sequencing technologies for RNA-binding protein (RBP) footprinting to map protein-RNA interactions across the transcriptome. Our research focuses on identifying small RNAs and non-coding RNAs, characterizing their targetomes, quantifying their abundance, and tracking their dynamic changes across different conditions.[2]</p>
   </div>
   <div class="interest-card">
-    <h4>RNA & Protein Design</h4>
-    <p>Our work focuses on innovative RNA and protein design strategies, aiming to unravel and engineer complex biological functions. This includes integrating AI-driven approaches and developing novel tools for cell lineage tracing like SMALT to uncover how genetic and epigenetic networks evolve.[^design-pub]</p>
+    <h4>RNA and Protein Design</h4>
+    <p>Our work focuses on innovative RNA and protein design strategies to unravel and engineer complex biological functions. This includes integrating AI-driven approaches and developing novel tools for cell lineage tracing such as SMALT to uncover how genetic and epigenetic networks evolve.[3]</p>
   </div>
   <div class="interest-card">
-    <h4>Evolutionary & Systems Biology</h4>
-    <p>We investigate developmental and evolutionary history by integrating multi-omics data. We also explore the role of epigenetic modifications in evolutionary processes. By leveraging our advanced sequencing technologies for RBP Footprinting and accessibility profiling, we aim to understand how RNA and DNA modifications contribute to adaptation and evolutionary fitness.[^evo-pub]</p>
+    <h4>Evolutionary and Systems Biology</h4>
+    <p>We investigate developmental and evolutionary history by integrating multi-omics data. We also explore the role of epigenetic modifications in evolutionary processes. Using our advanced sequencing technologies for RBP footprinting and accessibility profiling, we aim to understand how RNA and DNA modifications contribute to adaptation and evolutionary fitness.[4]</p>
   </div>
 </div>
 
@@ -70,10 +70,9 @@ Our research decodes the dynamic information of biological systems, including ep
   </div>
 </div>
 
-[^seq-pub]: See ultrafast bisulfite sequencing for 5mC [Dai et al. 2024](publications.md#2024), quantitative pseudouridine mapping with BID-seq [Dai et al. 2023](publications.md#2023), and quantitative m6A profiling with m6A-SAC-seq [Ge et al. 2023](publications.md#2023).
+## References
 
-[^rbp-pub]: See RBP binding site profiling via in situ reverse transcription [Xiao et al. 2024](publications.md#2024) and transcriptome-wide 2'-O-methylation mapping with Nm-Mut-seq [Chen et al. 2023](publications.md#2023).
-
-[^design-pub]: See single-cell-resolution lineage tracing [Liu et al. 2021](publications.md#2021) and lineage recording in zebrafish embryogenesis [Chen et al. 2020](publications.md#before-2021).
-
-[^evo-pub]: See multi-omics integration for cell phylogeny [Liu et al. 2021](publications.md#2021) and the influence of dietary history on gut microbiota [Yang et al. 2019](publications.md#before-2021).
+1. Ultrafast bisulfite sequencing for 5mC: [Dai et al. 2024](publications.md#2024). Quantitative pseudouridine mapping with BID-seq: [Dai et al. 2023](publications.md#2023). Quantitative m6A profiling with m6A-SAC-seq: [Ge et al. 2023](publications.md#2023).
+2. RBP binding site profiling via in situ reverse transcription: [Xiao et al. 2024](publications.md#2024). Transcriptome-wide 2'-O-methylation mapping with Nm-Mut-seq: [Chen et al. 2023](publications.md#2023).
+3. Single-cell-resolution lineage tracing: [Liu et al. 2021](publications.md#2021). Lineage recording in zebrafish embryogenesis: [Chen et al. 2020](publications.md#before-2021).
+4. Multi-omics integration for cell phylogeny: [Liu et al. 2021](publications.md#2021). Influence of dietary history on gut microbiota: [Yang et al. 2019](publications.md#before-2021).
