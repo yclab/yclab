@@ -142,7 +142,7 @@ body::before {
 
 .md-tabs__item--active > .md-tabs__link, .md-tabs__link:hover {
   color: #fff !important;
-  background: linear-gradient(135deg, rgba(162,0,52,.58), rgba(215,181,109,.14));
+  background: rgba(255,255,255,.06);
   border-bottom-color: transparent !important;
 }
 
@@ -518,8 +518,10 @@ a:hover, .md-main .md-content ul li a:hover {
 }
 
 .md-tabs__item--active > .md-tabs__link {
-  background: linear-gradient(135deg, rgba(162, 0, 52, .72), rgba(162, 0, 52, .34));
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 10px 22px rgba(162,0,52,.18);
+  background: rgba(255, 255, 255, .08);
+  box-shadow: none;
+  font-weight: 700;
+  color: var(--lab-cyan) !important;
 }
 
 .carousel-control.prev {
@@ -796,14 +798,29 @@ a:hover, .md-main .md-content ul li a:hover {
   background: transparent;
 }
 
+.md-drawer, .md-drawer__inner, .md-nav--primary {
+  background-color: var(--lab-ink) !important;
+  color: var(--lab-text) !important;
+}
+
 .md-drawer__inner {
   border-right: 1px solid rgba(255,255,255,.1);
   background: radial-gradient(circle at 20% 0%, rgba(162,0,52,.28), transparent 15rem),
     radial-gradient(circle at 100% 20%, rgba(79,209,232,.12), transparent 14rem),
-    linear-gradient(180deg, rgba(8,13,25,.98), rgba(5,8,15,.98));
+    linear-gradient(180deg, rgba(8,13,25,.98), rgba(5,8,15,.98)) !important;
   box-shadow: 22px 0 80px rgba(0,0,0,.42);
   transition: transform .25s ease;
   transform: translateX(0);
+}
+
+.md-nav, .md-nav__list, .md-nav__item, .md-nav__source {
+  background: transparent !important;
+  color: var(--lab-text) !important;
+}
+
+.md-nav__title, .md-nav__title[for="__drawer"], .md-nav__source {
+  background: transparent !important;
+  color: #fff !important;
 }
 
 #__drawer:not(:checked) ~ .md-overlay .md-drawer__inner {
