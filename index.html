@@ -38,6 +38,10 @@
   <meta name="twitter:description" content="Chang Ye Lab at The Hong Kong Polytechnic University — Computational epigenetics and lineage tracing">
   <meta name="twitter:image" content="./assets/lab_logo.webp">
   <meta name="theme-color" content="#ffffff">
+  
+  
+  <link rel="preload" as="image" href="assets/image1.webp" fetchpriority="high">
+  
   <link rel="canonical" href="https://yech.science/">
   <link rel="icon" href="./assets/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16.png">
@@ -64,7 +68,9 @@
     
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500;600&display=swap"></noscript>
   <link rel="preload" as="font" type="font/ttf" crossorigin href="https://fonts.gstatic.com/s/fraunces/v38/6NUh8FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2WS017iN7hzFUPJH58njr1603gg7S2nfgRYIcaRyjDg.ttf">
   <link rel="preload" as="font" type="font/ttf" crossorigin href="https://fonts.gstatic.com/s/manrope/v20/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk79FO_F.ttf">
   <style>
@@ -72,7 +78,6 @@
     @font-face { font-family:'Fraunces'; font-style:normal; font-weight:700; font-display:swap; src:url(https://fonts.gstatic.com/s/fraunces/v38/6NUh8FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2WS017iN7hzFUPJH58njr1603gg7S2nfgRYIcUByjDg.ttf) format('truetype'); }
     @font-face { font-family:'Fraunces'; font-style:normal; font-weight:800; font-display:swap; src:url(https://fonts.gstatic.com/s/fraunces/v38/6NUh8FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2WS017iN7hzFUPJH58njr1603gg7S2nfgRYIcNxyjDg.ttf) format('truetype'); }
     @font-face { font-family:'Fraunces'; font-style:normal; font-weight:900; font-display:swap; src:url(https://fonts.gstatic.com/s/fraunces/v38/6NUh8FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2WS017iN7hzFUPJH58njr1603gg7S2nfgRYIcHhyjDg.ttf) format('truetype'); }
-    @font-face { font-family:'Manrope'; font-style:normal; font-weight:300; font-display:swap; src:url(https://fonts.gstatic.com/s/manrope/v20/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk6jFO_F.ttf) format('truetype'); }
     @font-face { font-family:'Manrope'; font-style:normal; font-weight:400; font-display:swap; src:url(https://fonts.gstatic.com/s/manrope/v20/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk79FO_F.ttf) format('truetype'); }
     @font-face { font-family:'Manrope'; font-style:normal; font-weight:500; font-display:swap; src:url(https://fonts.gstatic.com/s/manrope/v20/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk7PFO_F.ttf) format('truetype'); }
     @font-face { font-family:'Manrope'; font-style:normal; font-weight:600; font-display:swap; src:url(https://fonts.gstatic.com/s/manrope/v20/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk4jE-_F.ttf) format('truetype'); }
@@ -609,7 +614,7 @@
     </style>
     <div class="hero-carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Research highlights">
   <div class="carousel-slides">
-    <div class="carousel-slide active" style="background-image: url('./assets/image1.webp');" fetchpriority="high" data-kicker="RNA Modification · Epigenomics" data-title="Decoding RNA marks with molecular precision." data-description="We develop chemical biology and sequencing strategies to map RNA modifications, structures, and protein-RNA interactions at quantitative resolution."></div>
+    <div class="carousel-slide active" style="background-image: url('./assets/image1.webp');" data-kicker="RNA Modification · Epigenomics" data-title="Decoding RNA marks with molecular precision." data-description="We develop chemical biology and sequencing strategies to map RNA modifications, structures, and protein-RNA interactions at quantitative resolution."></div>
     <div class="carousel-slide" style="background-image: url('./assets/cell-lineage-clean.svg');" data-kicker="Cell History · Cellular Ancestry" data-title="Reconstructing how cells diversify over time." data-description="We combine lineage recording, single-cell measurements, and computational phylogeny to connect cellular ancestry with molecular state."></div>
     <div class="carousel-slide" style="background-image: url('./assets/ai-protein-rna-design.svg');" data-kicker="AI for Science · Molecular Design" data-title="Designing molecular tools for biology." data-description="We integrate AI-guided protein and RNA design with experimental platforms to create new readers, writers, and perturbation tools."></div>
   </div>
@@ -746,7 +751,7 @@
       
         <script src="js/carousel.js?defer"></script>
       
-        <script src="js/external-links.js"></script>
+        <script src="js/external-links.js?defer"></script>
       
     
   </body>
