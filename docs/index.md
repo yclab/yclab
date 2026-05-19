@@ -6,7 +6,7 @@ hide:
 ---
 <div class="hero-carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Research highlights">
   <div class="carousel-slides">
-    <div class="carousel-slide active" style="background-image: url('./assets/image1.webp');" fetchpriority="high" data-kicker="RNA Modification · Epigenomics" data-title="Decoding RNA marks with molecular precision." data-description="We develop chemical biology and sequencing strategies to map RNA modifications, structures, and protein-RNA interactions at quantitative resolution."></div>
+    <div class="carousel-slide active" style="background-image: url('./assets/image1.webp');" data-kicker="RNA Modification · Epigenomics" data-title="Decoding RNA marks with molecular precision." data-description="We develop chemical biology and sequencing strategies to map RNA modifications, structures, and protein-RNA interactions at quantitative resolution."></div>
     <div class="carousel-slide" style="background-image: url('./assets/cell-lineage-clean.svg');" data-kicker="Cell History · Cellular Ancestry" data-title="Reconstructing how cells diversify over time." data-description="We combine lineage recording, single-cell measurements, and computational phylogeny to connect cellular ancestry with molecular state."></div>
     <div class="carousel-slide" style="background-image: url('./assets/ai-protein-rna-design.svg');" data-kicker="AI for Science · Molecular Design" data-title="Designing molecular tools for biology." data-description="We integrate AI-guided protein and RNA design with experimental platforms to create new readers, writers, and perturbation tools."></div>
   </div>

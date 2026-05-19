@@ -31,7 +31,16 @@ document.addEventListener('DOMContentLoaded', () => {
         image.src = imageUrl;
     }
 
-    slides.forEach(preloadSlideBackground);
+    function scheduleDeferredSlidePreloads() {
+        const deferred = slides.slice(1);
+        const run = () => deferred.forEach(preloadSlideBackground);
+        if ('requestIdleCallback' in window) {
+            requestIdleCallback(run, { timeout: 2500 });
+        } else {
+            setTimeout(run, 1200);
+        }
+    }
+    scheduleDeferredSlidePreloads();
 
     if (dotsContainer && !dotsContainer.hasChildNodes()) {
         slides.forEach((_, index) => {

@@ -28,7 +28,7 @@ extra_css:
   - stylesheets/extra.css
 extra_javascript:
   - js/carousel.js?defer
-  - js/external-links.js
+  - js/external-links.js?defer
 plugins:
   - search
 exclude_docs: |
