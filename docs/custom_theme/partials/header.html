@@ -19,7 +19,9 @@
     <div class="md-header__title lab-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
-          <span class="md-ellipsis">{{ config.site_name }}</span>
+          <a href="{{ config.site_url | default(nav.homepage.url, true) | url }}" class="lab-header__title-link" title="{{ config.site_name | e }}" data-md-component="home-link">
+            <span class="md-ellipsis">{{ config.site_name }}</span>
+          </a>
           <span class="lab-header__tagline">Quantitative biology & molecular systems</span>
         </div>
       </div>
