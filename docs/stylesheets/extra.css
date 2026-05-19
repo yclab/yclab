@@ -1273,12 +1273,19 @@ a:hover, .md-main .md-content ul li a:hover {
     overflow: visible !important;
   }
 
+  /* Fixed inner escapes sticky header; avoid clipping the results sheet */
+  #__search:checked ~ .md-header.lab-header {
+    overflow: visible !important;
+  }
+
   #__search:checked ~ .md-header .md-search__form {
+    flex: 0 0 auto !important;
+    width: 100% !important;
     border-radius: 0 !important;
     border: 0;
     border-bottom: 1px solid var(--lab-border-dim);
     box-shadow: none;
-    /* Match .md-search__output top below — touch-friendly bar (~44px); tweak --lab-search-mobile-bar-height */
+    /* Touch-friendly bar (~44px); tweak --lab-search-mobile-bar-height */
     height: var(--lab-search-mobile-bar-height);
     min-height: var(--lab-search-mobile-bar-height);
     padding-left: max(0.65rem, env(safe-area-inset-left, 0px));
@@ -1346,30 +1353,44 @@ a:hover, .md-main .md-content ul li a:hover {
     background: rgba(255, 255, 255, 0.07);
   }
 
-  /* Reinforce full-screen panel once header blur no longer traps fixed positioning */
+  /*
+   * Stack form + results in a column so the sheet sits flush under the bar.
+   * Absolute top + safe-area padding on .md-search__inner is easy to mis-measure across engines.
+   */
   #__search:checked ~ .md-header .md-search__inner {
     color-scheme: dark;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
     height: 100vh !important;
     height: 100dvh !important;
     max-height: -webkit-fill-available;
     background: linear-gradient(180deg, rgba(11, 16, 28, 1) 0%, rgba(6, 9, 18, 1) 55%, #060912 100%);
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
+    min-height: 0 !important;
     z-index: 400 !important;
   }
 
-  /* Results sheet: align below input row (safe area + bar — bar alone misses notch offset) */
   #__search:checked ~ .md-header .md-search__output {
-    top: calc(env(safe-area-inset-top, 0px) + var(--lab-search-mobile-bar-height)) !important;
+    position: relative !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    width: 100% !important;
     background: rgba(6, 9, 14, 0.97);
     border: 0;
     border-radius: 0 !important;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
     overflow: hidden;
-    z-index: 200;
+    z-index: 1 !important;
   }
 
   #__search:checked ~ .md-header .md-search__scrollwrap {
+    min-height: 0 !important;
     padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
     box-sizing: border-box;
     height: 100% !important;
