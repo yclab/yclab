@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% block htmltitle %}
+  <title>{% if page and page.title and not page.is_homepage %}{{ page.title }} — {% endif %}{{ config.site_name }}</title>
+  {% endblock %}
+  {%- for path in config.extra_css %}
+  <link href="{{ path|url }}" rel="stylesheet">
+  {%- endfor %}
+  {% block extrahead %}{% endblock %}
+</head>
+<body{% if page and page.is_homepage %} class="is-home"{% endif %}>
+  <input type="checkbox" class="site-drawer__toggle" id="__drawer" hidden>
+  <div class="site-drawer__overlay" data-drawer-close></div>
+  {% include "partials/header.html" %}
+  {% include "partials/nav.html" %}
+  {% block content %}
+  <main class="site-main">
+    <div class="site-content">
+      {{ page.content }}
+    </div>
+  </main>
+  {% endblock %}
+  {% include "partials/footer.html" %}
+  {%- for path in config.extra_javascript %}
+  <script src="{{ path|url }}" defer></script>
+  {%- endfor %}
+</body>
+</html>
