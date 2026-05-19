@@ -1696,6 +1696,7 @@ a:hover, .md-main .md-content ul li a:hover {
   }
   .md-search__scrollwrap {
     overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
   }
   .md-search-result {
     max-height: none !important;
