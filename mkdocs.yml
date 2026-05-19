@@ -12,6 +12,7 @@ nav:
   - News: news.md
   - Join Us: join.md
   - Resources: resources.md
+  - Admin: admin.md
 theme:
   name: material
   logo: assets/logo.gif
@@ -32,5 +33,4 @@ extra_javascript:
 plugins:
   - search
 exclude_docs: |
-  admin.md
   404.md
