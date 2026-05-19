@@ -12,7 +12,6 @@ nav:
   - News: news.md
   - Join Us: join.md
   - Resources: resources.md
-  - Admin: admin.md
 theme:
   name: material
   logo: assets/logo.gif
