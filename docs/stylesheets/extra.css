@@ -619,6 +619,7 @@ body::after {
   backdrop-filter: blur(18px);
   position: sticky !important;
   z-index: 110;
+  pointer-events: auto !important;
 }
 
 .md-tabs__link {
@@ -2599,6 +2600,7 @@ a:hover, .md-main .md-content ul li a:hover {
 
   .md-tabs {
     top: 4.2rem !important;
+    pointer-events: auto !important;
   }
 
   .md-tabs .md-grid {
