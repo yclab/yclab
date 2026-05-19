@@ -33,3 +33,5 @@ plugins:
   - search
 exclude_docs: |
   404.md
+not_in_nav: |
+  admin.md
