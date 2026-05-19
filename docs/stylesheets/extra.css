@@ -580,11 +580,14 @@ body::after {
 
 .lab-header__title .md-ellipsis {
   color: #fff;
-  font-family: var(--lab-font-display);
-  font-weight: 760;
+  font-family: 'Cinzel Decorative', var(--lab-font-display);
+  font-weight: 700;
   letter-spacing: -.025em;
   font-size: 1rem;
   text-shadow: 0 0 10px rgba(215, 181, 109, 0.12);
+  background: linear-gradient(135deg, #ffffff 30%, #e6cb8e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .lab-header__tagline {
