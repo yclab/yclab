@@ -23,3 +23,6 @@ patch.css
 # OS files
 .DS_Store
 Thumbs.db
+
+# Lighthouse CLI sometimes drops Chrome user-data here as a single oddly named folder (e.g. …lighthouse.90246114)
+*lighthouse.[0-9]*
