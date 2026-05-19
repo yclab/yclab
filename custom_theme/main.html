@@ -1,33 +1,73 @@
 {% extends "base.html" %}
 
+{% block fonts %}
+{% endblock %}
+
+{% block htmltitle %}
+  {% if page and page.meta and page.meta.description %}
+    <meta name="description" content="{{ page.meta.description }}">
+  {% elif config.site_description %}
+    <meta name="description" content="{{ config.site_description }}">
+  {% endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:title" content="{{ page.title }} | {{ config.site_name }}">
+  <meta property="og:description" content="{{ config.site_description }}">
+  <meta property="og:url" content="{{ page.canonical_url }}">
+  <meta property="og:image" content="{{ base_url }}/assets/lab_logo.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page.title }} | {{ config.site_name }}">
+  <meta name="twitter:description" content="{{ config.site_description }}">
+  <meta name="twitter:image" content="{{ base_url }}/assets/lab_logo.webp">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="{{ page.canonical_url }}">
+  <link rel="icon" href="{{ base_url }}/assets/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ base_url }}/assets/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ base_url }}/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="{{ base_url }}/assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ base_url }}/assets/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ base_url }}/assets/favicon-192.png">
+  {{ super() }}
+{% endblock %}
+
+{% block styles %}
+  {{ super() }}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="font" type="font/ttf" crossorigin href="https://fonts.gstatic.com/s/fraunces/v38/6NUh8FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2WS017iN7hzFUPJH58njr1603gg7S2nfgRYIcaRyjDg.ttf">
+  <link rel="preload" as="font" type="font/ttf" crossorigin href="https://fonts.gstatic.com/s/manrope/v20/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk79FO_F.ttf">
+  <style>
+    @font-face { font-family:'Fraunces'; font-style:normal; font-weight:600; font-display:swap; src:url(https://fonts.gstatic.com/s/fraunces/v38/6NUh8FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2WS017iN7hzFUPJH58njr1603gg7S2nfgRYIcaRyjDg.ttf) format('truetype'); }
+    @font-face { font-family:'Fraunces'; font-style:normal; font-weight:700; font-display:swap; src:url(https://fonts.gstatic.com/s/fraunces/v38/6NUh8FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2WS017iN7hzFUPJH58njr1603gg7S2nfgRYIcUByjDg.ttf) format('truetype'); }
+    @font-face { font-family:'Fraunces'; font-style:normal; font-weight:800; font-display:swap; src:url(https://fonts.gstatic.com/s/fraunces/v38/6NUh8FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2WS017iN7hzFUPJH58njr1603gg7S2nfgRYIcNxyjDg.ttf) format('truetype'); }
+    @font-face { font-family:'Fraunces'; font-style:normal; font-weight:900; font-display:swap; src:url(https://fonts.gstatic.com/s/fraunces/v38/6NUh8FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2WS017iN7hzFUPJH58njr1603gg7S2nfgRYIcHhyjDg.ttf) format('truetype'); }
+    @font-face { font-family:'Manrope'; font-style:normal; font-weight:300; font-display:swap; src:url(https://fonts.gstatic.com/s/manrope/v20/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk6jFO_F.ttf) format('truetype'); }
+    @font-face { font-family:'Manrope'; font-style:normal; font-weight:400; font-display:swap; src:url(https://fonts.gstatic.com/s/manrope/v20/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk79FO_F.ttf) format('truetype'); }
+    @font-face { font-family:'Manrope'; font-style:normal; font-weight:500; font-display:swap; src:url(https://fonts.gstatic.com/s/manrope/v20/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk7PFO_F.ttf) format('truetype'); }
+    @font-face { font-family:'Manrope'; font-style:normal; font-weight:600; font-display:swap; src:url(https://fonts.gstatic.com/s/manrope/v20/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk4jE-_F.ttf) format('truetype'); }
+    @font-face { font-family:'Manrope'; font-style:normal; font-weight:700; font-display:swap; src:url(https://fonts.gstatic.com/s/manrope/v20/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk4aE-_F.ttf) format('truetype'); }
+    @font-face { font-family:'Manrope'; font-style:normal; font-weight:800; font-display:swap; src:url(https://fonts.gstatic.com/s/manrope/v20/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk59E-_F.ttf) format('truetype'); }
+  </style>
+  <link rel="icon" href="{{ base_url }}/assets/logo.gif" sizes="32x32">
+  <link rel="icon" href="{{ base_url }}/assets/logo.gif" sizes="96x96">
+  <link rel="apple-touch-icon" href="{{ base_url }}/assets/logo.gif">
+{% endblock %}
+
 {% block content %}
   {% if page.is_homepage %}
     <style>
-      /* Homepage-specific overrides to ensure full-width hero */
-      .md-container {
-        margin-top: 0 !important;
-      }
-      .md-main {
-        padding-top: 0 !important;
-      }
+      /* Homepage-specific full-bleed layout */
+      .md-container { margin-top: 0 !important; }
+      .md-main { padding-top: 0 !important; }
       .md-content {
-        padding: 0 !important;
-        max-width: none !important;
+        padding: 0 !important; max-width: none !important;
+        margin: 0 !important; border: 0 !important;
+        border-radius: 0 !important; background: transparent !important;
+        box-shadow: none !important;
       }
-      .md-content__inner {
-        padding: 0 !important;
-        margin: 0 !important;
-        max-width: none !important;
-      }
-      .md-main__inner {
-        padding-top: 0 !important;
-        margin-top: 0 !important;
-        max-width: none !important;
-      }
-      .hero-carousel {
-        margin-top: 0 !important; /* Remove negative margin that might cause overlapping or gaps */
-        top: 0 !important;
-      }
+      .md-content__inner { padding: 0 !important; margin: 0 !important; max-width: none !important; }
+      .md-main__inner { padding-top: 0 !important; margin-top: 0 !important; max-width: none !important; }
+      .hero-carousel { margin-top: 0 !important; top: -.4rem !important; }
     </style>
     {{ page.content }}
   {% else %}

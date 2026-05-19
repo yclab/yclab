@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1408 768" role="img" aria-labelledby="title desc">
+  <title id="title">AI-guided protein and RNA design illustration</title>
+  <desc id="desc">Cinematic biomedical sci-fi scene with glowing protein ribbons, RNA helices, molecular particles, and latent design networks.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#240715"/><stop offset="0.46" stop-color="#070d19"/><stop offset="1" stop-color="#071d27"/></linearGradient>
+    <radialGradient id="core" cx="50%" cy="48%" r="52%"><stop offset="0" stop-color="#4fd1e8" stop-opacity="0.34"/><stop offset="0.42" stop-color="#a20034" stop-opacity="0.22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <radialGradient id="red-haze" cx="28%" cy="64%" r="48%"><stop offset="0" stop-color="#a20034" stop-opacity="0.52"/><stop offset="0.56" stop-color="#a20034" stop-opacity="0.13"/><stop offset="1" stop-color="#a20034" stop-opacity="0"/></radialGradient>
+    <linearGradient id="protein" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7f1230"/><stop offset="0.34" stop-color="#d33e64"/><stop offset="0.68" stop-color="#f06b88"/><stop offset="1" stop-color="#f0cf82"/></linearGradient>
+    <linearGradient id="rna" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d7b56d"/><stop offset="0.42" stop-color="#f6d888"/><stop offset="1" stop-color="#4fd1e8"/></linearGradient>
+    <linearGradient id="holo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fd1e8"/><stop offset="0.52" stop-color="#d7b56d"/><stop offset="1" stop-color="#f06b88"/></linearGradient>
+    <filter id="glow" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="6" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="20"/></filter>
+  </defs>
+  <rect width="1408" height="768" fill="url(#bg)"/>
+  <rect width="1408" height="768" fill="url(#core)"/>
+  <rect width="1408" height="768" fill="url(#red-haze)"/>
+  <g opacity="0.22" filter="url(#soft)">
+    <ellipse cx="764" cy="382" rx="450" ry="190" fill="#4fd1e8" opacity="0.18"/>
+    <ellipse cx="550" cy="432" rx="360" ry="220" fill="#a20034" opacity="0.2"/>
+    <ellipse cx="924" cy="292" rx="310" ry="150" fill="#d7b56d" opacity="0.1"/>
+  </g>
+  <g opacity="0.16" stroke="#4fd1e8" stroke-width="1.3" fill="none">
+    <path d="M84 562C260 452 406 520 572 430C742 338 844 254 1040 304C1192 342 1276 286 1370 186"/>
+    <path d="M130 210C300 152 430 192 566 302C708 416 846 430 1016 348C1150 284 1260 308 1366 392"/>
+    <path d="M284 690C450 586 604 610 752 662C906 716 1070 664 1244 560"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+    <path d="M126 556C266 370 410 650 558 448C700 254 824 560 978 322C1086 154 1210 252 1330 136" stroke="url(#protein)" stroke-width="46" opacity="0.9"/>
+    <path d="M160 430C316 250 454 486 606 294C742 124 890 378 1034 214C1130 106 1240 154 1348 90" stroke="url(#protein)" stroke-width="25" opacity="0.66"/>
+    <path d="M226 642C390 512 518 722 680 566C838 414 984 620 1232 458" stroke="#f0cf82" stroke-width="14" opacity="0.72"/>
+    <path d="M126 230C260 112 350 348 506 222C632 120 746 292 884 190C1028 86 1126 232 1298 128" stroke="url(#rna)" stroke-width="11" opacity="0.96"/>
+    <path d="M126 292C260 174 350 410 506 284C632 182 746 354 884 252C1028 148 1126 294 1298 190" stroke="url(#rna)" stroke-width="8" opacity="0.72"/>
+    <path d="M220 150C356 94 474 126 602 222C742 326 850 322 1002 246C1138 178 1238 198 1338 286" stroke="#4fd1e8" stroke-width="5" opacity="0.36"/>
+  </g>
+  <g stroke="#d7b56d" stroke-width="3.4" opacity="0.66" stroke-linecap="round">
+    <path d="M178 254V288M296 210V356M414 242V320M532 198V346M650 204V334M768 224V318M886 166V280M1004 150V288M1122 184V264M1240 164V232"/>
+  </g>
+  <g opacity="0.42" stroke="url(#holo)" stroke-width="2" fill="none" filter="url(#glow)">
+    <path d="M594 134L770 224L956 150M770 224L952 378L758 472M770 224L584 332L430 232"/>
+    <path d="M640 574L902 440L1202 548M902 440L758 472"/>
+    <path d="M1012 244L1206 316L1320 228"/>
+    <path d="M338 594L446 532L552 596L672 522"/>
+  </g>
+  <g filter="url(#glow)">
+    <g fill="#4fd1e8"><circle cx="594" cy="134" r="9"/><circle cx="770" cy="224" r="15"/><circle cx="956" cy="150" r="10"/><circle cx="952" cy="378" r="12"/><circle cx="758" cy="472" r="15"/><circle cx="584" cy="332" r="9"/><circle cx="430" cy="232" r="9"/><circle cx="640" cy="574" r="9"/><circle cx="902" cy="440" r="13"/><circle cx="1202" cy="548" r="10"/><circle cx="1012" cy="244" r="9"/><circle cx="1206" cy="316" r="11"/><circle cx="1320" cy="228" r="8"/></g>
+    <g fill="#d7b56d" opacity="0.78"><circle cx="242" cy="164" r="4"/><circle cx="310" cy="552" r="5"/><circle cx="540" cy="124" r="4"/><circle cx="704" cy="384" r="6"/><circle cx="1110" cy="365" r="5"/><circle cx="1274" cy="300" r="4"/><circle cx="1186" cy="116" r="3"/><circle cx="792" cy="636" r="4"/></g>
+  </g>
+  <g opacity="0.38" fill="#f8fbff">
+    <circle cx="96" cy="116" r="2"/><circle cx="148" cy="648" r="2"/><circle cx="208" cy="370" r="2"/><circle cx="278" cy="96" r="3"/><circle cx="362" cy="704" r="2"/><circle cx="448" cy="156" r="2"/><circle cx="506" cy="650" r="2"/><circle cx="612" cy="86" r="2"/><circle cx="692" cy="686" r="3"/><circle cx="820" cy="112" r="2"/><circle cx="910" cy="616" r="2"/><circle cx="1048" cy="96" r="3"/><circle cx="1096" cy="686" r="2"/><circle cx="1236" cy="626" r="2"/><circle cx="1356" cy="504" r="3"/>
+  </g>
+  <g opacity="0.22" stroke="#f4dc9f" stroke-width="1.4" fill="none">
+    <path d="M332 602l88-58 98 52 102-78"/>
+    <path d="M990 112l92 56 78-62"/>
+    <path d="M684 88l70 48 76-40"/>
+    <path d="M1138 468l62-42 72 34 64-52"/>
+  </g>
+</svg>
