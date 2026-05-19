@@ -24,6 +24,15 @@ document.addEventListener('DOMContentLoaded', () => {
     let isPaused = reduceMotion;
 
     function preloadSlideBackground(slide) {
+        const img = slide.querySelector('img.carousel-slide__media');
+        if (img) {
+            const image = new Image();
+            image.decoding = 'async';
+            if (img.srcset) image.srcset = img.srcset;
+            if (img.sizes) image.sizes = img.sizes;
+            image.src = img.currentSrc || img.src;
+            return;
+        }
         const imageUrl = slide.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];
         if (!imageUrl) return;
         const image = new Image();
