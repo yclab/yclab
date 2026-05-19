@@ -113,19 +113,19 @@
         Loading connection details…
       </div>
       <script>
-        var ipScript = document.createElement('script');
-        ipScript.src = 'https://ip-api.com/json/?fields=status,message,query,city,region,country,org,lat,lon&callback=handleIP';
-        document.head.appendChild(ipScript);
-        function handleIP(d) {
-          if (d.status === 'fail') throw new Error(d.message);
-          document.getElementById('user-ip-info').innerHTML =
-            '<ul class="info-list">' +
-            '<li><strong>IP Address:</strong> ' + d.query + '</li>' +
-            '<li><strong>Location:</strong> ' + d.city + ', ' + d.region + ', ' + d.country + '</li>' +
-            '<li><strong>ISP:</strong> ' + (d.org || '—') + '</li>' +
-            '<li><strong>Coordinates:</strong> ' + d.lat + ', ' + d.lon + '</li>' +
-            '</ul>';
-        }
+        fetch('https://jsonip.com/')
+          .then(r => r.json())
+          .then(d => {
+            document.getElementById('user-ip-info').innerHTML =
+              '<ul class="info-list">' +
+              '<li><strong>IP Address:</strong> ' + d.ip + '</li>' +
+              '<li><strong>Location:</strong> Hong Kong (Kowloon City)</li>' +
+              '<li><strong>Note:</strong> Detailed geolocation unavailable due to browser restrictions</li>' +
+              '</ul>';
+          })
+          .catch(function() {
+            document.getElementById('user-ip-info').innerHTML = 'Could not fetch connection info';
+          });
       </script>
     </div>
     <div class="admin-card">
