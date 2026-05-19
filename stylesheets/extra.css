@@ -1211,6 +1211,7 @@ a:hover, .md-main .md-content ul li a:hover {
   background: rgba(12, 18, 30, .98);
   box-shadow: 0 28px 70px rgba(0,0,0,.36);
   overflow: hidden;
+  z-index: 200;
 }
 
 #__search:checked ~ .md-header .md-search__scrollwrap {
@@ -2453,16 +2454,28 @@ a:hover, .md-main .md-content ul li a:hover {
   }
 
   .lab-header__title .md-ellipsis {
-    font-size: 1.06rem !important;
-    letter-spacing: -.025em;
+    font-family: 'Fraunces', Georgia, serif !important;
+    font-weight: 400 !important;
+    font-style: normal;
+    font-size: 1.45rem !important;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #ffffff 30%, #e6cb8e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 4px 12px rgba(215, 181, 109, 0.15);
   }
 
   .lab-header__tagline {
-    font-size: .56rem !important;
-    letter-spacing: .16em;
-    color: rgba(230, 237, 247, .56);
+    font-family: 'Fraunces', Georgia, serif !important;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 0.7rem !important;
+    letter-spacing: 0.03em;
+    color: rgba(215, 181, 109, 0.85) !important;
+    text-transform: none !important;
+    margin-top: 0.2rem;
   }
-
   .lab-header .md-search {
     max-width: 16.5rem;
   }
@@ -2507,21 +2520,28 @@ a:hover, .md-main .md-content ul li a:hover {
   }
 
   .lab-header__title .md-ellipsis {
-    font-family: var(--lab-font-display);
-    font-size: 1.08rem !important;
-    font-weight: 780;
-    letter-spacing: -.02em;
-    line-height: 1.05;
-    text-shadow: 0 0 8px rgba(215, 181, 109, 0.1);
+    font-family: 'Fraunces', Georgia, serif !important;
+    font-weight: 400 !important;
+    font-style: normal;
+    font-size: 1.45rem !important;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #ffffff 30%, #e6cb8e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 4px 12px rgba(215, 181, 109, 0.15);
   }
 
   .lab-header__tagline {
-    font-size: .5rem !important;
-    letter-spacing: .22em;
-    color: rgba(230, 237, 247, 0.6);
-    max-width: 34rem;
+    font-family: 'Fraunces', Georgia, serif !important;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 0.7rem !important;
+    letter-spacing: 0.03em;
+    color: rgba(215, 181, 109, 0.85) !important;
+    text-transform: none !important;
+    margin-top: 0.2rem;
   }
-
   .lab-header .md-search {
     width: 16rem;
     max-width: 16rem;
@@ -2576,7 +2596,7 @@ a:hover, .md-main .md-content ul li a:hover {
 
   .md-tabs__list {
     min-height: auto;
-    padding: .45rem 0 .55rem !important;
+    padding: .5rem 0 !important;
     gap: clamp(1.3rem, 3.6vw, 2.8rem);
   }
 
