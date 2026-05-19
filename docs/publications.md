@@ -1,38 +1,5 @@
 # Publications
 
-<div class="pub-legend">
-  <p><strong>Badges:</strong> <span class="badge">[First Author]</span> shared first authorship. <span class="badge">[Co-corresponding]</span> shared corresponding authorship.</p>
-  <p><strong>Symbols:</strong> ‡ equal contribution; *** corresponding author.</p>
-</div>
-
-<div class="featured-grid">
-<div class="featured-card">
-  <span class="badge">[First Author]</span><span class="badge">[Co-corresponding]</span>
-  <p><strong>Small-molecule-catalysed deamination enables transcriptome-wide profiling of N6-methyladenosine in RNA.</strong> <em>Nat Chem.</em> 2025.</p>
-  <p>First chemical catalysis approach for m6A profiling that enables transcriptome-wide detection through small-molecule deamination.</p>
-</div>
-
-<div class="featured-card">
-  <span class="badge">[First Author]</span>
-  <p><strong>Ultrafast bisulfite sequencing detection of 5-methylcytosine in DNA and RNA.</strong> <em>Nat Biotechnol.</em> 2024.</p>
-  <p>Ultrafast bisulfite sequencing method for single-base 5mC detection in both DNA and RNA.</p>
-</div>
-
-<div class="featured-card">
-  <span class="badge">[Co-corresponding]</span>
-  <p><strong>Profiling of RNA-binding protein binding sites by in situ reverse transcription-based sequencing.</strong> <em>Nat Methods.</em> 2024.</p>
-  <p>In situ RT-based sequencing approach for transcriptome-wide mapping of RNA-binding protein footprints.</p>
-</div>
-
-<div class="featured-card">
-  <span class="badge">[First Author]</span>
-  <p><strong>Mapping single-cell-resolution cell phylogeny reveals cell population dynamics during organ development.</strong> <em>Nat Methods.</em> 2021.</p>
-  <p>Single-cell lineage tracing framework using CRISPR barcodes to reconstruct cell phylogeny during zebrafish organ development.</p>
-</div>
-</div>
-
----
-
 ## 2025
 
 - Wang, P., **Ye, C.**, Zhao, M., Jiang, B., and He, C. (2025-4). Small-molecule-catalysed deamination enables transcriptome-wide profiling of N6-methyladenosine in RNA. *Nat Chem.* 17, 1042-1052.

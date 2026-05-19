@@ -3,31 +3,39 @@
 Useful links and resources for our research.
 
 <div class="resource-section">
-## Lab Links
-- [Chang Ye on GitHub](https://github.com/y9c)
+  <h2>Lab Links</h2>
+  <ul>
+    <li><a href="https://github.com/y9c">Chang Ye on GitHub</a></li>
+  </ul>
 </div>
 
 <div class="resource-section">
-## Pipelines
-- [**m5C-UBSseq**](https://github.com/y9c/m5C-UBSseq) <span class="sep">—</span> Pipeline for m5C UBS-seq analysis.
-- [**m6A-CAMseq**](https://github.com/y9c/m6A-CAMseq) <span class="sep">—</span> Pipeline for m6A CAM-seq analysis.
-- [**pseudoU-BIDseq**](https://github.com/y9c/pseudoU-BIDseq) <span class="sep">—</span> Pipeline for pseudoU BID-seq analysis.
-- [**m6A-SACseq**](https://github.com/y9c/m6A-SACseq) <span class="sep">—</span> Pipeline for m6A SAC-seq analysis.
-- [**pseudoU-PUMseq**](https://github.com/y9c/pseudoU-PUMseq) <span class="sep">—</span> Pipeline for pseudoU PUM-seq analysis.
-- [**m6A-eTAMseq**](https://github.com/y9c/m6A-eTAMseq) <span class="sep">—</span> Pipeline for m6A eTAM-seq analysis.
+  <h2>Pipelines</h2>
+  <ul>
+    <li><a href="https://github.com/y9c/m5C-UBSseq"><strong>m5C-UBSseq</strong></a><span class="sep">—</span> Pipeline for m5C UBS-seq analysis.</li>
+    <li><a href="https://github.com/y9c/m6A-CAMseq"><strong>m6A-CAMseq</strong></a><span class="sep">—</span> Pipeline for m6A CAM-seq analysis.</li>
+    <li><a href="https://github.com/y9c/pseudoU-BIDseq"><strong>pseudoU-BIDseq</strong></a><span class="sep">—</span> Pipeline for pseudoU BID-seq analysis.</li>
+    <li><a href="https://github.com/y9c/m6A-SACseq"><strong>m6A-SACseq</strong></a><span class="sep">—</span> Pipeline for m6A SAC-seq analysis.</li>
+    <li><a href="https://github.com/y9c/pseudoU-PUMseq"><strong>pseudoU-PUMseq</strong></a><span class="sep">—</span> Pipeline for pseudoU PUM-seq analysis.</li>
+    <li><a href="https://github.com/y9c/m6A-eTAMseq"><strong>m6A-eTAMseq</strong></a><span class="sep">—</span> Pipeline for m6A eTAM-seq analysis.</li>
+  </ul>
 </div>
 
 <div class="resource-section">
-## Tools
-- [**cfutils**](https://github.com/y9c/cfutils) <span class="resource-badge">bio</span><span class="sep">—</span> Chromatogram File Utils
-- [**cutseq**](https://github.com/y9c/cutseq) <span class="resource-badge">tool</span><span class="sep">—</span> Adapter removal for NGS data
-- [**mpileup**](https://github.com/y9c/mpileup) <span class="sep">—</span> Extract nucleotide/read counts from multiple bam files
-- [**cpup**](https://github.com/y9c/cpup) <span class="sep">—</span> Convert mpileup to base count tsv
+  <h2>Tools</h2>
+  <ul>
+    <li><a href="https://github.com/y9c/cfutils"><strong>cfutils</strong></a> <span class="resource-badge">bio</span><span class="sep">—</span> Chromatogram File Utils</li>
+    <li><a href="https://github.com/y9c/cutseq"><strong>cutseq</strong></a> <span class="resource-badge">tool</span><span class="sep">—</span> Adapter removal for NGS data</li>
+    <li><a href="https://github.com/y9c/mpileup"><strong>mpileup</strong></a><span class="sep">—</span> Extract nucleotide/read counts from multiple bam files</li>
+    <li><a href="https://github.com/y9c/cpup"><strong>cpup</strong></a><span class="sep">—</span> Convert mpileup to base count tsv</li>
+  </ul>
 </div>
 
 <div class="resource-section">
-## PolyU Links
-- [The Hong Kong Polytechnic University](https://www.polyu.edu.hk/en/)
-- [Department of Applied Biology and Chemical Technology (ABCT)](https://www.polyu.edu.hk/abct/)
-- [University Library](https://www.lib.polyu.edu.hk/)
+  <h2>PolyU Links</h2>
+  <ul>
+    <li><a href="https://www.polyu.edu.hk/en/">The Hong Kong Polytechnic University</a></li>
+    <li><a href="https://www.polyu.edu.hk/abct/">Department of Applied Biology and Chemical Technology (ABCT)</a></li>
+    <li><a href="https://www.lib.polyu.edu.hk/">University Library</a></li>
+  </ul>
 </div>
