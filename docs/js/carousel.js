@@ -7,6 +7,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const prevBtn = carousel.querySelector('.carousel-control.prev');
     const nextBtn = carousel.querySelector('.carousel-control.next');
     const dotsContainer = carousel.querySelector('.carousel-dots');
+    const heroKicker = carousel.querySelector('[data-hero-kicker]');
+    const heroTitle = carousel.querySelector('[data-hero-title]');
+    const heroDescription = carousel.querySelector('[data-hero-description]');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (!slidesContainer || slides.length <= 1) {
@@ -19,6 +22,16 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentIndex = 0;
     let autoSlideInterval = null;
     let isPaused = reduceMotion;
+
+    function preloadSlideBackground(slide) {
+        const imageUrl = slide.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];
+        if (!imageUrl) return;
+        const image = new Image();
+        image.decoding = 'async';
+        image.src = imageUrl;
+    }
+
+    slides.forEach(preloadSlideBackground);
 
     if (dotsContainer && !dotsContainer.hasChildNodes()) {
         slides.forEach((_, index) => {
@@ -46,8 +59,14 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
     function updateCarousel() {
+        const activeSlide = slides[currentIndex];
         slidesContainer.style.transform = `translateX(${-currentIndex * 100}%)`;
         slides.forEach((slide, index) => slide.classList.toggle('active', index === currentIndex));
+        if (activeSlide) {
+            if (heroKicker) heroKicker.textContent = activeSlide.dataset.kicker || '';
+            if (heroTitle) heroTitle.textContent = activeSlide.dataset.title || '';
+            if (heroDescription) heroDescription.textContent = activeSlide.dataset.description || '';
+        }
         dots.forEach((dot, index) => {
             const isActive = index === currentIndex;
             dot.classList.toggle('active', isActive);
@@ -98,6 +117,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     prevBtn?.addEventListener('click', showPrevSlide);
     nextBtn?.addEventListener('click', showNextSlide);
+    carousel.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') showPrevSlide();
+        if (event.key === 'ArrowRight') showNextSlide();
+    });
+
+    let touchStartX = null;
+    carousel.addEventListener('touchstart', (event) => {
+        touchStartX = event.touches[0]?.clientX ?? null;
+    }, { passive: true });
+    carousel.addEventListener('touchend', (event) => {
+        if (touchStartX === null) return;
+        const deltaX = (event.changedTouches[0]?.clientX ?? touchStartX) - touchStartX;
+        if (Math.abs(deltaX) > 48) {
+            if (deltaX < 0) showNextSlide();
+            else showPrevSlide();
+        }
+        touchStartX = null;
+    }, { passive: true });
     carousel.addEventListener('mouseenter', pause);
     carousel.addEventListener('mouseleave', resume);
     carousel.addEventListener('focusin', pause);
