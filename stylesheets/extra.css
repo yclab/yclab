@@ -1633,6 +1633,7 @@ a:hover, .md-main .md-content ul li a:hover {
 
 @media (max-width: 76.1875em) {
   .lab-header__menu {
+    display: flex;
     border: 1px solid rgba(255,255,255,.09);
     border-radius: .8rem;
     background: rgba(255,255,255,.055);
@@ -1736,9 +1737,13 @@ a:hover, .md-main .md-content ul li a:hover {
     grid-template-columns: 1fr;
   }
   .lab-header__tagline {
-    display: none;
+    font-size: .52rem;
+    letter-spacing: .16em;
+    color: rgba(230, 237, 247, .62);
+    display: inline;
   }
   .lab-header__menu {
+    display: flex;
     border: 1px solid rgba(255,255,255,.09);
     border-radius: .8rem;
     background: rgba(255,255,255,.055);
@@ -2248,15 +2253,6 @@ a:hover, .md-main .md-content ul li a:hover {
     display: none !important;
   }
 }
-  .md-main__inner {
-    justify-content: center;
-  }
-  .md-content {
-    min-width: 0;
-  }
-  .lab-header__menu {
-    display: none !important;
-  }
   .lab-header__title .md-ellipsis {
     font-size: 1rem;
   }
