@@ -1693,10 +1693,12 @@ a:hover, .md-main .md-content ul li a:hover {
     height: calc(100vh - 62px) !important;
     overflow: hidden !important;
     border-radius: 0 !important;
+    touch-action: pan-y !important;
   }
   .md-search__scrollwrap {
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-y !important;
   }
   .md-search-result {
     max-height: none !important;
