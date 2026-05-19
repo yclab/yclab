@@ -113,21 +113,19 @@
         Loading connection details…
       </div>
       <script>
-        fetch('https://ip-api.com/json/?fields=status,message,query,city,region,country,org,lat,lon')
-          .then(r => r.json())
-          .then(d => {
-            if (d.status === 'fail') throw new Error(d.message);
-            document.getElementById('user-ip-info').innerHTML =
-              '<ul class="info-list">' +
-              '<li><strong>IP Address:</strong> ' + d.query + '</li>' +
-              '<li><strong>Location:</strong> ' + d.city + ', ' + d.region + ', ' + d.country + '</li>' +
-              '<li><strong>ISP:</strong> ' + (d.org || '—') + '</li>' +
-              '<li><strong>Coordinates:</strong> ' + d.lat + ', ' + d.lon + '</li>' +
-              '</ul>';
-          })
-          .catch(() => {
-            document.getElementById('user-ip-info').textContent = 'Could not fetch IP info (blocker enabled?)';
-          });
+        var ipScript = document.createElement('script');
+        ipScript.src = 'https://ip-api.com/json/?fields=status,message,query,city,region,country,org,lat,lon&callback=handleIP';
+        document.head.appendChild(ipScript);
+        function handleIP(d) {
+          if (d.status === 'fail') throw new Error(d.message);
+          document.getElementById('user-ip-info').innerHTML =
+            '<ul class="info-list">' +
+            '<li><strong>IP Address:</strong> ' + d.query + '</li>' +
+            '<li><strong>Location:</strong> ' + d.city + ', ' + d.region + ', ' + d.country + '</li>' +
+            '<li><strong>ISP:</strong> ' + (d.org || '—') + '</li>' +
+            '<li><strong>Coordinates:</strong> ' + d.lat + ', ' + d.lon + '</li>' +
+            '</ul>';
+        }
       </script>
     </div>
     <div class="admin-card">
