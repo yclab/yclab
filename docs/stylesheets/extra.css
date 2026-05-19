@@ -1140,6 +1140,9 @@ a:hover, .md-main .md-content ul li a:hover {
 .lab-footer__admin-link:hover {
   color: rgba(154,168,189,.7) !important;
 }
+.lab-footer__meta p .lab-footer__admin-link {
+  color: rgba(154,168,189,.38) !important;
+}
 
 .lab-header__title {
   display: flex;
