@@ -1683,16 +1683,18 @@ a:hover, .md-main .md-content ul li a:hover {
   }
 
   /* Mobile search: prevent overflow beyond viewport */
-  #__search:checked ~ .md-header .md-search__output {
-    position: fixed;
-    top: 3.75rem;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: auto;
-    max-height: calc(100vh - 3.75rem);
-    overflow-y: auto;
-    border-radius: 0;
+  .md-search__output {
+    position: fixed !important;
+    top: 62px !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: calc(100vh - 62px) !important;
+    overflow: hidden !important;
+    border-radius: 0 !important;
+  }
+  .md-search__scrollwrap {
+    height: calc(100vh - 62px) !important;
+    overflow-y: auto !important;
   }
 }
 
@@ -2080,6 +2082,23 @@ a:hover, .md-main .md-content ul li a:hover {
 .md-search-result__meta {
   background: rgba(255,255,255,.04);
   color: var(--lab-muted);
+}
+
+/* Fix search result text on dark background */
+.md-search-result__article {
+  color: var(--lab-text) !important;
+}
+.md-search-result__article h1,
+.md-search-result__article h2,
+.md-search-result__article h3 {
+  color: #f8fbff !important;
+}
+.md-search-result__article p {
+  color: rgba(230, 237, 247, .72) !important;
+}
+.md-search-result__article mark {
+  background: rgba(215, 181, 109, .2);
+  color: var(--lab-gold) !important;
 }
 
 .resource-section li {
