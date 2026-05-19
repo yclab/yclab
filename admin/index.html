@@ -695,18 +695,20 @@
         Loading connection details…
       </div>
       <script>
-        fetch('https://jsonip.com/')
+        fetch('https://ipinfo.io/json')
           .then(r => r.json())
           .then(d => {
+            var loc = (d.loc || '').split(',');
             document.getElementById('user-ip-info').innerHTML =
               '<ul class="info-list">' +
-              '<li><strong>IP Address:</strong> ' + d.ip + '</li>' +
-              '<li><strong>Location:</strong> Hong Kong (Kowloon City)</li>' +
-              '<li><strong>Note:</strong> Detailed geolocation unavailable due to browser restrictions</li>' +
+              '<li><strong>IP Address:</strong> ' + (d.ip || '—') + '</li>' +
+              '<li><strong>Location:</strong> ' + (d.city || '') + ', ' + (d.region || '') + ', ' + (d.country || '') + '</li>' +
+              '<li><strong>ISP:</strong> ' + (d.org || '—') + '</li>' +
+              '<li><strong>Coordinates:</strong> ' + (loc[0] || '') + ', ' + (loc[1] || '') + '</li>' +
               '</ul>';
           })
           .catch(function() {
-            document.getElementById('user-ip-info').innerHTML = 'Could not fetch connection info';
+            document.getElementById('user-ip-info').textContent = 'Could not fetch connection info';
           });
       </script>
     </div>
