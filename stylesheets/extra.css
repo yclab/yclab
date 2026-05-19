@@ -33,6 +33,14 @@ code, pre, .highlight { font-family: 'JetBrains Mono', monospace !important; }
   --lab-font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --lab-wt-bold: 750;
   --lab-wt-black: 850;
+
+  /* Mobile fullscreen search (MkDocs Material overrides) */
+  --lab-search-mobile-bar-height: 2.75rem;
+  --lab-search-mobile-icon-svg: 1.2rem;
+  --lab-search-mobile-option-hit: 2.25rem;
+  --lab-search-mobile-input-pl: 3.1rem;
+  --lab-search-mobile-input-pr: 5rem;
+  --lab-focus-ring-search: rgba(79, 209, 232, 0.42);
 }
 
 body {
@@ -85,12 +93,33 @@ body::after {
 
 
 /* --- Artistic Header Redesign --- */
+
+/* Wraps .md-ellipsis in header.html — tap to go home on mobile */
+.lab-header__title-link {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lab-header__title-link:focus-visible {
+  outline: 2px solid var(--lab-focus-ring-search);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+.lab-header__title-link:active {
+  opacity: 0.9;
+}
+
 .lab-header {
   background: rgba(6, 9, 18, 0.97) !important;
   border-top: 1px solid rgba(215, 181, 109, .42);
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.26);
-  backdrop-filter: blur(18px) saturate(135%);
+  /* backdrop-filter must live on ::before — on the principal box it traps position:fixed .md-search__inner */
   position: sticky !important;
   top: 0;
   height: 4rem;
@@ -101,7 +130,10 @@ body::after {
   content: '';
   position: absolute;
   inset: 0;
+  z-index: 0;
   pointer-events: none;
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  backdrop-filter: blur(18px) saturate(135%);
   background:
     radial-gradient(circle at 18% 25%, rgba(162, 0, 52, .16), transparent 16rem),
     radial-gradient(circle at 78% 15%, rgba(79, 209, 232, .08), transparent 18rem),
@@ -113,6 +145,7 @@ body::after {
   content: '';
   position: absolute;
   inset: 0;
+  z-index: 0;
   pointer-events: none;
   background:
     radial-gradient(circle at 14% 58%, rgba(215,181,109,.14) 0 1.5px, transparent 1.5px 100%),
@@ -443,35 +476,6 @@ body::after {
   .lab-header__menu {
     display: none !important;
   }
-}
-
-
-
-
-.lab-header::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 18% 25%, rgba(162, 0, 52, .16), transparent 16rem),
-    radial-gradient(circle at 78% 15%, rgba(79, 209, 232, .08), transparent 18rem),
-    linear-gradient(90deg, rgba(215, 181, 109, .12), transparent 18%, transparent 82%, rgba(215, 181, 109, .08));
-  opacity: .9;
-}
-
-.lab-header::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 14% 58%, rgba(215,181,109,.14) 0 1.5px, transparent 1.5px 100%),
-    radial-gradient(circle at 86% 38%, rgba(79,209,232,.12) 0 1.5px, transparent 1.5px 100%),
-    linear-gradient(90deg, transparent 0 12%, rgba(255,255,255,.05) 12.15%, transparent 12.35%),
-    linear-gradient(90deg, transparent 0 88%, rgba(255,255,255,.04) 88.1%, transparent 88.3%);
-  background-size: 240px 240px, 300px 300px, 100% 100%, 100% 100%;
-  opacity: .45;
 }
 
 .lab-header .md-header__topic,
@@ -1192,11 +1196,37 @@ a:hover, .md-main .md-content ul li a:hover {
   max-width: none;
 }
 
-#__search:checked ~ .md-header .md-search__inner {
-  width: min(72vw, 56rem);
+/* Header blur is on .lab-header::before so position:fixed search is not trapped */
+
+/* Second magnify control — hide while overlay is open */
+#__search:checked ~ .md-header .lab-header__search-toggle {
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+}
+
+/*
+ * Desktop: limit overlay width. On small screens Material uses a full-viewport
+ * inner (width:100%); a bare #__search rule beats Material's attribute selector
+ * and was shrinking the panel to 72vw. Scoped to min-width:60em like Material.
+ */
+@media screen and (min-width: 60em) {
+  #__search:checked ~ .md-header .md-search__inner {
+    width: min(72vw, 56rem);
+  }
 }
 
 #__search:checked ~ .md-header .md-search__form {
+  /* Collapsed .lab-header styles pin the form to 2.2rem; widen when open */
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  box-sizing: border-box;
   height: 3rem;
   border: 1px solid rgba(148,163,184,.22);
   border-radius: 1rem 1rem 0 0 !important;
@@ -1204,11 +1234,200 @@ a:hover, .md-main .md-content ul li a:hover {
   box-shadow: 0 18px 60px rgba(0,0,0,.34);
 }
 
+@media screen and (max-width: 59.984375em) {
+  /*
+   * Collapse embedded .md-search until open — outer .lab-header__search-toggle opens the dialog.
+   * Avoids two magnify icons and frees horizontal space in the header row.
+   */
+  #__search:not(:checked) ~ .md-header.lab-header .md-search {
+    flex: 0 0 0;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    border: none !important;
+  }
+
+  #__search:checked ~ .md-header.lab-header .md-search {
+    flex: 1 1 auto;
+    min-width: 0 !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    overflow: visible !important;
+  }
+
+  #__search:checked ~ .md-header .md-search__form {
+    border-radius: 0 !important;
+    border: 0;
+    border-bottom: 1px solid var(--lab-border-dim);
+    box-shadow: none;
+    /* Match .md-search__output top below — touch-friendly bar (~44px); tweak --lab-search-mobile-bar-height */
+    height: var(--lab-search-mobile-bar-height);
+    min-height: var(--lab-search-mobile-bar-height);
+    padding-left: max(0.65rem, env(safe-area-inset-left, 0px));
+    padding-right: max(0.45rem, env(safe-area-inset-right, 0px));
+    background: linear-gradient(180deg, rgba(14, 20, 34, 0.99) 0%, rgba(11, 16, 28, 0.98) 100%) !important;
+  }
+
+  /*
+   * Back / search icon stack (two SVGs in one label): Material uses position:absolute on
+   * label.md-search__icon[for=__search]. Global .lab-header .md-search__icon { width:100%;
+   * display:flex } wins in the cascade and breaks vertical alignment on phones.
+   */
+  #__search:checked ~ .md-header.lab-header .md-search__icon[for="__search"] {
+    position: absolute !important;
+    inset-inline-start: max(0.35rem, calc(env(safe-area-inset-left, 0px) + 0.15rem)) !important;
+    inset-inline-end: auto !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: var(--lab-search-mobile-bar-height) !important;
+    height: var(--lab-search-mobile-bar-height) !important;
+    display: grid !important;
+    place-items: center !important;
+    align-content: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    z-index: 3 !important;
+    pointer-events: auto !important;
+    border-radius: 0.65rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #__search:checked ~ .md-header.lab-header .md-search__icon[for="__search"]:active {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  /* Do not set display on these SVGs — Material toggles magnify vs back via :first/:last child */
+  #__search:checked ~ .md-header.lab-header .md-search__icon[for="__search"] svg {
+    width: var(--lab-search-mobile-icon-svg) !important;
+    height: var(--lab-search-mobile-icon-svg) !important;
+  }
+
+  /* Vertically center reset / close — Material uses fixed top:.6rem which drifts on our taller bar */
+  #__search:checked ~ .md-header .md-search__options {
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    inset-inline-end: max(0.2rem, env(safe-area-inset-right, 0px)) !important;
+    inset-inline-start: auto !important;
+    z-index: 4 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.1rem !important;
+  }
+
+  #__search:checked ~ .md-header .md-search__options .md-search__icon {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: var(--lab-search-mobile-option-hit) !important;
+    min-height: var(--lab-search-mobile-option-hit) !important;
+    border-radius: 0.55rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #__search:checked ~ .md-header .md-search__options .md-search__icon:active {
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  /* Reinforce full-screen panel once header blur no longer traps fixed positioning */
+  #__search:checked ~ .md-header .md-search__inner {
+    color-scheme: dark;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: -webkit-fill-available;
+    background: linear-gradient(180deg, rgba(11, 16, 28, 1) 0%, rgba(6, 9, 18, 1) 55%, #060912 100%);
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    z-index: 400 !important;
+  }
+
+  /* Results sheet: slightly deeper tone than the search bar */
+  #__search:checked ~ .md-header .md-search__output {
+    top: var(--lab-search-mobile-bar-height) !important;
+    background: rgba(6, 9, 14, 0.97);
+    border: 0;
+    border-radius: 0 !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    overflow: hidden;
+    z-index: 200;
+  }
+
+  #__search:checked ~ .md-header .md-search__scrollwrap {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+    box-sizing: border-box;
+    height: 100% !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #__search:checked ~ .md-header .md-search__input {
+    font-size: 1rem;
+    line-height: 1.35;
+    height: var(--lab-search-mobile-bar-height) !important;
+    box-sizing: border-box;
+    padding-left: var(--lab-search-mobile-input-pl) !important;
+    padding-right: var(--lab-search-mobile-input-pr) !important;
+    margin: 0 !important;
+    vertical-align: middle;
+  }
+
+  #__search:checked ~ .md-header .md-search__input:focus-visible {
+    outline: 2px solid var(--lab-focus-ring-search);
+    outline-offset: -2px;
+  }
+
+  #__search:checked ~ .md-header .md-search-result__meta {
+    margin: 0;
+    padding: 0.65rem 0.75rem 0.55rem;
+    padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+    padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(0, 0, 0, 0.18);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgba(230, 237, 247, 0.55);
+  }
+
+  #__search:checked ~ .md-header .md-search-result__list {
+    margin: 0;
+    padding: 0.4rem 0 1rem;
+    padding-left: max(0.6rem, env(safe-area-inset-left, 0px));
+    padding-right: max(0.6rem, env(safe-area-inset-right, 0px));
+  }
+
+  #__search:checked ~ .md-header .md-search-result__article {
+    padding: 0.65rem 0.45rem;
+    border-radius: var(--lab-radius-sm);
+    transition: background 0.15s ease;
+  }
+
+  #__search:checked ~ .md-header .md-search-result__article:active {
+    background: rgba(255, 255, 255, 0.045);
+  }
+
+  /* Dim page behind search: avoid backdrop-filter (cost + odd stacking on iOS) */
+  #__search:checked ~ .md-header .md-search__overlay {
+    background: rgba(2, 5, 12, 0.82) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
 #__search:checked ~ .md-header .md-search__input {
-  height: 3rem;
   color: var(--lab-text);
   caret-color: var(--lab-cyan);
-  font-size: .9rem;
+}
+
+@media screen and (min-width: 60em) {
+  #__search:checked ~ .md-header .md-search__input {
+    height: 3rem;
+    font-size: .9rem;
+  }
 }
 
 #__search:checked ~ .md-header .md-search__input::placeholder {
@@ -1219,15 +1438,19 @@ a:hover, .md-main .md-content ul li a:hover {
   color: rgba(230,237,247,.72);
 }
 
-#__search:checked ~ .md-header .md-search__output {
-  top: calc(100% - 1px);
-  border: 1px solid rgba(148,163,184,.22);
-  border-top: 0;
-  border-radius: 0 0 1rem 1rem;
-  background: rgba(12, 18, 30, .98);
-  box-shadow: 0 28px 70px rgba(0,0,0,.36);
-  overflow: hidden;
-  z-index: 200;
+/* Dropdown attachment below the field — desktop/tablet only (not fullscreen mobile) */
+@media screen and (min-width: 60em) {
+  #__search:checked ~ .md-header .md-search__output {
+    top: calc(100% - 1px);
+    bottom: auto;
+    border: 1px solid rgba(148,163,184,.22);
+    border-top: 0;
+    border-radius: 0 0 1rem 1rem;
+    background: rgba(12, 18, 30, .98);
+    box-shadow: 0 28px 70px rgba(0,0,0,.36);
+    overflow: hidden;
+    z-index: 200;
+  }
 }
 
 .md-search__scrollwrap {
@@ -1242,16 +1465,18 @@ a:hover, .md-main .md-content ul li a:hover {
   outline: 0;
 }
 
-#__search:checked ~ .md-header .md-search-result {
-  width: 100%;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-}
+@media screen and (min-width: 60em) {
+  #__search:checked ~ .md-header .md-search-result {
+    width: 100%;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
 
-#__search:checked ~ .md-header .md-search-result__meta {
-  background: rgba(255,255,255,.045);
-  color: rgba(230,237,247,.62);
+  #__search:checked ~ .md-header .md-search-result__meta {
+    background: rgba(255,255,255,.045);
+    color: rgba(230,237,247,.62);
+  }
 }
 
 .md-tabs__item {
@@ -1684,23 +1909,7 @@ a:hover, .md-main .md-content ul li a:hover {
     letter-spacing: -.03em;
   }
 
-  /* Mobile search: fix form width and scroll */
-  .md-search__inner {
-    width: 100% !important;
-  }
-  .md-search__form {
-    width: 100% !important;
-  }
-  .md-search__input {
-    width: 100% !important;
-  }
-  .md-search__output {
-    border-radius: 0 !important;
-  }
-  .md-search__scrollwrap {
-    height: 100% !important;
-    overflow-y: auto !important;
-  }
+  /* Touch-friendly search results (Material handles layout breakpoints) */
   .md-search__options {
     display: flex !important;
   }
@@ -1709,7 +1918,6 @@ a:hover, .md-main .md-content ul li a:hover {
   }
   .md-search-result {
     max-height: none !important;
-  }
   }
 }
 
@@ -2340,6 +2548,8 @@ a:hover, .md-main .md-content ul li a:hover {
     display: none !important;
   }
 }
+
+@media (max-width: 76.1875em) {
   .lab-header__title .md-ellipsis {
     font-size: 1rem;
   }
@@ -2347,8 +2557,7 @@ a:hover, .md-main .md-content ul li a:hover {
     font-size: 0.52rem;
     letter-spacing: 0.18em;
   }
-}
-@media (max-width: 76.1875em) {
+
   .md-sidebar--primary {
     background: radial-gradient(circle at 20% 0%, rgba(162,0,52,.24), transparent 14rem),
       linear-gradient(180deg, rgba(8,13,25,.98), rgba(5,8,15,.99)) !important;
