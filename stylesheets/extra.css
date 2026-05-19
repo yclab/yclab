@@ -1510,7 +1510,7 @@ a:hover, .md-main .md-content ul li a:hover {
   font-variation-settings: 'SOFT' 35, 'WONK' 1;
 }
 
-.md-main h3, .md-main h4, .highlight-card h3, .platform-card h3, .lab-header__title .md-ellipsis {
+.md-main h3, .md-main h4, .highlight-card h3, .platform-card h3 {
   font-family: var(--lab-font-body);
 }
 
@@ -1523,7 +1523,7 @@ a:hover, .md-main .md-content ul li a:hover {
   background: transparent;
 }
 
-.md-drawer, .md-drawer__inner, .md-nav--primary {
+.md-drawer, .md-drawer__inner, .md-nav--primary, .md-sidebar--primary {
   background-color: var(--lab-ink) !important;
   color: var(--lab-text) !important;
 }
@@ -1640,6 +1640,59 @@ a:hover, .md-main .md-content ul li a:hover {
     border: 1px solid rgba(255,255,255,.09);
     border-radius: .8rem;
     background: rgba(255,255,255,.055);
+  }
+
+  /* Mobile sidebar nav styling */
+  .md-sidebar--primary .md-nav__link {
+    min-height: 2.85rem;
+    padding: .78rem .9rem;
+    border: 1px solid transparent;
+    border-radius: .95rem;
+    color: rgba(230,237,247,.76);
+    font-size: .92rem;
+    font-weight: 720;
+    letter-spacing: -.015em;
+  }
+  .md-sidebar--primary .md-nav__link:hover,
+  .md-sidebar--primary .md-nav__link:focus-visible {
+    border-color: rgba(255,255,255,.1) !important;
+    background: rgba(255,255,255,.06) !important;
+    color: #fff !important;
+  }
+  .md-sidebar--primary .md-nav__link--active,
+  .md-sidebar--primary .md-nav__item--active > .md-nav__link {
+    border-color: rgba(215,181,109,.28) !important;
+    background: linear-gradient(135deg, rgba(162,0,52,.58), rgba(215,181,109,.12)) !important;
+    color: #fff !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 12px 28px rgba(162,0,52,.16) !important;
+  }
+  .md-sidebar--primary .md-nav__item {
+    margin: .18rem 0;
+  }
+  .md-sidebar--primary .md-nav__list {
+    padding: .85rem .65rem 1.25rem;
+  }
+  .md-sidebar--primary .md-nav__title {
+    min-height: 5.25rem;
+    padding: 1.05rem 1.1rem;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    background: transparent !important;
+    color: #fff;
+    font-weight: 850;
+    letter-spacing: -.03em;
+  }
+
+  /* Mobile search: prevent overflow beyond viewport */
+  #__search:checked ~ .md-header .md-search__output {
+    position: fixed;
+    top: 3.75rem;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: auto;
+    max-height: calc(100vh - 3.75rem);
+    overflow-y: auto;
+    border-radius: 0;
   }
 }
 
