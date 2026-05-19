@@ -14,3 +14,12 @@ site/
 
 # Sisyphus agent workspace
 .sisyphus/
+
+# Temporary / scratch files
+auto_rebuild.py
+patch.css
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db

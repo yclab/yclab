@@ -1,10 +1,9 @@
-.PHONY: build serve dev clean deploy check lint
+.PHONY: build serve dev clean deploy check lint fmt
 
 PYTHON   := .venv/bin/python
 MKDOCS   := .venv/bin/mkdocs
-BROWSER  := /home/yec/.local/bin/google-chrome
 SITE_DIR := site
-PORT     ?= 8001
+PORT    ?= 8001
 
 build: ## Build the static site
 	$(MKDOCS) build -q
@@ -18,20 +17,25 @@ dev: ## Start MkDocs dev server with live reload
 clean: ## Remove build output
 	rm -rf $(SITE_DIR)
 
-deploy: build ## Push to GitHub (GitHub Actions will deploy)
-	@git status --short
-	@git diff --stat
-	@echo "---"
-	@echo "Commit and push manually, or use: git push origin main"
+deploy: build ## Push to remote (GitHub Actions deploys)
+	@echo "Run: git push origin main"
 
 check: build ## Validate build output
 	@echo "Site built to $(SITE_DIR)/"
-	@find $(SITE_DIR) -name "*.html" | head -3
-	@echo "---"
-	@echo "Total files: $$(find $(SITE_DIR) -type f | wc -l)"
+	@find $(SITE_DIR) -type f | wc -l | xargs -I{} echo "Total files: {}"
 
-lint: ## Lint CSS (requires biome, optional)
+fmt: ## Format CSS (requires biome)
+	@biome format --write docs/stylesheets/extra.css 2>/dev/null || echo "biome not installed — skipping"
+
+lint: ## Lint source files (requires biome)
 	@biome check docs/stylesheets/extra.css 2>/dev/null || echo "biome not installed — skipping CSS lint"
+
+status: ## Quick repo status summary
+	@echo "=== Git status ==="
+	@git status --short
+	@echo ""
+	@echo "=== Local commits ahead ==="
+	@git log --oneline origin/main..HEAD 2>/dev/null || true
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?##' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-12s\033[0m %s\n", $$1, $$2}'
