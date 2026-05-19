@@ -12,8 +12,13 @@
       {% include ".icons/" ~ icon ~ ".svg" %}
     </label>
     {% if config.theme.logo %}
+      {% set logo_url = config.theme.logo | url %}
       <a href="{{ config.site_url | default(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="md-header__button md-logo lab-header__logo" aria-label="{{ config.site_name }}" data-md-component="logo">
-        <img src="{{ config.theme.logo | url }}" alt="{{ config.site_name }}" />
+        <span class="lab-header__logo-motion">
+          <span class="lab-header__logo-visual">
+            <img src="{{ logo_url }}" alt="{{ config.site_name | e }}" decoding="async" />
+          </span>
+        </span>
       </a>
     {% endif %}
     <div class="md-header__title lab-header__title" data-md-component="header-title">
