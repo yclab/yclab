@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function startAutoSlide() {
         if (isPaused || reduceMotion || autoSlideInterval) return;
-        autoSlideInterval = setInterval(showNextSlide, 6000);
+        autoSlideInterval = setInterval(showNextSlide, 3000);
     }
 
     function resetAutoSlide() {

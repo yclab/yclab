@@ -1358,9 +1358,9 @@ a:hover, .md-main .md-content ul li a:hover {
     z-index: 400 !important;
   }
 
-  /* Results sheet: slightly deeper tone than the search bar */
+  /* Results sheet: align below input row (safe area + bar — bar alone misses notch offset) */
   #__search:checked ~ .md-header .md-search__output {
-    top: var(--lab-search-mobile-bar-height) !important;
+    top: calc(env(safe-area-inset-top, 0px) + var(--lab-search-mobile-bar-height)) !important;
     background: rgba(6, 9, 14, 0.97);
     border: 0;
     border-radius: 0 !important;
