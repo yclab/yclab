@@ -21,8 +21,11 @@
   <meta name="twitter:image" content="{{ base_url }}/assets/lab_logo.webp">
   <meta name="theme-color" content="#ffffff">
   {% if page.is_homepage %}
-  {# First carousel slide — discoverable early for LCP (background-image alone is late) #}
-  <link rel="preload" as="image" href="{{ 'assets/image1.webp' | url }}" fetchpriority="high">
+  {# Hero LCP image — responsive preload matches first-slide srcset #}
+  <link rel="preload" as="image"
+        imagesrcset="{{ 'assets/image1-720.webp' | url }} 720w, {{ 'assets/image1-1080.webp' | url }} 1080w, {{ 'assets/image1.webp' | url }} 1408w"
+        imagesizes="100vw"
+        fetchpriority="high">
   {% endif %}
   <link rel="canonical" href="{{ page.canonical_url }}">
   <link rel="icon" href="{{ base_url }}/assets/favicon.ico" sizes="32x32">

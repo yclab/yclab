@@ -820,12 +820,25 @@ a:hover, .md-main .md-content ul li a:hover {
   flex: 0 0 100%;
   min-width: 100%;
   height: 100%;
-  background-position: center;
-  background-size: cover;
+  position: relative;
   background-color: var(--lab-ink);
   backface-visibility: hidden;
+}
+
+.carousel-slide__visual {
+  position: absolute;
+  inset: 0;
   filter: saturate(1.1) contrast(1.04) brightness(.74);
   transform: scale(1.02);
+  transform-origin: center center;
+}
+
+.carousel-slide__media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .carousel-slide::after {
