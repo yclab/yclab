@@ -1685,13 +1685,16 @@ a:hover, .md-main .md-content ul li a:hover {
   }
 
   /* Mobile search: prevent overflow beyond viewport */
+  .md-search__form {
+    width: 100% !important;
+  }
   .md-search__output {
     position: fixed !important;
     top: 62px !important;
     left: 0 !important;
     right: 0 !important;
-    height: auto !important;
-    overflow: auto !important;
+    height: calc(100vh - 62px) !important;
+    overflow-y: auto !important;
     border-radius: 0 !important;
     touch-action: pan-y !important;
   }
