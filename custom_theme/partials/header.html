@@ -1,33 +1,21 @@
-{#- Custom header template with proper structure -#}
-{% set class = "md-header" %}
-{% if "navigation.tabs.sticky" in features %}
-  {% set class = class ~ " md-header--shadow md-header--lifted" %}
-{% elif "navigation.tabs" not in features %}
-  {% set class = class ~ " md-header--shadow" %}
-{% endif %}
-<header class="{{ class }} lab-header" data-md-component="header">
-  <nav class="md-header__inner md-grid lab-header__inner" aria-label="{{ lang.t('header') }}">
-    <label class="md-header__button md-icon lab-header__menu" for="__drawer" aria-label="Open navigation menu">
-      {% set icon = config.theme.icon.drawer or "material/menu" %}
-      {% include ".icons/" ~ icon ~ ".svg" %}
+{# Custom header: logo, site name, tagline, search toggle #}
+<header class="site-header">
+  <div class="site-header__inner">
+    <label class="site-header__menu-btn" for="__drawer" aria-label="Open menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </label>
     {% if config.theme.logo %}
-      <a href="{{ config.site_url | default(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="md-header__button md-logo lab-header__logo" aria-label="{{ config.site_name }}" data-md-component="logo">
+      <a href="{{ config.site_url | default(nav.homepage.url, true) | url }}" class="site-header__logo" aria-label="{{ config.site_name }}">
         <img src="{{ config.theme.logo | url }}" alt="{{ config.site_name }}" />
       </a>
     {% endif %}
-    <div class="md-header__title lab-header__title" data-md-component="header-title">
-      <div class="md-header__ellipsis">
-        <div class="md-header__topic">
-          <span class="md-ellipsis">{{ config.site_name }}</span>
-          <span class="lab-header__tagline">Quantitative biology & molecular systems</span>
-        </div>
-      </div>
+    <div class="site-header__brand">
+      <a href="{{ config.site_url | default(nav.homepage.url, true) | url }}" class="site-header__name">{{ config.site_name }}</a>
+      <span class="site-header__tagline">Quantitative biology &amp; molecular systems</span>
     </div>
-    <label class="md-header__button md-icon lab-header__search-toggle" for="__search" aria-label="Search">
-      {% set icon = config.theme.icon.search or "material/magnify" %}
-      {% include ".icons/" ~ icon ~ ".svg" %}
+    <label class="site-header__search-icon" for="__search" aria-label="Search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-5-5"/></svg>
     </label>
     {% include "partials/search.html" %}
-  </nav>
+  </div>
 </header>

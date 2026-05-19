@@ -1,0 +1,14 @@
+{# Tab navigation bar #}
+{% if config.extra.nav_tabs|default(true) %}
+<nav class="site-nav" aria-label="Site navigation">
+  <ul class="site-nav__list">
+    {% for nav_item in nav %}
+      {% if not nav_item.children %}
+        <li class="site-nav__item{% if nav_item.active %} is-active{% endif %}">
+          <a class="site-nav__link" href="{{ nav_item.url|url }}">{{ nav_item.title }}</a>
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</nav>
+{% endif %}
