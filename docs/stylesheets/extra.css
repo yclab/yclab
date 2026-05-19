@@ -1,6 +1,5 @@
 /* --- Typography --- */
 
-
 html { font-family: var(--lab-font-body); }
 code, pre, .highlight { font-family: 'JetBrains Mono', monospace !important; }
 
@@ -1130,19 +1129,6 @@ a:hover, .md-main .md-content ul li a:hover {
 }
 
 /* People placeholder cards */
-.placeholder-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 15rem;
-  border: 1.5px dashed rgba(255,255,255,.18) !important;
-  background: rgba(255,255,255,.025) !important;
-  box-shadow: none !important;
-  text-align: center;
-  gap: .45rem;
-  transition: border-color .2s;
-}
 
 .placeholder-card:hover {
   border-color: rgba(215,181,109,.35) !important;
@@ -1485,13 +1471,6 @@ a:hover, .md-main .md-content ul li a:hover {
   padding-left: 1.2rem;
 }
 
-.team-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1.35rem;
-  margin: 1.5rem 0;
-}
-
 .md-search__overlay {
   background: rgba(3, 6, 12, .78) !important;
   backdrop-filter: blur(8px);
@@ -1600,15 +1579,11 @@ a:hover, .md-main .md-content ul li a:hover {
   -webkit-overflow-scrolling: touch;
 }
 
-
-
 .md-typeset pre code {
   background: transparent;
   padding: 0;
   color: inherit;
 }
-
-
 
 .md-typeset h2 {
   margin-top: 2.25rem;
@@ -1654,10 +1629,7 @@ a:hover, .md-main .md-content ul li a:hover {
 .md-sidebar .md-nav__link:hover {
   color: var(--lab-cyan) !important;
 }
-.team-grid {
-  grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, .9fr));
-  align-items: stretch;
-}
+
 .team-member {
   min-height: 0;
   padding: 1.25rem;
@@ -1672,10 +1644,7 @@ a:hover, .md-main .md-content ul li a:hover {
   box-shadow: 0 18px 42px rgba(0,0,0,.26);
   margin-bottom: .5rem;
 }
-.pi-card {
-  align-items: flex-start;
-  text-align: left;
-}
+
 .pi-card > img {
   align-self: center;
 }
@@ -1910,7 +1879,7 @@ a:hover, .md-main .md-content ul li a:hover {
 .lab-header__title .md-header__topic[hidden],
 .md-header--shadow .lab-header__title .md-header__topic,
 .md-header--lifted .lab-header__title .md-header__topic {
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: none !important;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
 }
