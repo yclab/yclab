@@ -1740,10 +1740,7 @@ a:hover, .md-main .md-content ul li a:hover {
     grid-template-columns: 1fr;
   }
   .lab-header__tagline {
-    font-size: .52rem;
-    letter-spacing: .16em;
-    color: rgba(230, 237, 247, .62);
-    display: inline;
+    display: none;
   }
   .lab-header__menu {
     display: flex;
