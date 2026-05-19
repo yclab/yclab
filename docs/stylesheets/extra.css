@@ -43,6 +43,25 @@ code, pre, .highlight { font-family: 'JetBrains Mono', monospace !important; }
   --lab-focus-ring-search: rgba(79, 209, 232, 0.42);
 }
 
+/* Header logo: subtle desktop entrance (skipped when user prefers reduced motion) */
+@keyframes lab-logo-intro {
+  from {
+    opacity: 0;
+    transform: translateY(-0.45rem) scale(0.88) rotate(-6deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@media screen and (min-width: 60em) and (prefers-reduced-motion: no-preference) {
+  .lab-header__logo {
+    animation: lab-logo-intro 0.72s cubic-bezier(0.22, 0.61, 0.36, 1) 0.08s both;
+    transform-origin: center center;
+  }
+}
+
 body {
   color: var(--lab-text);
   background: radial-gradient(circle at 28% 30%, rgba(162, 0, 52, .11), transparent 64rem),
