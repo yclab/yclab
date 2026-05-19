@@ -1285,6 +1285,10 @@ a:hover, .md-main .md-content ul li a:hover {
     border: 0;
     border-bottom: 1px solid var(--lab-border-dim);
     box-shadow: none;
+    overflow: hidden !important;
+    isolation: isolate !important;
+    position: relative !important;
+    z-index: 2 !important;
     /* Touch-friendly bar (~44px); tweak --lab-search-mobile-bar-height */
     height: var(--lab-search-mobile-bar-height);
     min-height: var(--lab-search-mobile-bar-height);
@@ -1381,6 +1385,8 @@ a:hover, .md-main .md-content ul li a:hover {
     flex: 1 1 auto !important;
     min-height: 0 !important;
     width: 100% !important;
+    /* Gap avoids sub-pixel overlap: Material form/input use z-index:2 and paint over z-index:1 output */
+    margin-top: max(2px, 0.125rem) !important;
     background: rgba(6, 9, 14, 0.97);
     border: 0;
     border-radius: 0 !important;
@@ -1400,13 +1406,19 @@ a:hover, .md-main .md-content ul li a:hover {
 
   #__search:checked ~ .md-header .md-search__input {
     font-size: 1rem;
-    line-height: 1.35;
+    line-height: 1.2 !important;
     height: var(--lab-search-mobile-bar-height) !important;
+    max-height: var(--lab-search-mobile-bar-height) !important;
     box-sizing: border-box;
     padding-left: var(--lab-search-mobile-input-pl) !important;
     padding-right: var(--lab-search-mobile-input-pr) !important;
     margin: 0 !important;
     vertical-align: middle;
+    position: relative !important;
+    /* Keep below option icons (z-index 3–4); avoids painting over the results seam */
+    z-index: 1 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
   }
 
   #__search:checked ~ .md-header .md-search__input:focus-visible {
