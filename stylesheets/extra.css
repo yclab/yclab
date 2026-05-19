@@ -1684,19 +1684,32 @@ a:hover, .md-main .md-content ul li a:hover {
     letter-spacing: -.03em;
   }
 
-  /* Mobile search: prevent overflow beyond viewport */
+  /* Mobile search: fix form width and scroll */
+  .md-search__inner {
+    width: 100% !important;
+  }
   .md-search__form {
+    width: 100% !important;
+  }
+  .md-search__input {
     width: 100% !important;
   }
   .md-search__output {
     border-radius: 0 !important;
   }
   .md-search__scrollwrap {
-    max-height: calc(100vh - 62px) !important;
+    height: 100% !important;
     overflow-y: auto !important;
+  }
+  .md-search__options {
+    display: flex !important;
+  }
+  .md-search__icon svg {
+    fill: rgba(230, 237, 247, .72) !important;
   }
   .md-search-result {
     max-height: none !important;
+  }
   }
 }
 
