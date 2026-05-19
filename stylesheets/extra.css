@@ -1230,13 +1230,13 @@ a:hover, .md-main .md-content ul li a:hover {
   z-index: 200;
 }
 
-#__search:checked ~ .md-header .md-search__scrollwrap {
+.md-search__scrollwrap {
   width: 100%;
   background: transparent !important;
   scrollbar-color: rgba(79,209,232,.42) transparent;
 }
 
-#__search:checked ~ .md-header .md-search__scrollwrap:focus {
+.md-search__scrollwrap:focus {
   outline: 0;
 }
 
@@ -1695,6 +1695,7 @@ a:hover, .md-main .md-content ul li a:hover {
   .md-search__scrollwrap {
     height: calc(100vh - 62px) !important;
     overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
   }
 }
 
