@@ -31,4 +31,3 @@ extra_javascript:
   - js/external-links.js?defer
 plugins:
   - search
-exclude_docs: 404.md
