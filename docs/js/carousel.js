@@ -57,7 +57,6 @@ document.addEventListener('DOMContentLoaded', () => {
             dot.className = 'dot';
             dot.type = 'button';
             dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
-            dot.addEventListener('click', () => goToSlide(index));
             dotsContainer.appendChild(dot);
         });
     }
@@ -65,9 +64,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const dots = dotsContainer ? Array.from(dotsContainer.querySelectorAll('.dot')) : [];
         dots.forEach((dot, index) => {
             dot.addEventListener('click', () => goToSlide(index));
-            dot.setAttribute('role', 'button');
-            dot.setAttribute('tabindex', '0');
-            dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
             dot.addEventListener('keydown', (event) => {
                 if (event.key === 'Enter' || event.key === ' ') {
                     event.preventDefault();
