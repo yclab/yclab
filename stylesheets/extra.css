@@ -162,7 +162,7 @@ body::after {
 }
 
 .lab-header {
-  background: rgba(6, 9, 18, 0.97) !important;
+  background: rgba(6, 9, 18, 0.97);
   border-top: 1px solid rgba(215, 181, 109, .42);
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.26);
@@ -220,7 +220,7 @@ body::after {
 .lab-header__logo {
   display: grid;
   place-items: center;
-  margin: 0 !important;
+  margin: 0;
 }
 
 .lab-header__logo-motion {
@@ -247,7 +247,7 @@ body::after {
 .lab-header__logo-visual img {
   grid-area: 1 / 1;
   width: 1.72rem;
-  height: 1.72rem !important;
+  height: 1.72rem;
   object-fit: contain;
 }
 
@@ -305,7 +305,7 @@ body::after {
   padding: 0;
   border: 1px solid var(--lab-border);
   border-radius: var(--lab-radius-pill);
-  background: rgba(255, 255, 255, .055) !important;
+  background: rgba(255, 255, 255, .055);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
   height: 2.15rem;
 }
@@ -345,11 +345,11 @@ body::after {
 }
 
 .md-main {
-  background: transparent !important;
+  background: transparent;
 }
 
 .md-content {
-  background: transparent !important;
+  background: transparent;
   border: 0;
   border-radius: 0;
   box-shadow: none;
@@ -747,7 +747,7 @@ a:hover, .md-main .md-content ul li a:hover {
 .lab-footer {
   margin-top: 0;
   padding: 2.5rem 0;
-  background: linear-gradient(180deg, rgba(7,11,20,.98), rgba(5,8,15,.98)) !important;
+  background: linear-gradient(180deg, rgba(7,11,20,.98), rgba(5,8,15,.98));
   border-top: 1px solid rgba(215,181,109,.16);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.03);
 }
@@ -818,16 +818,16 @@ a:hover, .md-main .md-content ul li a:hover {
   color: rgba(154,168,189,.5);
 }
 .lab-footer__admin-link {
-  color: rgba(154,168,189,.38) !important;
+  color: rgba(154,168,189,.38);
   text-decoration: none;
   font-size: .7rem;
   transition: color .2s;
 }
 .lab-footer__admin-link:hover {
-  color: rgba(154,168,189,.7) !important;
+  color: rgba(154,168,189,.7);
 }
 .lab-footer__meta p .lab-footer__admin-link {
-  color: rgba(154,168,189,.38) !important;
+  color: rgba(154,168,189,.38);
 }
 
 .lab-header__title {
