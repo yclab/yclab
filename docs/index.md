@@ -22,7 +22,7 @@ hide:
       </div>
     </div>
   </div>
-  <div class="hero-overlay-content">
+  <div class="hero-overlay-content" aria-live="polite" aria-atomic="true">
     <div class="hero-kicker" data-hero-kicker>RNA Modification · Epigenomics</div>
     <h1 data-hero-title>Decoding RNA marks with molecular precision.</h1>
     <h3 data-hero-description>We develop chemical biology and sequencing strategies to map RNA modifications, structures, and protein-RNA interactions at quantitative resolution.</h3>
