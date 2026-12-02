@@ -8,17 +8,17 @@ hide:
   <div class="carousel-slides">
     <div class="carousel-slide active" data-kicker="RNA Modification · Epigenomics" data-title="Decoding RNA marks with molecular precision." data-description="We develop chemical biology and sequencing strategies to map RNA modifications, structures, and protein-RNA interactions at quantitative resolution.">
       <div class="carousel-slide__visual">
-        <img class="carousel-slide__media" src="./assets/image1.webp" srcset="./assets/image1-720.webp 720w, ./assets/image1-1080.webp 1080w, ./assets/image1.webp 1408w" sizes="100vw" width="1408" height="768" alt="" fetchpriority="high" decoding="async" />
+        <img class="carousel-slide__media" src="./assets/image1.webp" srcset="./assets/image1-720.webp 720w, ./assets/image1-1080.webp 1080w, ./assets/image1.webp 1408w" sizes="100vw" width="1408" height="786" alt="" fetchpriority="high" decoding="async" />
       </div>
     </div>
     <div class="carousel-slide" data-kicker="Cell History · Cellular Ancestry" data-title="Reconstructing how cells diversify over time." data-description="We combine lineage recording, single-cell measurements, and computational phylogeny to connect cellular ancestry with molecular state.">
       <div class="carousel-slide__visual">
-        <img class="carousel-slide__media" src="./assets/banner-lineage.webp" srcset="./assets/banner-lineage-720.webp 720w, ./assets/banner-lineage.webp 1408w" sizes="100vw" width="1408" height="786" alt="" decoding="async" />
+        <img class="carousel-slide__media" src="./assets/banner-lineage.webp" srcset="./assets/banner-lineage-720.webp 720w, ./assets/banner-lineage-1080.webp 1080w, ./assets/banner-lineage.webp 1408w" sizes="100vw" width="1408" height="786" alt="" decoding="async" />
       </div>
     </div>
     <div class="carousel-slide" data-kicker="AI for Science · Molecular Design" data-title="Designing molecular tools for biology." data-description="We integrate AI-guided protein and RNA design with experimental platforms to create new readers, writers, and perturbation tools.">
       <div class="carousel-slide__visual">
-        <img class="carousel-slide__media" src="./assets/banner-ai-design.webp" srcset="./assets/banner-ai-design-720.webp 720w, ./assets/banner-ai-design.webp 1408w" sizes="100vw" width="1408" height="786" alt="" decoding="async" />
+        <img class="carousel-slide__media" src="./assets/banner-ai-design.webp" srcset="./assets/banner-ai-design-720.webp 720w, ./assets/banner-ai-design-1080.webp 1080w, ./assets/banner-ai-design.webp 1408w" sizes="100vw" width="1408" height="786" alt="" decoding="async" />
       </div>
     </div>
   </div>

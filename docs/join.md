@@ -7,6 +7,7 @@ We believe science thrives when curiosity meets rigor. Our lab culture is built 
 <div class="join-callout" markdown="1">
 <h2>How to Apply</h2>
 <p>Send your application to <a href="mailto:chang.ye@polyu.edu.hk">chang.ye@polyu.edu.hk</a> with subject line <code>[Prospective Student/Postdoc] Your Name</code>. Include your CV, a brief statement of research interests, and contact information for two references.</p>
+<p><a href="mailto:chang.ye@polyu.edu.hk?subject=%5BProspective%20Student%2FPostdoc%5D%20Your%20Name" class="button-join">Email Application</a></p>
 </div>
 
 <div class="join-grid">

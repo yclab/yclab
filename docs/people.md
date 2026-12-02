@@ -2,14 +2,15 @@
 
 <div class="team-grid">
   <div class="team-member pi-card">
-    <img src="../assets/chang_ye_pi.webp" alt="Dr. Chang Ye" fetchpriority="high" decoding="async">
+    <img src="../assets/chang_ye_pi.webp" alt="Dr. Chang Ye" width="128" height="128" fetchpriority="high" decoding="async">
     <h3>Dr. Chang Ye</h3>
     <p class="title">Principal Investigator / Assistant Professor</p>
     <p class="bio">Dr. Chang Ye is an Assistant Professor at The Hong Kong Polytechnic University. His research focuses on developing innovative sequencing technologies and computational approaches to decipher epigenetic regulation in RNA and DNA, and to trace cell lineages. He is passionate about exploring the evolutionary roles of these molecular mechanisms.</p>
     <div class="team-links">
       <a href="mailto:chang.ye@polyu.edu.hk" class="team-link" title="Email">Email</a>
-      <a href="https://scholar.google.com/citations?user=-kbjMS8AAAAJ" class="team-link" target="_blank" title="Google Scholar">Scholar</a>
-      <a href="https://github.com/y9c" class="team-link" target="_blank" title="GitHub">GitHub</a>
+      <a href="https://scholar.google.com/citations?user=-kbjMS8AAAAJ" class="team-link" target="_blank" rel="noopener" title="Google Scholar">Scholar</a>
+      <a href="https://github.com/yclab" class="team-link" target="_blank" rel="noopener" title="Lab GitHub">Lab GitHub</a>
+      <a href="https://github.com/y9c" class="team-link" target="_blank" rel="noopener" title="Personal GitHub">GitHub</a>
     </div>
   </div>
 
@@ -43,13 +44,13 @@
     <p class="title">Research Assistant</p>
   </div>
 
-  <div class="team-member placeholder-card">
+  <a href="../join/" class="team-member placeholder-card placeholder-card--link">
     <div class="avatar-placeholder">
-      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2v-5"/></svg>
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2v-5"/></svg>
     </div>
     <h3>Future Members</h3>
-    <p class="title">Postdoc / PhD / MPhil / RA</p>
-  </div>
+    <p class="title">Postdoc / PhD / MPhil / RA &rarr;</p>
+  </a>
 </div>
 
 <div class="join-us-section people-join-card">
