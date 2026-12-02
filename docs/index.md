@@ -13,12 +13,12 @@ hide:
     </div>
     <div class="carousel-slide" data-kicker="Cell History · Cellular Ancestry" data-title="Reconstructing how cells diversify over time." data-description="We combine lineage recording, single-cell measurements, and computational phylogeny to connect cellular ancestry with molecular state.">
       <div class="carousel-slide__visual">
-        <img class="carousel-slide__media" src="./assets/cell-lineage-clean.svg" width="1408" height="768" alt="" decoding="async" />
+        <img class="carousel-slide__media" src="./assets/banner-lineage.webp" width="1408" height="786" alt="" decoding="async" />
       </div>
     </div>
     <div class="carousel-slide" data-kicker="AI for Science · Molecular Design" data-title="Designing molecular tools for biology." data-description="We integrate AI-guided protein and RNA design with experimental platforms to create new readers, writers, and perturbation tools.">
       <div class="carousel-slide__visual">
-        <img class="carousel-slide__media" src="./assets/ai-protein-rna-design.svg" width="1408" height="768" alt="" decoding="async" />
+        <img class="carousel-slide__media" src="./assets/banner-ai-design.webp" width="1408" height="786" alt="" decoding="async" />
       </div>
     </div>
   </div>
@@ -57,7 +57,7 @@ hide:
         </div>
       </article>
       <article class="research-focus-card" id="cell-history">
-        <img src="./assets/cell-lineage-clean.svg" alt="Cell lineage tracing illustration" loading="lazy" decoding="async" class="progressive-img">
+        <img src="./assets/banner-lineage.webp" alt="Cell lineage tracing illustration" loading="lazy" decoding="async" class="progressive-img">
         <div>
           <span class="card-label">Cell History</span>
           <h3>Lineage tracing and cellular ancestry</h3>
@@ -69,7 +69,7 @@ hide:
         </div>
       </article>
       <article class="research-focus-card" id="ai-science">
-        <img src="./assets/ai-protein-rna-design.svg" alt="AI-guided protein and RNA design illustration" loading="lazy" decoding="async" class="progressive-img">
+        <img src="./assets/banner-ai-design.webp" alt="AI-guided protein and RNA design illustration" loading="lazy" decoding="async" class="progressive-img">
         <div>
           <span class="card-label">AI for Science</span>
           <h3>Designing molecular tools</h3>
@@ -87,10 +87,38 @@ hide:
     <p class="section-eyebrow">Platform Logic</p>
     <h2>From Chemistry to Computation</h2>
     <div class="platform-grid">
-      <div class="platform-card"><span>01</span><h3>Perturb</h3><p>Use chemical reactions and engineered molecules to reveal hidden biological signals.</p></div>
-      <div class="platform-card"><span>02</span><h3>Sequence</h3><p>Convert molecular events into high-throughput, quantitative sequencing readouts.</p></div>
-      <div class="platform-card"><span>03</span><h3>Model</h3><p>Infer structure, regulation and cellular histories from complex multi-omic data.</p></div>
-      <div class="platform-card"><span>04</span><h3>Design</h3><p>Feed measurements back into protein and RNA design for functional discovery.</p></div>
+      <div class="platform-card">
+        <div class="platform-card__head">
+          <span>01</span>
+          <svg class="platform-card__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
+        </div>
+        <h3>Perturb</h3>
+        <p>Use chemical reactions and engineered molecules to reveal hidden biological signals.</p>
+      </div>
+      <div class="platform-card">
+        <div class="platform-card__head">
+          <span>02</span>
+          <svg class="platform-card__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l2-5 3 10 3-7 2 2h5"/></svg>
+        </div>
+        <h3>Sequence</h3>
+        <p>Convert molecular events into high-throughput, quantitative sequencing readouts.</p>
+      </div>
+      <div class="platform-card">
+        <div class="platform-card__head">
+          <span>03</span>
+          <svg class="platform-card__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.2 7.5 10.8 16M15.8 7.5 13.2 16M8.5 6h7"/></svg>
+        </div>
+        <h3>Model</h3>
+        <p>Infer structure, regulation and cellular histories from complex multi-omic data.</p>
+      </div>
+      <div class="platform-card">
+        <div class="platform-card__head">
+          <span>04</span>
+          <svg class="platform-card__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4c0 4 10 4 10 8s-10 4-10 8"/><path d="M17 4c0 4-10 4-10 8s10 4 10 8"/></svg>
+        </div>
+        <h3>Design</h3>
+        <p>Feed measurements back into protein and RNA design for functional discovery.</p>
+      </div>
     </div>
   </section>
 
