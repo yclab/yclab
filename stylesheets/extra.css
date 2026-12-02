@@ -2,6 +2,8 @@
 
 html {
   font-family: var(--lab-font-body);
+  background-color: #060912 !important;
+  color-scheme: dark;
   overflow-y: scroll;
   scrollbar-gutter: stable;
 }
@@ -99,11 +101,11 @@ code, pre, .highlight { font-family: 'JetBrains Mono', monospace !important; }
 
 body {
   color: var(--lab-text);
-  background: radial-gradient(circle at 28% 30%, rgba(162, 0, 52, .11), transparent 64rem),
+  background-color: #0a0f1a;
+  background-image: radial-gradient(circle at 28% 30%, rgba(162, 0, 52, .11), transparent 64rem),
     radial-gradient(circle at 72% 36%, rgba(79, 209, 232, .1), transparent 68rem),
     radial-gradient(circle at 50% 92%, rgba(215, 181, 109, .055), transparent 50rem),
     linear-gradient(135deg, #0a0f1a 0%, #0b1422 52%, #101827 100%);
-  background-attachment: fixed;
 }
 
 body::before {
@@ -112,6 +114,7 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  transform: translateZ(0);
   background-image:
     linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px),
@@ -130,6 +133,7 @@ body::after {
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  transform: translateZ(0);
   background:
     radial-gradient(circle at 16% 22%, rgba(79,209,232,.09) 0 2px, transparent 2px 100%),
     radial-gradient(circle at 74% 18%, rgba(215,181,109,.09) 0 2px, transparent 2px 100%),
