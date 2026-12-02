@@ -3130,14 +3130,139 @@ body {
   opacity: 1;
 }
 
-/* Gradient spine for Research timeline */
+/* Clean timeline spine & node alignment */
 .timeline {
-  border-left: 2px solid transparent;
-  border-image: linear-gradient(180deg, var(--lab-cyan), var(--lab-gold), rgba(215, 181, 109, 0.15)) 1;
+  position: relative;
+  padding-left: 1.85rem;
+  margin: 1.5rem 0 2rem;
+  border: 0 !important;
+  border-image: none !important;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 0.45rem;
+  bottom: 0.75rem;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--lab-cyan), var(--lab-gold), rgba(215, 181, 109, 0.15));
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 1.35rem;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -1.85rem;
+  top: 0.35rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--lab-cyan);
+  box-shadow: 0 0 0 4px rgba(79, 209, 232, .16), 0 0 18px rgba(79, 209, 232, .35);
+}
+
+.timeline-date {
+  color: var(--lab-gold);
+  font-size: 0.82rem;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.2rem;
+}
+
+.timeline-content > p:first-child {
+  color: #f8fbff;
+  font-weight: 650;
+  margin: 0 0 0.45rem;
+}
+
+.timeline-note {
+  margin: 0 !important;
+  padding: 0.75rem 1rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-left: 2px solid rgba(94, 234, 212, 0.45) !important;
+  border-radius: 0.75rem !important;
+  background: rgba(15, 23, 42, 0.55) !important;
 }
 
 @media (max-width: 900px) {
   .lab-dna-bg {
     display: none;
+  }
+}
+
+/* Smooth anchor offset below sticky header + tabs */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset [id] {
+  scroll-margin-top: 8.5rem;
+}
+
+/* Subtle Ken Burns motion on active hero slide */
+@keyframes lab-ken-burns {
+  from { transform: scale(1.01); }
+  to { transform: scale(1.06); }
+}
+
+.carousel-slide.active .carousel-slide__visual {
+  animation: lab-ken-burns 6s ease-out forwards;
+}
+
+/* Publications: highlight PI name + year filter bar */
+.md-typeset:has(#publications) > ul > li strong {
+  color: #f1d78f;
+  background: rgba(215, 181, 109, 0.12);
+  padding: 0.04em 0.25em;
+  border-radius: 0.25rem;
+  font-weight: 700;
+}
+
+.pub-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.pub-filter-btn {
+  padding: 0.42rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--lab-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pub-filter-btn:hover {
+  border-color: rgba(215, 181, 109, 0.4);
+  color: #fff;
+}
+
+.pub-filter-btn.active {
+  background: rgba(215, 181, 109, 0.16);
+  border-color: rgba(215, 181, 109, 0.5);
+  color: var(--lab-gold);
+}
+
+.pub-hidden {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-slide.active .carousel-slide__visual {
+    animation: none !important;
   }
 }
