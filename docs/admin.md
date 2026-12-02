@@ -80,12 +80,6 @@
   <div class="admin-card">
     <h2>Visitor Statistics</h2>
     <div id="visitor-statistics" style="margin-top: 1rem;">
-      <script>
-        var script = document.createElement('script');
-        script.async = true;
-        script.src = '//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
-        document.head.appendChild(script);
-      </script>
       <div class="stat-grid">
         <div class="stat-box">
           <div class="stat-label">Total Page Views</div>
@@ -100,8 +94,21 @@
         <strong>Note:</strong> You are viewing this on localhost. Deploy to <strong>yech.science</strong> for accurate stats.
       </div>
       <script>
-        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
-          document.getElementById('localhost-warning').style.display = 'block';
+        (function() {
+          var pvEl = document.getElementById('busuanzi_value_site_pv');
+          var uvEl = document.getElementById('busuanzi_value_site_uv');
+          var script = document.createElement('script');
+          script.async = true;
+          script.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+          script.onerror = function() {
+            if (pvEl && pvEl.textContent === '…') pvEl.textContent = '—';
+            if (uvEl && uvEl.textContent === '…') uvEl.textContent = '—';
+          };
+          document.head.appendChild(script);
+          if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+            document.getElementById('localhost-warning').style.display = 'block';
+          }
+        })();
       </script>
     </div>
   </div>
@@ -113,27 +120,50 @@
         Loading connection details…
       </div>
       <script>
-        fetch('https://ipinfo.io/json')
-          .then(r => r.json())
-          .then(d => {
-            var loc = (d.loc || '').split(',');
-            document.getElementById('user-ip-info').innerHTML =
-              '<ul class="info-list">' +
-              '<li><strong>IP Address:</strong> ' + (d.ip || '—') + '</li>' +
-              '<li><strong>Location:</strong> ' + (d.city || '') + ', ' + (d.region || '') + ', ' + (d.country || '') + '</li>' +
-              '<li><strong>ISP:</strong> ' + (d.org || '—') + '</li>' +
-              '<li><strong>Coordinates:</strong> ' + (loc[0] || '') + ', ' + (loc[1] || '') + '</li>' +
-              '</ul>';
-          })
-          .catch(function() {
-            document.getElementById('user-ip-info').textContent = 'Could not fetch connection info';
-          });
+        (function() {
+          var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 5000) : null;
+          fetch('https://ipinfo.io/json', ctrl ? { signal: ctrl.signal } : {})
+            .then(function(r) { return r.json(); })
+            .then(function(d) {
+              if (timer) clearTimeout(timer);
+              var loc = (d.loc || '').split(',');
+              document.getElementById('user-ip-info').innerHTML =
+                '<ul class="info-list">' +
+                '<li><strong>IP Address:</strong> ' + (d.ip || '—') + '</li>' +
+                '<li><strong>Location:</strong> ' + (d.city || '') + ', ' + (d.region || '') + ', ' + (d.country || '') + '</li>' +
+                '<li><strong>ISP:</strong> ' + (d.org || '—') + '</li>' +
+                '<li><strong>Coordinates:</strong> ' + (loc[0] || '') + ', ' + (loc[1] || '') + '</li>' +
+                '</ul>';
+            })
+            .catch(function() {
+              document.getElementById('user-ip-info').textContent = 'Could not fetch connection info.';
+            });
+        })();
       </script>
     </div>
     <div class="admin-card">
       <h3>Global Visitor Map</h3>
-      <div class="map-wrap">
-        <script type="text/javascript" id="clstr_globe" src="//clustrmaps.com/globe.js?d=dP22PMYANRZlWVfwm3qfSXQ2tTipAmg_LqwCETW3ypQ"></script>
+      <div class="map-wrap" id="clstr-map-wrap">
+        <script type="text/javascript" id="clstr_globe" src="https://clustrmaps.com/globe.js?d=dP22PMYANRZlWVfwm3qfSXQ2tTipAmg_LqwCETW3ypQ" onerror="window.__clstrFailed=true"></script>
+        <p id="clstr-fallback" style="display:none; margin: .75rem 0 0; font-size: .84rem; color: rgba(203,213,225,.72);">
+          Global visitor map unavailable (blocked by network/ad-blocker or failed to load).
+        </p>
+        <script>
+          (function() {
+            var wrap = document.getElementById('clstr-map-wrap');
+            var fallback = document.getElementById('clstr-fallback');
+            function checkMap() {
+              if (!wrap || !fallback) return;
+              var hasWidget = wrap.querySelector('canvas, iframe, img, a[href*="clustrmaps"]');
+              if (window.__clstrFailed || !hasWidget) {
+                fallback.style.display = 'block';
+              }
+            }
+            if (window.__clstrFailed) checkMap();
+            else setTimeout(checkMap, 3000);
+          })();
+        </script>
       </div>
     </div>
   </div>
