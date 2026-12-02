@@ -5,23 +5,22 @@
 {% block site_meta %}
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-      {% if page.meta and page.meta.description %}
-        <meta name="description" content="{{ page.meta.description }}">
-      {% elif config.site_description %}
-        <meta name="description" content="{{ config.site_description }}">
+      {% set meta_desc = (page.meta.description if page and page.meta and page.meta.description else config.site_description) %}
+      {% if meta_desc %}
+        <meta name="description" content="{{ meta_desc }}">
       {% endif %}
-      {% if page.meta and page.meta.author %}
+      {% if page and page.meta and page.meta.author %}
         <meta name="author" content="{{ page.meta.author }}">
       {% elif config.site_author %}
         <meta name="author" content="{{ config.site_author }}">
       {% endif %}
-      {% if page.canonical_url %}
+      {% if page and page.canonical_url %}
         <link rel="canonical" href="{{ page.canonical_url }}">
       {% endif %}
-      {% if page.previous_page %}
+      {% if page and page.previous_page %}
         <link rel="prev" href="{{ page.previous_page.url | url }}">
       {% endif %}
-      {% if page.next_page %}
+      {% if page and page.next_page %}
         <link rel="next" href="{{ page.next_page.url | url }}">
       {% endif %}
       {% if config.extra.alternate is iterable %}
@@ -33,7 +32,13 @@
         <link rel="alternate" type="application/rss+xml" title="{{ lang.t('rss.created') }}" href="{{ 'feed_rss_created.xml' | url }}">
         <link rel="alternate" type="application/rss+xml" title="{{ lang.t('rss.updated') }}" href="{{ 'feed_rss_updated.xml' | url }}">
       {% endif %}
-      <link rel="icon" href="{{ config.theme.favicon | url }}">
+      <link rel="icon" href="{{ 'assets/favicon.ico' | url }}" sizes="32x32">
+      <link rel="icon" type="image/png" sizes="16x16" href="{{ 'assets/favicon-16.png' | url }}">
+      <link rel="icon" type="image/png" sizes="32x32" href="{{ 'assets/favicon-32.png' | url }}">
+      <link rel="icon" type="image/png" sizes="48x48" href="{{ 'assets/favicon-48.png' | url }}">
+      <link rel="icon" type="image/png" sizes="192x192" href="{{ 'assets/favicon-192.png' | url }}">
+      <link rel="apple-touch-icon" sizes="180x180" href="{{ 'assets/favicon-192.png' | url }}">
+      <meta name="theme-color" content="#060912">
       <meta name="generator" content="mkdocs-{{ mkdocs_version }}, mkdocs-material-9.7.0">
 {% endblock %}
 
@@ -41,36 +46,51 @@
 {% endblock %}
 
 {% block htmltitle %}
-  {% if page and page.meta and page.meta.description %}
-    <meta name="description" content="{{ page.meta.description }}">
-  {% elif config.site_description %}
-    <meta name="description" content="{{ config.site_description }}">
-  {% endif %}
+  {% set social_title = config.site_name ~ " — Quantitative Biology & Epigenomics | PolyU" if (page and page.is_homepage) else ((page.title ~ " | " ~ config.site_name) if (page and page.title) else config.site_name) %}
+  {% set social_desc = (page.meta.description if page and page.meta and page.meta.description else config.site_description) %}
+  {% set social_img = (config.site_url | default('https://yech.science/', true)) ~ "assets/image1.webp" %}
+  <title>{{ social_title }}</title>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ config.site_name }}">
-  <meta property="og:title" content="{{ page.title }} | {{ config.site_name }}">
-  <meta property="og:description" content="{{ config.site_description }}">
+  <meta property="og:title" content="{{ social_title }}">
+  <meta property="og:description" content="{{ social_desc }}">
+  {% if page and page.canonical_url %}
   <meta property="og:url" content="{{ page.canonical_url }}">
-  <meta property="og:image" content="{{ base_url }}/assets/lab_logo.webp">
+  {% endif %}
+  <meta property="og:image" content="{{ social_img }}">
+  <meta property="og:image:width" content="1408">
+  <meta property="og:image:height" content="786">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ page.title }} | {{ config.site_name }}">
-  <meta name="twitter:description" content="{{ config.site_description }}">
-  <meta name="twitter:image" content="{{ base_url }}/assets/lab_logo.webp">
-  <meta name="theme-color" content="#ffffff">
-  {% if page.is_homepage %}
+  <meta name="twitter:title" content="{{ social_title }}">
+  <meta name="twitter:description" content="{{ social_desc }}">
+  <meta name="twitter:image" content="{{ social_img }}">
+  {% if page and page.is_homepage %}
   {# Hero LCP image — responsive preload matches first-slide srcset #}
   <link rel="preload" as="image"
         imagesrcset="{{ 'assets/image1-720.webp' | url }} 720w, {{ 'assets/image1-1080.webp' | url }} 1080w, {{ 'assets/image1.webp' | url }} 1408w"
         imagesizes="100vw"
         fetchpriority="high">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ResearchOrganization",
+    "name": "Chang Ye Lab",
+    "url": "https://yech.science/",
+    "description": {{ config.site_description | tojson }},
+    "parentOrganization": {
+      "@type": "CollegeOrUniversity",
+      "name": "The Hong Kong Polytechnic University",
+      "department": "Department of Life Sciences",
+      "url": "https://www.polyu.edu.hk/ls/"
+    },
+    "sameAs": [
+      "https://github.com/yclab",
+      "https://github.com/y9c",
+      "https://scholar.google.com/citations?user=-kbjMS8AAAAJ"
+    ]
+  }
+  </script>
   {% endif %}
-  <link rel="icon" href="{{ base_url }}/assets/favicon.ico" sizes="32x32">
-  <link rel="icon" type="image/png" sizes="16x16" href="{{ base_url }}/assets/favicon-16.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="{{ base_url }}/assets/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="48x48" href="{{ base_url }}/assets/favicon-48.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="{{ base_url }}/assets/favicon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="{{ base_url }}/assets/favicon-192.png">
-  {{ super() }}
 {% endblock %}
 
 {% block styles %}
