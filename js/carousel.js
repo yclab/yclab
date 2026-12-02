@@ -197,3 +197,18 @@ document.querySelectorAll('.progressive-img').forEach(img => {
     if (!el.classList.contains('is-visible')) observer.observe(el);
   });
 })();
+
+/* Mouse-tracking molecular spotlight on cards */
+(() => {
+  if (window.matchMedia('(hover: none)').matches) return;
+  const cards = document.querySelectorAll(
+    '.research-focus-card, .platform-card, .interest-card, .team-member, .join-card, .resource-section'
+  );
+  cards.forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    });
+  });
+})();
