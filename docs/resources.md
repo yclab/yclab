@@ -50,7 +50,7 @@ Open-source pipelines, bioinformatics tools, and useful links from the Chang Ye 
       <li><a href="https://github.com/y9c"><strong>Chang Ye on GitHub</strong></a><span class="sep">—</span> Personal repositories &amp; tools (<code>y9c</code>)</li>
       <li><a href="https://scholar.google.com/citations?user=-kbjMS8AAAAJ"><strong>Google Scholar</strong></a><span class="sep">—</span> Publication &amp; citation profile</li>
       <li><a href="https://www.polyu.edu.hk/en/">The Hong Kong Polytechnic University</a></li>
-      <li><a href="https://www.polyu.edu.hk/abct/">Department of Applied Biology and Chemical Technology (ABCT)</a></li>
+      <li><a href="https://www.polyu.edu.hk/ls/">Department of Life Sciences (LS)</a></li>
       <li><a href="https://www.lib.polyu.edu.hk/">PolyU University Library</a></li>
     </ul>
   </div>
