@@ -419,13 +419,17 @@ a:hover, .md-typeset a:hover, .md-main .md-content ul li a:hover {
 }
 
 .team-member .avatar-placeholder {
+  display: grid;
+  place-items: center;
   width: 72px;
   height: 72px;
   border-radius: 50%;
   background: linear-gradient(135deg, rgba(162,0,52,.35), rgba(79,209,232,.18));
-  border: 2px solid rgba(255,255,255,.1);
+  border: 2px solid rgba(255,255,255,.12);
+  color: rgba(236, 242, 250, .88);
   margin-bottom: .75rem;
   flex-shrink: 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .14);
 }
 
 .hero-carousel {
@@ -2999,12 +3003,98 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .hero-kicker::before,
   .hero-overlay-content > *,
-  .timeline-item::before {
+  .timeline-item::before,
+  .lab-dna-helix {
     animation: none !important;
   }
   .lab-reveal {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+}
+
+/* --- Subtle DNA Helix Motif & Interactive Card Spotlight --- */
+@keyframes lab-dna-drift {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1.5deg); }
+}
+
+.page-sections {
+  position: relative;
+}
+
+.lab-dna-bg {
+  position: absolute;
+  top: 2rem;
+  right: -3rem;
+  width: 240px;
+  height: 540px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.14;
+  color: var(--lab-cyan);
+  filter: drop-shadow(0 0 18px rgba(94, 234, 212, 0.25));
+}
+
+.lab-dna-helix {
+  animation: lab-dna-drift 9s ease-in-out infinite;
+}
+
+.page-sections > section {
+  position: relative;
+  z-index: 1;
+}
+
+/* Mouse-tracking molecular spotlight on interactive cards */
+.research-focus-card,
+.platform-card,
+.interest-card,
+.team-member,
+.join-card,
+.resource-section {
+  position: relative;
+}
+
+.research-focus-card::after,
+.platform-card::before,
+.interest-card::after,
+.team-member::after,
+.join-card::after,
+.resource-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(94, 234, 212, 0.11),
+    rgba(215, 181, 109, 0.05) 40%,
+    transparent 70%
+  );
+  transition: opacity 0.3s ease;
+  z-index: 0;
+}
+
+.research-focus-card:hover::after,
+.platform-card:hover::before,
+.interest-card:hover::after,
+.team-member:hover::after,
+.join-card:hover::after,
+.resource-section:hover::after {
+  opacity: 1;
+}
+
+/* Gradient spine for Research timeline */
+.timeline {
+  border-left: 2px solid transparent;
+  border-image: linear-gradient(180deg, var(--lab-cyan), var(--lab-gold), rgba(215, 181, 109, 0.15)) 1;
+}
+
+@media (max-width: 900px) {
+  .lab-dna-bg {
+    display: none;
   }
 }
