@@ -225,6 +225,16 @@ function initLabPage() {
         if (!el.classList.contains('is-visible')) observer.observe(el);
       });
     }
+
+    /* Staggered cascade entrance for Resources rows */
+    document.querySelectorAll('.resources-grid .resource-section').forEach((sec, sIdx) => {
+      sec.querySelectorAll('li').forEach((li, iIdx) => {
+        if (li.dataset.rowAnimInit) return;
+        li.dataset.rowAnimInit = '1';
+        li.style.animationDelay = `${sIdx * 60 + iIdx * 32}ms`;
+        li.classList.add('lab-row-anim');
+      });
+    });
   }
 
   /* Mouse-tracking molecular spotlight on cards */
