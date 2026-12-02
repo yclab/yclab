@@ -3026,15 +3026,15 @@ body {
 
 .lab-dna-bg {
   position: absolute;
-  top: 2rem;
-  right: -3rem;
-  width: 240px;
-  height: 540px;
+  top: 1rem;
+  right: -2.25rem;
+  width: 210px;
+  height: 640px;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.14;
+  opacity: 0.24;
   color: var(--lab-cyan);
-  filter: drop-shadow(0 0 18px rgba(94, 234, 212, 0.25));
+  filter: drop-shadow(0 0 18px rgba(94, 234, 212, 0.22));
 }
 
 .lab-dna-helix {
