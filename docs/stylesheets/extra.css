@@ -375,12 +375,12 @@ body::after {
 
 /* Subtle content fade-in */
 .md-main {
-  animation: fadeIn .35s ease-out;
+  animation: fadeIn .22s ease-out;
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -596,17 +596,42 @@ a:hover, .md-typeset a:hover, .md-main .md-content ul li a:hover {
 }
 
 .dot {
+  position: relative;
+  overflow: hidden;
   width: 2rem;
   height: .24rem;
   padding: 0;
   border: 0;
   border-radius: var(--lab-radius-pill);
-  background: rgba(255,255,255,.38);
+  background: rgba(255,255,255,.32);
   cursor: pointer;
-  transition: width .2s ease, background .2s ease, transform .2s ease;
+  transition: width .25s ease, background .2s ease, transform .2s ease;
 }
 
-.dot.active,
+.dot.active {
+  width: 2.8rem;
+  background: rgba(215, 181, 109, 0.35);
+}
+
+.dot.active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--lab-gold);
+  transform-origin: left center;
+  animation: lab-dot-progress 5.5s linear forwards;
+}
+
+.hero-carousel:hover .dot.active::after,
+.hero-carousel:focus-within .dot.active::after {
+  animation-play-state: paused;
+}
+
+@keyframes lab-dot-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 .dot:hover,
 .dot:focus-visible {
   width: 2.8rem;
