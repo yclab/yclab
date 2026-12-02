@@ -224,19 +224,24 @@ function initLabPage() {
           const ul = h2.nextElementSibling && h2.nextElementSibling.tagName === 'UL' ? h2.nextElementSibling : null;
           const label = h2.textContent.trim();
           const bucket = ['2026', '2025', '2024', '2023'].includes(label) ? label : 'Earlier';
-          return { h2, ul, label, bucket };
+          const count = ul ? ul.querySelectorAll(':scope > li').length : 0;
+          return { h2, ul, label, bucket, count };
         });
 
+        const totalCount = groups.reduce((acc, g) => acc + g.count, 0);
         const bar = document.createElement('div');
         bar.className = 'pub-filter-bar';
         bar.setAttribute('role', 'group');
         bar.setAttribute('aria-label', 'Filter publications by year');
 
         ['All', '2026', '2025', '2024', '2023', 'Earlier'].forEach((f, idx) => {
+          const cnt = f === 'All'
+            ? totalCount
+            : groups.filter((g) => g.bucket === f).reduce((acc, g) => acc + g.count, 0);
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'pub-filter-btn' + (idx === 0 ? ' active' : '');
-          btn.textContent = f;
+          btn.textContent = `${f} (${cnt})`;
           btn.addEventListener('click', () => {
             bar.querySelectorAll('.pub-filter-btn').forEach((b) => b.classList.remove('active'));
             btn.classList.add('active');
