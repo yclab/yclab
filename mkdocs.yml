@@ -21,6 +21,8 @@ theme:
     primary: red
     accent: amber
   features:
+    - navigation.instant
+    - navigation.instant.prefetch
     - navigation.tabs
     - navigation.top
     - navigation.tabs.integrate

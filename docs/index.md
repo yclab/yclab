@@ -13,12 +13,12 @@ hide:
     </div>
     <div class="carousel-slide" data-kicker="Cell History · Cellular Ancestry" data-title="Reconstructing how cells diversify over time." data-description="We combine lineage recording, single-cell measurements, and computational phylogeny to connect cellular ancestry with molecular state.">
       <div class="carousel-slide__visual">
-        <img class="carousel-slide__media" src="./assets/banner-lineage.webp" width="1408" height="786" alt="" decoding="async" />
+        <img class="carousel-slide__media" src="./assets/banner-lineage.webp" srcset="./assets/banner-lineage-720.webp 720w, ./assets/banner-lineage.webp 1408w" sizes="100vw" width="1408" height="786" alt="" decoding="async" />
       </div>
     </div>
     <div class="carousel-slide" data-kicker="AI for Science · Molecular Design" data-title="Designing molecular tools for biology." data-description="We integrate AI-guided protein and RNA design with experimental platforms to create new readers, writers, and perturbation tools.">
       <div class="carousel-slide__visual">
-        <img class="carousel-slide__media" src="./assets/banner-ai-design.webp" width="1408" height="786" alt="" decoding="async" />
+        <img class="carousel-slide__media" src="./assets/banner-ai-design.webp" srcset="./assets/banner-ai-design-720.webp 720w, ./assets/banner-ai-design.webp 1408w" sizes="100vw" width="1408" height="786" alt="" decoding="async" />
       </div>
     </div>
   </div>
@@ -207,7 +207,7 @@ hide:
 
     <div class="research-focus-grid">
       <article class="research-focus-card" id="epitranscriptomics">
-        <img src="./assets/image1.webp" alt="RNA modification sequencing data" loading="lazy" decoding="async" class="progressive-img">
+        <img src="./assets/image1-720.webp" alt="RNA modification sequencing data" width="720" height="402" loading="lazy" decoding="async" class="progressive-img">
         <div>
           <span class="card-label">Epitranscriptomics</span>
           <h3>Quantitative RNA modification maps</h3>
@@ -219,7 +219,7 @@ hide:
         </div>
       </article>
       <article class="research-focus-card" id="cell-history">
-        <img src="./assets/banner-lineage.webp" alt="Cell lineage tracing illustration" loading="lazy" decoding="async" class="progressive-img">
+        <img src="./assets/banner-lineage-720.webp" alt="Cell lineage tracing illustration" width="720" height="402" loading="lazy" decoding="async" class="progressive-img">
         <div>
           <span class="card-label">Cell History</span>
           <h3>Lineage tracing and cellular ancestry</h3>
@@ -231,7 +231,7 @@ hide:
         </div>
       </article>
       <article class="research-focus-card" id="ai-science">
-        <img src="./assets/banner-ai-design.webp" alt="AI-guided protein and RNA design illustration" loading="lazy" decoding="async" class="progressive-img">
+        <img src="./assets/banner-ai-design-720.webp" alt="AI-guided protein and RNA design illustration" width="720" height="402" loading="lazy" decoding="async" class="progressive-img">
         <div>
           <span class="card-label">AI for Science</span>
           <h3>Designing molecular tools</h3>
