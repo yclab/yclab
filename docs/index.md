@@ -51,7 +51,7 @@ hide:
           <h3>Quantitative RNA modification maps</h3>
           <p>We build sequencing strategies for RNA marks such as m<sup>6</sup>A, pseudouridine and 5-methylcytosine, aiming for precise transcriptome-wide and single-base readouts.</p>
           <ul>
-            <li><strong>m<sup>6</sup>A · Ψ · m5C</strong> RNA marks</li>
+            <li><strong>m<sup>6</sup>A · Ψ · m<sup>5</sup>C</strong> RNA marks</li>
             <li><strong>Single-base</strong> quantitative maps</li>
           </ul>
         </div>
@@ -64,7 +64,7 @@ hide:
           <p>We reconstruct how cells diversify over time by combining lineage recording, single-cell measurements and computational phylogeny.</p>
           <ul>
             <li><strong>Cell histories</strong> from lineage recording</li>
-            <li>Computational phylogeny</li>
+            <li><strong>Computational phylogeny</strong> &amp; single-cell trees</li>
           </ul>
         </div>
       </article>
@@ -75,8 +75,8 @@ hide:
           <h3>Designing molecular tools</h3>
           <p>We integrate AI-guided protein and RNA design with experimental platforms to create new readers, writers and perturbation tools for biological systems.</p>
           <ul>
-            <li>AI-guided protein design</li>
-            <li>New readers and writers</li>
+            <li><strong>AI-guided</strong> protein &amp; RNA design</li>
+            <li><strong>Engineered</strong> readers, writers &amp; tools</li>
           </ul>
         </div>
       </article>
