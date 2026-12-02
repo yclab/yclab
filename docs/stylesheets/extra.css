@@ -2778,8 +2778,42 @@ body {
 
 /* People page full-container alignment */
 .team-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   max-width: 100% !important;
   margin: 2rem 0 0 !important;
+}
+
+@media (max-width: 960px) {
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+.member-card {
+  justify-content: center;
+  padding: 1.75rem 1.25rem !important;
+}
+
+.member-initials {
+  font-family: var(--lab-font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--lab-gold) !important;
+  border-color: rgba(215, 181, 109, 0.35) !important;
+}
+
+.member-zh {
+  display: inline-block;
+  margin-left: 0.35rem;
+  font-size: 0.88em;
+  font-weight: 500;
+  color: var(--lab-muted);
+}
+
+.member-card .title {
+  color: var(--lab-cyan) !important;
+  font-weight: 650;
 }
 
 .pi-card {
@@ -2788,7 +2822,16 @@ body {
 }
 
 .placeholder-card {
-  padding: 1.5rem !important;
+  padding: 1.75rem 1.25rem !important;
+  align-items: center !important;
+  text-align: center !important;
+  justify-content: center !important;
+}
+
+.placeholder-card .avatar-placeholder {
+  width: 72px !important;
+  height: 72px !important;
+  margin-bottom: 0.75rem !important;
 }
 
 .people-join-card {
