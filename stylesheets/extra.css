@@ -1,6 +1,10 @@
 /* --- Typography --- */
 
-html { font-family: var(--lab-font-body); }
+html {
+  font-family: var(--lab-font-body);
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
 code, pre, .highlight { font-family: 'JetBrains Mono', monospace !important; }
 
 /* ============================================
@@ -11,10 +15,11 @@ code, pre, .highlight { font-family: 'JetBrains Mono', monospace !important; }
   --lab-panel: rgba(15,23,42,.82);
   --lab-panel-strong: rgba(20,30,48,.94);
   --lab-line: rgba(148,163,184,.18);
-  --lab-text: rgba(230,237,247,.82);
-  --lab-muted: rgba(154,168,189,.68);
+  --lab-text: rgba(236, 242, 250, .9);
+  --lab-muted: rgba(203, 213, 225, .82);
   --lab-gold: #d7b56d;
-  --lab-cyan: #4fd1e8;
+  --lab-cyan: #5eead4;
+  --lab-link: #67e8f9;
   --lab-red: #a20034;
   --lab-shadow: 0 24px 70px rgba(0,0,0,.3);
   --lab-radius-xl: 1.75rem;
@@ -392,11 +397,11 @@ body::after {
   color: var(--lab-muted);
 }
 
-a, .md-main .md-content ul li a {
-  color: var(--lab-cyan);
+a, .md-typeset a, .md-main .md-content ul li a {
+  color: var(--lab-link);
 }
 
-a:hover, .md-main .md-content ul li a:hover {
+a:hover, .md-typeset a:hover, .md-main .md-content ul li a:hover {
   color: var(--lab-gold);
 }
 
@@ -486,6 +491,7 @@ a:hover, .md-main .md-content ul li a:hover {
   min-width: 100%;
   height: 100%;
   position: relative;
+  overflow: hidden;
   background-color: var(--lab-ink);
   backface-visibility: hidden;
 }
@@ -599,13 +605,14 @@ a:hover, .md-main .md-content ul li a:hover {
 }
 
 .hero-overlay-content h1 {
-  max-width: 14ch;
-  font-size: clamp(2.8rem, 5.8vw, 5.15rem);
-  line-height: 1.1;
-  letter-spacing: -.075em;
+  max-width: 15ch;
+  font-size: clamp(2.65rem, 5.2vw, 4.75rem);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  word-spacing: .04em;
   text-wrap: balance;
   color: transparent;
-  background: linear-gradient(180deg, #fff 0%, #eef4ff 46%, #d7b56d 120%);
+  background: linear-gradient(180deg, #fff 0%, #eef4ff 48%, #d7b56d 120%);
   background-clip: text;
   -webkit-background-clip: text;
   text-shadow: 0 18px 55px rgba(0,0,0,.48);
@@ -613,50 +620,62 @@ a:hover, .md-main .md-content ul li a:hover {
 }
 
 .hero-overlay-content h3 {
-  max-width: 40rem;
-  color: rgba(246, 249, 255, .82);
+  max-width: 42rem;
+  color: rgba(246, 249, 255, .86);
   font-size: clamp(.96rem, 1.32vw, 1.12rem);
-  line-height: 1.58;
+  line-height: 1.6;
   margin: 0 auto;
 }
 
 .research-focus-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  align-items: start;
+  gap: 1.15rem;
+  align-items: stretch;
 }
 .research-focus-card {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  height: 100%;
   border: 1px solid var(--lab-border);
   border-radius: 1.35rem;
   background: linear-gradient(145deg, rgba(28,40,60,.64), rgba(18,28,44,.42));
   box-shadow: 0 18px 48px rgba(0,0,0,.2);
   overflow: hidden;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.research-focus-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(215, 181, 109, .32);
+  box-shadow: 0 26px 60px rgba(0,0,0,.32);
 }
 .research-focus-card > div {
-  padding: 1rem 1rem 1.05rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1.15rem 1.2rem;
 }
 .research-focus-card img {
   width: 100%;
   aspect-ratio: 1.45;
   object-fit: cover;
+  flex-shrink: 0;
 }
 .research-focus-card h3 {
   margin: .55rem 0 .6rem;
   color: #fff;
-  font-size: 1.05rem;
-  line-height: 1.25;
+  font-size: 1.08rem;
+  line-height: 1.28;
 }
 .research-focus-card p, .research-focus-card li {
-  color: rgba(230,237,247,.68);
-  font-size: .84rem;
+  color: rgba(230,237,247,.78);
+  font-size: .86rem;
   line-height: 1.62;
 }
 .research-focus-card ul {
-  margin: .6rem 0 0;
+  margin: auto 0 0;
+  padding-top: .75rem;
   padding-left: 1.1rem;
 }
 .research-focus-card strong {
@@ -680,11 +699,12 @@ a:hover, .md-main .md-content ul li a:hover {
 
 .page-sections h2 {
   color: #fff;
-  font-size: clamp(2rem, 3.45vw, 3.35rem);
-  letter-spacing: -.065em;
+  font-size: clamp(2rem, 3.3vw, 3.1rem);
+  letter-spacing: -.02em;
+  word-spacing: .03em;
   margin-bottom: clamp(1.75rem, 3.2vw, 2.65rem);
-  line-height: 1.15;
-  font-weight: 820;
+  line-height: 1.18;
+  font-weight: 800;
 }
 
 .highlight-card, .interest-card, .team-member, .join-us-section {
@@ -740,8 +760,36 @@ a:hover, .md-main .md-content ul li a:hover {
     linear-gradient(135deg, rgba(162,0,52,.92), rgba(8,13,25,.94));
 }
 
+.join-us-section h2 {
+  margin-top: 0;
+}
+
+.join-us-section p {
+  color: rgba(236, 242, 250, .86);
+}
+
 .button-join {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: .75rem;
+  padding: .75rem 1.45rem;
   border-radius: 999px;
+  background: linear-gradient(135deg, #f1d78f, #d7b56d);
+  color: #090d16 !important;
+  font-size: .88rem;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  text-decoration: none !important;
+  box-shadow: 0 14px 32px rgba(215, 181, 109, .24);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.button-join:hover,
+.button-join:focus-visible {
+  color: #090d16 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 18px 38px rgba(215, 181, 109, .34);
 }
 
 .lab-footer {
@@ -818,16 +866,16 @@ a:hover, .md-main .md-content ul li a:hover {
   color: rgba(154,168,189,.5);
 }
 .lab-footer__admin-link {
-  color: rgba(154,168,189,.38);
+  color: rgba(203, 213, 225, .62);
   text-decoration: none;
-  font-size: .7rem;
+  font-size: .72rem;
   transition: color .2s;
 }
 .lab-footer__admin-link:hover {
-  color: rgba(154,168,189,.7);
+  color: var(--lab-gold);
 }
 .lab-footer__meta p .lab-footer__admin-link {
-  color: rgba(154,168,189,.38);
+  color: rgba(203, 213, 225, .62);
 }
 
 .lab-header__title {
@@ -1228,9 +1276,15 @@ a:hover, .md-main .md-content ul li a:hover {
 
 .research-interests-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(1.35rem, 2.4vw, 2rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.2rem, 2vw, 1.75rem);
   margin-top: 1.25rem;
+}
+
+@media (max-width: 760px) {
+  .research-interests-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .interest-card {
@@ -1433,15 +1487,15 @@ a:hover, .md-main .md-content ul li a:hover {
 .platform-card h3 {
   margin: 2.1rem 0 .55rem;
   color: #fff;
-  font-size: 1.35rem;
-  letter-spacing: -.04em;
+  font-size: 1.3rem;
+  letter-spacing: -.015em;
 }
 
 .platform-card p {
   margin: 0;
-  color: rgba(230,237,247,.64);
+  color: rgba(230,237,247,.78);
   font-size: .86rem;
-  line-height: 1.6;
+  line-height: 1.62;
 }
 
 .section-link-row {
@@ -1960,8 +2014,8 @@ a:hover, .md-main .md-content ul li a:hover {
   flex-direction: column;
   gap: .85rem;
   list-style: none;
-  padding: 0;
-  margin: 1.2rem 0;
+  padding: 0 !important;
+  margin: 1.2rem 0 !important;
 }
 
 .news-list li {
@@ -2052,6 +2106,9 @@ a:hover, .md-main .md-content ul li a:hover {
 .md-search-result__article mark {
   background: rgba(215, 181, 109, .2);
   color: var(--lab-gold) !important;
+}
+.md-search-result__icon {
+  color: rgba(230, 237, 247, .65) !important;
 }
 
 .resource-section li {
@@ -2353,15 +2410,16 @@ a:hover, .md-main .md-content ul li a:hover {
 }
 
 .team-grid {
+  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start !important;
+  align-items: stretch !important;
   grid-auto-rows: auto;
-  gap: 2.5rem;
+  gap: 1.75rem;
   max-width: 960px;
   margin-left: auto;
   margin-right: auto;
-  margin-top: 3rem;
-  margin-bottom: 4rem;
+  margin-top: 2.25rem;
+  margin-bottom: 3rem;
 }
 
 .people-join-card {
@@ -2438,7 +2496,7 @@ a:hover, .md-main .md-content ul li a:hover {
   margin-bottom: 0.2rem;
 }
 .people-join-card {
-  width: min(100%, 920px);
+  width: min(100%, 960px);
   margin-left: auto;
   margin-right: auto;
   margin-top: 3rem;
@@ -2496,19 +2554,12 @@ a:hover, .md-main .md-content ul li a:hover {
   }
 
   .lab-header__title {
-    margin-left: .45rem !important;
+    margin-left: .25rem !important;
     position: relative;
   }
 
-  .lab-header__title::before {
-    content: '';
-    position: absolute;
-    left: -1.1rem;
-    top: 50%;
-    width: .7rem;
-    height: 1px;
-    background: linear-gradient(90deg, rgba(215,181,109,.18), rgba(215,181,109,.55));
-    transform: translateY(-50%);
+  .lab-header__logo {
+    flex-shrink: 0;
   }
 
   .lab-header__title .md-header__topic {
