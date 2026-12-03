@@ -3277,16 +3277,28 @@ body {
   top: 1rem;
   right: -2.25rem;
   width: 210px;
-  height: 640px;
+  height: 600px;
+  overflow: hidden;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.24;
+  opacity: 0.25;
   color: var(--lab-cyan);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 16%, black 84%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, black 16%, black 84%, transparent);
   filter: drop-shadow(0 0 18px rgba(94, 234, 212, 0.22));
 }
 
-.lab-dna-helix {
-  animation: lab-dna-drift 9s ease-in-out infinite;
+.lab-dna-spin {
+  display: block;
+  width: 100%;
+  height: 750px;
+  will-change: transform;
+  animation: lab-dna-spin-loop 5.2s linear infinite;
+}
+
+@keyframes lab-dna-spin-loop {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -20%, 0); }
 }
 
 .page-sections > section {
@@ -3527,13 +3539,42 @@ body::after {
   animation: lab-breathe-glow 8s ease-in-out infinite;
 }
 
+/* Lively GPU-only micro-animations (zero CLS) */
+.research-focus-card img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.research-focus-card:hover img {
+  transform: scale(1.04);
+}
+
+@keyframes lab-icon-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.platform-card__icon {
+  animation: lab-icon-bob 4.4s ease-in-out infinite;
+}
+
+.platform-card:nth-child(2) .platform-card__icon { animation-delay: 0.6s; }
+.platform-card:nth-child(3) .platform-card__icon { animation-delay: 1.2s; }
+.platform-card:nth-child(4) .platform-card__icon { animation-delay: 1.8s; }
+
+.timeline-item:nth-child(2)::before { animation-delay: 0.5s; }
+.timeline-item:nth-child(3)::before { animation-delay: 1.0s; }
+.timeline-item:nth-child(4)::before { animation-delay: 1.5s; }
+.timeline-item:nth-child(5)::before { animation-delay: 2.0s; }
+.timeline-item:nth-child(6)::before { animation-delay: 2.5s; }
+
 @media (prefers-reduced-motion: reduce) {
   body::after,
   .hero-carousel::before,
   .hero-button-primary,
   .button-join,
   .lab-header__logo-motion,
-  .lab-dna-bg.lab-dna-helix,
+  .lab-dna-spin,
+  .platform-card__icon,
   .pi-card > img,
   .member-card > img,
   .team-member .avatar-placeholder,
