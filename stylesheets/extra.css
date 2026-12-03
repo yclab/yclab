@@ -2715,23 +2715,32 @@ a:hover, .md-typeset a:hover, .md-main .md-content ul li a:hover {
   .md-tabs .md-grid {
     display: flex;
     align-items: center;
+    justify-content: center;
   }
 
   .md-tabs__list {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
     min-height: auto;
+    width: auto;
+    max-width: 100%;
     padding: .5rem 0 !important;
-    gap: clamp(1.3rem, 3.6vw, 2.8rem);
+    gap: clamp(.4rem, 1.4vw, 1.5rem) !important;
+    overflow: visible !important;
   }
 
   .md-tabs__item {
     display: flex;
     align-items: center;
+    flex: 0 0 auto !important;
   }
 
   .md-tabs__link {
     min-height: 2.25rem;
-    padding: .45rem .95rem !important;
+    padding: .45rem .85rem !important;
     line-height: 1;
+    white-space: nowrap;
   }
 
   .md-tabs__item--active > .md-tabs__link {
