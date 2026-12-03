@@ -15,37 +15,37 @@
   </div>
 
   <div class="team-member member-card">
-    <img src="../assets/tianchi_lu.webp" alt="Tianchi Lu" width="72" height="72" loading="lazy" decoding="async">
+    <img src="../assets/tianchi_lu.webp" alt="Tianchi Lu" width="108" height="108" loading="lazy" decoding="async">
     <h3>Tianchi Lu <span class="member-zh">卢天驰</span></h3>
     <p class="title">Postdoctoral Fellow</p>
   </div>
 
   <div class="team-member member-card">
-    <img src="../assets/xicheng_he.webp" alt="Xicheng He" width="72" height="72" loading="lazy" decoding="async">
+    <img src="../assets/xicheng_he.webp" alt="Xicheng He" width="108" height="108" loading="lazy" decoding="async">
     <h3>Xicheng He <span class="member-zh">贺喜诚</span></h3>
     <p class="title">MPhil Student</p>
   </div>
 
   <div class="team-member member-card">
-    <img src="../assets/changwei_lin.webp" alt="Changwei Lin" width="72" height="72" loading="lazy" decoding="async">
+    <img src="../assets/changwei_lin.webp" alt="Changwei Lin" width="108" height="108" loading="lazy" decoding="async">
     <h3>Changwei Lin <span class="member-zh">林长炜</span></h3>
     <p class="title">Research Assistant</p>
   </div>
 
   <div class="team-member member-card">
-    <img src="../assets/ziwei_su.webp" alt="Ziwei Su" width="72" height="72" loading="lazy" decoding="async">
+    <img src="../assets/ziwei_su.webp" alt="Ziwei Su" width="108" height="108" loading="lazy" decoding="async">
     <h3>Ziwei Su <span class="member-zh">苏子薇</span></h3>
     <p class="title">Research Assistant</p>
   </div>
 
   <div class="team-member member-card">
-    <img src="../assets/hao_li.webp" alt="Hao Li" width="72" height="72" loading="lazy" decoding="async">
+    <img src="../assets/hao_li.webp" alt="Hao Li" width="108" height="108" loading="lazy" decoding="async">
     <h3>Hao Li <span class="member-zh">李浩</span></h3>
     <p class="title">Research Assistant</p>
   </div>
 
   <div class="team-member member-card">
-    <img src="../assets/sam_leung.webp" alt="Sam Leung" width="72" height="72" loading="lazy" decoding="async">
+    <img src="../assets/sam_leung.webp" alt="Sam Leung" width="108" height="108" loading="lazy" decoding="async">
     <h3>Sam Leung <span class="member-zh">梁智森</span></h3>
     <p class="title">Research Assistant</p>
   </div>
