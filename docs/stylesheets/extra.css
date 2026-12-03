@@ -427,7 +427,7 @@ a:hover, .md-typeset a:hover, .md-main .md-content ul li a:hover {
   place-items: center;
   width: 72px;
   height: 72px;
-  border-radius: 50%;
+  border-radius: 17.5%;
   background: linear-gradient(135deg, rgba(162,0,52,.35), rgba(79,209,232,.18));
   border: 2px solid rgba(255,255,255,.12);
   color: rgba(236, 242, 250, .88);
@@ -2871,6 +2871,17 @@ body {
   padding: 1.75rem 1.25rem !important;
 }
 
+.member-card > img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 17.5%;
+  border: 2px solid rgba(215, 181, 109, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .14);
+  margin-bottom: .75rem;
+  flex-shrink: 0;
+}
+
 .member-initials {
   font-family: var(--lab-font-display);
   font-size: 1.25rem;
@@ -3461,6 +3472,7 @@ body::after {
 }
 
 .pi-card > img,
+.member-card > img,
 .team-member .avatar-placeholder {
   animation: lab-breathe-ring 6.5s ease-in-out infinite;
 }
@@ -3477,6 +3489,7 @@ body::after {
   .lab-header__logo-motion,
   .lab-dna-bg.lab-dna-helix,
   .pi-card > img,
+  .member-card > img,
   .team-member .avatar-placeholder,
   .join-us-section::after {
     animation: none !important;
