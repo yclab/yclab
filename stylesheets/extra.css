@@ -2872,14 +2872,21 @@ body {
 }
 
 .member-card > img {
-  width: 72px;
-  height: 72px;
+  width: 108px !important;
+  height: 108px !important;
   object-fit: cover;
   border-radius: 17.5%;
   border: 2px solid rgba(215, 181, 109, 0.35);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .14);
-  margin-bottom: .75rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .14);
+  margin-bottom: .9rem;
   flex-shrink: 0;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), border-color .35s ease, box-shadow .35s ease;
+}
+
+.member-card:hover > img {
+  transform: scale(1.06) translateY(-3px);
+  border-color: rgba(94, 234, 212, 0.65);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .38), 0 0 24px rgba(94, 234, 212, .22);
 }
 
 .member-initials {
@@ -2917,9 +2924,23 @@ body {
 }
 
 .placeholder-card .avatar-placeholder {
-  width: 72px !important;
-  height: 72px !important;
-  margin-bottom: 0.75rem !important;
+  width: 108px !important;
+  height: 108px !important;
+  margin-bottom: 0.9rem !important;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), border-color .35s ease, box-shadow .35s ease;
+}
+
+.placeholder-card:hover .avatar-placeholder {
+  transform: scale(1.06) translateY(-3px);
+  border-color: rgba(215, 181, 109, 0.55) !important;
+}
+
+@media (max-width: 640px) {
+  .member-card > img,
+  .placeholder-card .avatar-placeholder {
+    width: 96px !important;
+    height: 96px !important;
+  }
 }
 
 .people-join-card {
@@ -3471,10 +3492,35 @@ body::after {
   animation: lab-breathe-dna 7.5s ease-in-out infinite;
 }
 
+@keyframes lab-member-float {
+  0%, 100% {
+    transform: translateY(0);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .28), 0 0 0 0 rgba(94, 234, 212, 0.0);
+  }
+  50% {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, .34), 0 0 20px 2px rgba(94, 234, 212, 0.16);
+  }
+}
+
 .pi-card > img,
-.member-card > img,
 .team-member .avatar-placeholder {
   animation: lab-breathe-ring 6.5s ease-in-out infinite;
+}
+
+.member-card > img {
+  animation: lab-member-float 5.6s ease-in-out infinite;
+}
+
+.team-grid .member-card:nth-of-type(2) > img { animation-delay: 0s; }
+.team-grid .member-card:nth-of-type(3) > img { animation-delay: 0.9s; }
+.team-grid .member-card:nth-of-type(4) > img { animation-delay: 1.8s; }
+.team-grid .member-card:nth-of-type(5) > img { animation-delay: 2.7s; }
+.team-grid .member-card:nth-of-type(6) > img { animation-delay: 3.6s; }
+.team-grid .member-card:nth-of-type(7) > img { animation-delay: 4.5s; }
+
+.member-card:hover > img {
+  animation-play-state: paused;
 }
 
 .join-us-section::after {
