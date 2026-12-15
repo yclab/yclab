@@ -1,5 +1,35 @@
 /* --- Typography --- */
 
+/* Self-hosted variable fonts (subset latin) — no third-party Google Fonts RTT, all weights render exactly */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/Fraunces.woff2") format("woff2");
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../assets/fonts/Manrope.woff2") format("woff2");
+}
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("../assets/fonts/Cinzel.woff2") format("woff2");
+}
+@font-face {
+  font-family: 'Cinzel Decorative';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/CinzelDecorative.woff2") format("woff2");
+}
+
 html {
   font-family: var(--lab-font-body);
   background-color: #060912 !important;
