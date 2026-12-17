@@ -3779,8 +3779,9 @@ a.placeholder-card--link:focus-visible {
   }
 }
 
+
 /* ============================================
-   CHIEF DESIGNER & SENIOR SCIENTIST UI UPGRADE
+   VISUAL DETAIL POLISH (ORIGINAL ARCHITECTURE)
    ============================================ */
 
 /* Crisp editorial serif (no quirky WONK/SOFT) + tabular numbers */
@@ -3789,14 +3790,12 @@ h1, h2, h3,
 .section-intro h2,
 .platform-section h2,
 .news-section h2,
-.landmark-section h2,
 .md-main__inner:not(:has(.hero-carousel)) .md-typeset > h1:first-child,
 .md-main__inner:not(:has(.hero-carousel)) .md-typeset h2 {
   font-variation-settings: 'SOFT' 0, 'WONK' 0 !important;
   font-feature-settings: "kern" 1, "liga" 1;
 }
 
-.lab-metrics-strip,
 .pub-filter-bar,
 .timeline-date,
 .platform-card__head span,
@@ -3804,9 +3803,9 @@ h1, h2, h3,
   font-variant-numeric: tabular-nums;
 }
 
-/* Header logo contrast & institutional polish */
+/* Header logo & active nav tab polish */
 .lab-header__logo-motion {
-  background: radial-gradient(circle at center, rgba(215, 181, 109, 0.22), rgba(162, 0, 52, 0.24) 65%, rgba(15, 23, 42, 0.9)) !important;
+  background: radial-gradient(circle at center, rgba(215, 181, 109, 0.24), rgba(162, 0, 52, 0.26) 68%, rgba(15, 23, 42, 0.92)) !important;
   border-color: rgba(215, 181, 109, 0.45) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 16px rgba(0, 0, 0, 0.35) !important;
 }
@@ -3816,297 +3815,88 @@ h1, h2, h3,
   color: rgba(215, 181, 109, 0.78) !important;
 }
 
-/* Hero refinement */
-.hero-inst-eyebrow {
-  display: inline-flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0.45rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-align: center;
-  line-height: 1.5;
-  color: rgba(236, 242, 250, 0.72);
-  margin-bottom: 0.85rem;
+.md-tabs__item--active > .md-tabs__link {
+  background: rgba(215, 181, 109, 0.11) !important;
+  border: 1px solid rgba(215, 181, 109, 0.32) !important;
+  color: #fde68a !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-.hero-inst-eyebrow span {
-  color: var(--lab-gold);
+/* Hero seamless bottom fade + sharper glass controls */
+.hero-carousel::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5.5rem;
+  background: linear-gradient(to bottom, transparent, rgba(10, 15, 26, 0.92));
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-kicker {
+  background: rgba(10, 15, 26, 0.72) !important;
+  border: 1px solid rgba(215, 181, 109, 0.28) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .hero-overlay-content h1 {
   font-weight: 700 !important;
   letter-spacing: -0.025em !important;
   line-height: 1.08 !important;
+  text-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
 }
 
 .hero-overlay-content h3 {
   font-weight: 450 !important;
-  color: rgba(226, 232, 240, 0.88) !important;
-  max-width: 40rem !important;
-  line-height: 1.6 !important;
+  color: rgba(226, 232, 240, 0.9) !important;
+  line-height: 1.62 !important;
 }
 
-/* Quantitative Lab Impact Strip */
-.lab-metrics-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--lab-radius-lg);
-  overflow: hidden;
-  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+.hero-button-primary {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 12px 30px rgba(215, 181, 109, 0.26) !important;
 }
 
-.lab-metric-cell {
-  background: rgba(11, 17, 30, 0.88);
-  padding: 1.25rem 1.35rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  transition: background 0.22s ease;
+.carousel-control {
+  background: rgba(10, 15, 26, 0.58) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
-.lab-metric-cell:hover {
-  background: rgba(18, 28, 46, 0.94);
+.carousel-control:hover {
+  border-color: rgba(215, 181, 109, 0.5) !important;
+  background: rgba(15, 23, 42, 0.85) !important;
 }
 
-.lab-metric-value {
-  font-family: var(--lab-font-display);
-  font-size: clamp(1.5rem, 2.3vw, 1.95rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  background: linear-gradient(135deg, #ffffff 30%, var(--lab-gold) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.lab-metric-label {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #f1f5f9;
-  letter-spacing: 0.01em;
-}
-
-.lab-metric-sub {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
-  color: rgba(203, 213, 225, 0.65);
-  line-height: 1.4;
-}
-
-@media (max-width: 900px) {
-  .lab-metrics-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 520px) {
-  .lab-metrics-strip {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Research Focus cards — subtle top accent + method pills */
+/* Research Focus cards — subtle top accent + specular highlight */
 .research-focus-card {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  border-top: 2px solid rgba(94, 234, 212, 0.45) !important;
+  border-top: 2px solid rgba(94, 234, 212, 0.5) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 48px rgba(0, 0, 0, 0.24) !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease !important;
 }
 
 .research-focus-card:nth-child(2) {
-  border-top-color: rgba(215, 181, 109, 0.55) !important;
+  border-top-color: rgba(215, 181, 109, 0.6) !important;
 }
 
 .research-focus-card:nth-child(3) {
   border-top-color: rgba(190, 40, 88, 0.65) !important;
 }
 
-.research-focus-card > div {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
+.research-focus-card:hover {
+  transform: translateY(-4px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 26px 60px rgba(0, 0, 0, 0.34) !important;
 }
 
-.research-focus-card .card-method-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-top: auto;
-  padding-top: 0.85rem;
+/* Platform Logic cards — crisp step badge & icon polish */
+.platform-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 18px 48px rgba(0, 0, 0, 0.22) !important;
 }
 
-.method-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: var(--lab-cyan);
-  background: rgba(94, 234, 212, 0.08);
-  border: 1px solid rgba(94, 234, 212, 0.2);
-}
-
-.method-pill--gold {
-  color: var(--lab-gold);
-  background: rgba(215, 181, 109, 0.09);
-  border-color: rgba(215, 181, 109, 0.24);
-}
-
-.method-pill--crimson {
-  color: #fda4af;
-  background: rgba(162, 0, 52, 0.18);
-  border-color: rgba(244, 63, 94, 0.28);
-}
-
-/* Landmark Methods & Papers Showcase on Homepage */
-.landmark-section {
-  margin-top: clamp(2.75rem, 5vw, 4rem);
-}
-
-.landmark-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 1.35rem;
-}
-
-.landmark-header h2 {
-  margin: 0 !important;
-}
-
-.landmark-all-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: var(--lab-gold) !important;
-  text-decoration: none;
-  padding: 0.42rem 0.85rem;
-  border-radius: 999px;
-  border: 1px solid rgba(215, 181, 109, 0.28);
-  background: rgba(215, 181, 109, 0.06);
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-
-.landmark-all-link:hover {
-  background: rgba(215, 181, 109, 0.14);
-  border-color: rgba(215, 181, 109, 0.55);
-  transform: translateX(2px);
-}
-
-.landmark-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--lab-grid-gap);
-}
-
-@media (max-width: 780px) {
-  .landmark-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.landmark-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  padding: 1.35rem 1.45rem;
-  border-radius: var(--lab-radius-lg);
-  background: var(--lab-card-bg);
-  border: 1px solid var(--lab-card-border);
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.2);
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.landmark-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(215, 181, 109, 0.32);
-  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.3);
-}
-
-.landmark-card__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.landmark-card__method {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--lab-cyan);
-  letter-spacing: 0.03em;
-}
-
-.landmark-card__venue {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--lab-gold);
-  padding: 0.18rem 0.6rem;
-  border-radius: 999px;
-  background: rgba(215, 181, 109, 0.12);
-  border: 1px solid rgba(215, 181, 109, 0.28);
-}
-
-.landmark-card h3 {
-  margin: 0 !important;
-  font-family: var(--lab-font-body);
-  font-size: 1.02rem;
-  font-weight: 700;
-  line-height: 1.4;
-  color: #f8fbff;
-}
-
-.landmark-card p {
-  margin: 0 !important;
-  font-size: 0.87rem;
-  line-height: 1.55;
-  color: var(--lab-muted);
-}
-
-.landmark-card__links {
-  display: flex;
-  gap: 0.75rem;
-  margin-top: auto;
-  padding-top: 0.35rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-
-.landmark-card__links a {
-  text-decoration: none;
-  color: var(--lab-link);
-}
-
-.landmark-card__links a:hover {
-  color: var(--lab-gold);
-}
-
-/* Platform Logic 4-step pipeline */
-.platform-card:not(:last-child)::after {
-  display: none !important;
-}
-
-/* Research Page: Interest Card Header + Method Pills */
-.interest-card__num {
+.platform-card__head span {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -4114,18 +3904,67 @@ h1, h2, h3,
   font-size: 0.72rem;
   font-weight: 700;
   color: var(--lab-gold);
-  padding: 0.16rem 0.55rem;
+  padding: 0.16rem 0.52rem;
   border-radius: 999px;
+  background: rgba(215, 181, 109, 0.1);
   border: 1px solid rgba(215, 181, 109, 0.28);
-  background: rgba(215, 181, 109, 0.08);
-  margin-bottom: 0.7rem;
+}
+
+.platform-card__icon {
+  width: 22px;
+  height: 22px;
+  color: var(--lab-cyan) !important;
+}
+
+/* Research Page: Interest cards & Timeline polish */
+.interest-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 18px 48px rgba(0, 0, 0, 0.22) !important;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.interest-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(94, 234, 212, 0.28) !important;
 }
 
 .interest-card h4 {
   font-family: var(--lab-font-display) !important;
-  font-size: 1.15rem !important;
   font-weight: 700 !important;
-  margin-top: 0 !important;
+  font-size: 1.12rem !important;
+  letter-spacing: -0.01em;
+}
+
+.interest-card p a {
+  display: inline-flex;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  background: rgba(103, 232, 249, 0.1);
+  border: 1px solid rgba(103, 232, 249, 0.24);
+  text-decoration: none;
+  margin-left: 0.15rem;
+}
+
+.timeline-date {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem !important;
+  font-weight: 700 !important;
+  color: var(--lab-gold) !important;
+  padding: 0.14rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(215, 181, 109, 0.1);
+  border: 1px solid rgba(215, 181, 109, 0.26);
+  margin-bottom: 0.45rem !important;
+}
+
+.timeline-note {
+  background: rgba(18, 28, 46, 0.65) !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+  border-left: 2px solid rgba(94, 234, 212, 0.55) !important;
 }
 
 /* Publications Page: Filter Bar + Structured Citation Cards */
@@ -4139,14 +3978,6 @@ h1, h2, h3,
   border-radius: var(--lab-radius-lg);
   background: rgba(15, 23, 42, 0.68);
   border: 1px solid rgba(255, 255, 255, 0.09);
-}
-
-.pub-filter-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
 }
 
 .pub-search-input {
@@ -4250,7 +4081,22 @@ h1, h2, h3,
   color: rgba(203, 213, 225, 0.76);
 }
 
-/* People Page: Refined Join Banner (replacing jarring bright-red gradient) */
+/* People Page: Portrait framing, role pills, and refined Join banner */
+.member-card > img,
+.pi-card > img {
+  object-position: center top;
+}
+
+.member-card .title {
+  display: inline-block;
+  margin-top: 0.25rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.76rem !important;
+  background: rgba(94, 234, 212, 0.09);
+  border: 1px solid rgba(94, 234, 212, 0.22);
+}
+
 .people-join-card {
   background: linear-gradient(135deg, rgba(22, 33, 52, 0.88), rgba(13, 21, 35, 0.92)) !important;
   border: 1px solid rgba(215, 181, 109, 0.28) !important;
@@ -4271,11 +4117,20 @@ h1, h2, h3,
   color: var(--lab-muted) !important;
 }
 
-/* Join Page: Consistent h2 weight inside cards */
+/* Join Page: Consistent h2 weight & clean code pill */
 .join-callout h2,
 .join-card h2 {
   font-weight: 700 !important;
   font-size: 1.32rem !important;
+}
+
+.join-callout code {
+  padding: 0.16rem 0.48rem;
+  border-radius: 0.4rem;
+  background: rgba(215, 181, 109, 0.12);
+  border: 1px solid rgba(215, 181, 109, 0.25);
+  color: #fde68a;
+  font-size: 0.82em;
 }
 
 /* Resources Page: Cleaner 2-line tool row hierarchy */
