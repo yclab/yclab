@@ -6,44 +6,20 @@ Our research decodes the dynamic information of biological systems, including ep
 
 <div class="research-interests-grid">
   <div class="interest-card">
-    <span class="interest-card__num">01 · EPITRANSCRIPTOMICS</span>
     <h4>Sequencing Technology for Biological Dynamics</h4>
     <p>Our lab develops and optimizes high-throughput sequencing methods to study biological dynamics, including cell lineage tracing and RNA modifications (e.g., m<sup>6</sup>A, m<sup>5</sup>C, Ψ) at single-base resolution. We pioneer techniques such as CAM-seq, PUM-seq, and RAD-seq to push the boundaries of epitranscriptomics and single-cell analysis. <a href="#references">[1]</a></p>
-    <div class="card-method-pills">
-      <span class="method-pill">m6A-SAC-seq</span>
-      <span class="method-pill">BID-seq</span>
-      <span class="method-pill">UBS-seq</span>
-      <span class="method-pill">CAM-seq</span>
-    </div>
   </div>
   <div class="interest-card">
-    <span class="interest-card__num">02 · INTERACTOMICS</span>
     <h4>Small RNA Targetome and RBP Footprinting</h4>
     <p>We develop and apply advanced sequencing technologies for RNA-binding protein (RBP) footprinting to map protein-RNA interactions across the transcriptome. Our research focuses on identifying small RNAs and non-coding RNAs, characterizing their targetomes, quantifying their abundance, and tracking their dynamic changes across different conditions. <a href="#references">[2]</a></p>
-    <div class="card-method-pills">
-      <span class="method-pill method-pill--gold">RBP Footprinting</span>
-      <span class="method-pill method-pill--gold">Nm-Mut-seq</span>
-      <span class="method-pill method-pill--gold">RAD-seq</span>
-    </div>
   </div>
   <div class="interest-card">
-    <span class="interest-card__num">03 · MOLECULAR DESIGN</span>
     <h4>RNA and Protein Design</h4>
     <p>Our work focuses on innovative RNA and protein design strategies to unravel and engineer complex biological functions. This includes integrating AI-driven approaches and developing novel tools for cell lineage tracing such as SMALT to uncover how genetic and epigenetic networks evolve. <a href="#references">[3]</a></p>
-    <div class="card-method-pills">
-      <span class="method-pill method-pill--crimson">SMALT</span>
-      <span class="method-pill method-pill--crimson">SLOTH</span>
-      <span class="method-pill method-pill--crimson">HieraPTM</span>
-    </div>
   </div>
   <div class="interest-card">
-    <span class="interest-card__num">04 · SYSTEMS &amp; EVOLUTION</span>
     <h4>Evolutionary and Systems Biology</h4>
     <p>We investigate developmental and evolutionary history by integrating multi-omics data. We also explore the role of epigenetic modifications in evolutionary processes. Using our advanced sequencing technologies for RBP footprinting and accessibility profiling, we aim to understand how RNA and DNA modifications contribute to adaptation and evolutionary fitness. <a href="#references">[4]</a></p>
-    <div class="card-method-pills">
-      <span class="method-pill">Single-Cell Phylogeny</span>
-      <span class="method-pill">Multi-Omics</span>
-    </div>
   </div>
 </div>
 
