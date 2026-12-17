@@ -27,9 +27,9 @@ theme:
     - navigation.top
     - navigation.tabs.integrate
 extra_css:
-  - stylesheets/extra.css?v=20261217e
+  - stylesheets/extra.css?v=20261217f
 extra_javascript:
-  - js/carousel.js?v=20261217e&defer
-  - js/external-links.js?v=20261217e&defer
+  - js/carousel.js?v=20261217f&defer
+  - js/external-links.js?v=20261217f&defer
 plugins:
   - search

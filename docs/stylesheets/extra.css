@@ -3846,7 +3846,9 @@ h1, h2, h3,
 .hero-overlay-content h1 {
   font-weight: 700 !important;
   letter-spacing: -0.025em !important;
-  line-height: 1.08 !important;
+  line-height: 1.18 !important;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
   text-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
 }
 
