@@ -4221,18 +4221,46 @@ h1, h2, h3,
 }
 
 .lab-knot-layer--front {
-  transform: translateZ(3.5px);
-  filter: brightness(1.25) contrast(1.08) drop-shadow(0 0 8px rgba(215, 181, 109, 0.24));
+  transform: translateZ(3.6px) scale(0.91);
+  filter: brightness(1.3) contrast(1.08) drop-shadow(0 0 8px rgba(215, 181, 109, 0.25));
 }
 
 .lab-knot-layer--back {
-  transform: rotateY(180deg) translateZ(3.5px);
-  filter: brightness(1.15) contrast(1.05);
+  transform: rotateY(180deg) translateZ(3.6px) scale(0.91);
+  filter: brightness(1.18) contrast(1.06);
 }
 
+/* Raised central weave crest — thicker in the interlocking center than outer loops */
+.lab-knot-layer--crest {
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0%, #000 34%, transparent 56%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 0%, #000 34%, transparent 56%);
+  filter: brightness(1.42) contrast(1.1) saturate(1.15) drop-shadow(0 0 5px rgba(215, 181, 109, 0.35));
+}
+
+.lab-knot-layer--crest-front {
+  transform: translateZ(5px) scale(0.86);
+}
+
+.lab-knot-layer--crest-back {
+  transform: rotateY(180deg) translateZ(5px) scale(0.86);
+}
+
+/* Sculpted chamfered bevels */
+.lab-knot-layer--bevel {
+  transform: translateZ(var(--z, 0px)) scale(var(--s, 0.94));
+  filter: brightness(0.76) saturate(1.25);
+}
+
+/* Deep crimson side body */
 .lab-knot-layer--body {
-  transform: translateZ(var(--z, 0px));
-  filter: brightness(0.45) sepia(0.45) saturate(1.5);
+  transform: translateZ(var(--z, 0px)) scale(var(--s, 0.98));
+  filter: brightness(0.42) sepia(0.35) saturate(1.45);
+}
+
+/* Metallic gold-bronze center spine visible on side profile */
+.lab-knot-layer--core {
+  transform: translateZ(var(--z, 0px)) scale(var(--s, 1.02));
+  filter: brightness(0.95) sepia(0.85) hue-rotate(-8deg) saturate(1.7);
 }
 
 @media (max-width: 76.1875em) {
