@@ -312,12 +312,12 @@ body::after {
 
 .lab-header__title .md-ellipsis {
   color: #fff;
-  font-family: var(--lab-font-display) !important;
-  font-variation-settings: 'SOFT' 0, 'WONK' 0;
+  font-family: 'Cinzel Decorative', var(--lab-font-display) !important;
   font-weight: 700 !important;
-  letter-spacing: -0.01em;
-  font-size: 1.15rem;
-  background: linear-gradient(135deg, #ffffff 35%, #e6cb8e 100%);
+  letter-spacing: -0.025em;
+  font-size: 1rem;
+  text-shadow: 0 0 10px rgba(215, 181, 109, 0.12);
+  background: linear-gradient(135deg, #ffffff 30%, #e6cb8e 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -2690,12 +2690,11 @@ a:hover, .md-typeset a:hover, .md-main .md-content ul li a:hover {
   }
 
   .lab-header__title .md-ellipsis {
-    font-family: var(--lab-font-display) !important;
-    font-variation-settings: 'SOFT' 0, 'WONK' 0;
+    font-family: 'Cinzel Decorative', var(--lab-font-display) !important;
     font-weight: 700 !important;
     font-style: normal;
     font-size: 1.3rem !important;
-    letter-spacing: -0.01em;
+    letter-spacing: 0.02em;
     line-height: 1.1;
     background: linear-gradient(135deg, #ffffff 30%, #e6cb8e 100%);
     -webkit-background-clip: text;
@@ -2704,12 +2703,12 @@ a:hover, .md-typeset a:hover, .md-main .md-content ul li a:hover {
   }
 
   .lab-header__tagline {
-    font-family: var(--lab-font-body) !important;
+    font-family: 'Cinzel', var(--lab-font-display) !important;
     font-style: normal;
-    font-weight: 500;
-    font-size: 0.58rem !important;
-    letter-spacing: 0.14em;
-    color: rgba(215, 181, 109, 0.78) !important;
+    font-weight: 400;
+    font-size: 0.6rem !important;
+    letter-spacing: 0.06em;
+    color: rgba(215, 181, 109, 0.85) !important;
     text-transform: uppercase !important;
     margin-top: 0.15rem;
   }
