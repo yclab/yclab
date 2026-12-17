@@ -16,7 +16,14 @@
       <a href="{{ nav.homepage.url | url }}" title="{{ config.site_name | e }}" class="md-header__button md-logo lab-header__logo" aria-label="{{ config.site_name }}" data-md-component="logo">
         <span class="lab-header__logo-motion">
           <span class="lab-header__logo-visual">
-            <img src="{{ logo_url }}" alt="{{ config.site_name | e }}" width="28" height="28" decoding="async" />
+            <img src="{{ logo_url }}" alt="{{ config.site_name | e }}" width="28" height="28" decoding="async" class="lab-logo-face lab-logo-face--front" />
+            <span class="lab-logo-slice" style="--z: 2.2px" aria-hidden="true"></span>
+            <span class="lab-logo-slice" style="--z: 1.3px" aria-hidden="true"></span>
+            <span class="lab-logo-slice" style="--z: 0.4px" aria-hidden="true"></span>
+            <span class="lab-logo-slice" style="--z: -0.4px" aria-hidden="true"></span>
+            <span class="lab-logo-slice" style="--z: -1.3px" aria-hidden="true"></span>
+            <span class="lab-logo-slice" style="--z: -2.2px" aria-hidden="true"></span>
+            <img src="{{ logo_url }}" alt="" width="28" height="28" decoding="async" class="lab-logo-face lab-logo-face--back" aria-hidden="true" />
           </span>
         </span>
       </a>
