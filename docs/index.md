@@ -23,6 +23,7 @@ hide:
     </div>
   </div>
   <div class="hero-overlay-content" aria-live="polite" aria-atomic="true">
+    <div class="hero-inst-eyebrow">The Hong Kong Polytechnic University <span>·</span> Dept. of Life Sciences</div>
     <div class="hero-kicker" data-hero-kicker>RNA Modification · Epigenomics</div>
     <h1 data-hero-title>Decoding RNA marks with molecular precision.</h1>
     <h3 data-hero-description>We develop chemical biology and sequencing strategies to map RNA modifications, structures, and protein-RNA interactions at quantitative resolution.</h3>
@@ -246,6 +247,29 @@ hide:
 </svg>
 </div>
 
+  <div class="lab-metrics-strip" aria-label="Lab overview metrics">
+    <div class="lab-metric-cell">
+      <div class="lab-metric-value">40</div>
+      <div class="lab-metric-label">Publications &amp; Preprints</div>
+      <div class="lab-metric-sub">Nature Biotech · Methods · Chem · Mol Cell</div>
+    </div>
+    <div class="lab-metric-cell">
+      <div class="lab-metric-value">6+</div>
+      <div class="lab-metric-label">Base-Resolution Assays</div>
+      <div class="lab-metric-sub">m⁶A-SAC · BID · UBS · Nm-Mut · CAM · SLOTH</div>
+    </div>
+    <div class="lab-metric-cell">
+      <div class="lab-metric-value">20+</div>
+      <div class="lab-metric-label">Open-Source Pipelines</div>
+      <div class="lab-metric-sub">github.com/yclab &amp; github.com/y9c</div>
+    </div>
+    <div class="lab-metric-cell">
+      <div class="lab-metric-value">PolyU</div>
+      <div class="lab-metric-label">Hong Kong · Est. 2025</div>
+      <div class="lab-metric-sub">Chemical Biology × Computation</div>
+    </div>
+  </div>
+
   <section class="section-intro">
     <p class="section-eyebrow">Research Focus</p>
     <h2>Technologies for Decoding Dynamic Biological Information</h2>
@@ -262,6 +286,11 @@ hide:
             <li><strong>m<sup>6</sup>A · Ψ · m<sup>5</sup>C</strong> RNA marks</li>
             <li><strong>Single-base</strong> quantitative maps</li>
           </ul>
+          <div class="card-method-pills">
+            <span class="method-pill">m6A-SAC-seq</span>
+            <span class="method-pill">BID-seq</span>
+            <span class="method-pill">UBS-seq</span>
+          </div>
         </div>
       </article>
       <article class="research-focus-card" id="cell-history">
@@ -274,6 +303,11 @@ hide:
             <li><strong>Cell histories</strong> from lineage recording</li>
             <li><strong>Computational phylogeny</strong> &amp; single-cell trees</li>
           </ul>
+          <div class="card-method-pills">
+            <span class="method-pill method-pill--gold">SLOTH</span>
+            <span class="method-pill method-pill--gold">SMALT</span>
+            <span class="method-pill method-pill--gold">Phylogeny</span>
+          </div>
         </div>
       </article>
       <article class="research-focus-card" id="ai-science">
@@ -286,6 +320,11 @@ hide:
             <li><strong>AI-guided</strong> protein &amp; RNA design</li>
             <li><strong>Engineered</strong> readers, writers &amp; tools</li>
           </ul>
+          <div class="card-method-pills">
+            <span class="method-pill method-pill--crimson">HieraPTM</span>
+            <span class="method-pill method-pill--crimson">Protein Design</span>
+            <span class="method-pill method-pill--crimson">RBP Probes</span>
+          </div>
         </div>
       </article>
     </div>
@@ -327,6 +366,66 @@ hide:
         <h3>Design</h3>
         <p>Feed measurements back into protein and RNA design for functional discovery.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="landmark-section">
+    <div class="landmark-header">
+      <div>
+        <p class="section-eyebrow">Selected Works</p>
+        <h2>Signature Methods &amp; Landmark Papers</h2>
+      </div>
+      <a class="landmark-all-link" href="publications/">All 40 publications &rarr;</a>
+    </div>
+    <div class="landmark-grid">
+      <article class="landmark-card">
+        <div class="landmark-card__top">
+          <span class="landmark-card__method">UBS-seq · 5-Methylcytosine</span>
+          <span class="landmark-card__venue">Nature Biotechnology · 2024</span>
+        </div>
+        <h3>Ultrafast bisulfite sequencing detection of 5-methylcytosine in DNA and RNA</h3>
+        <p>Dai, Q.<sup>‡</sup>, Ye, C.<sup>‡</sup>, Irkliyenko, I.<sup>‡</sup>, Wang, Y.<sup>‡</sup>, ..., He, C.<sup>*</sup> — Rapid, low-input bisulfite chemistry for quantitative m<sup>5</sup>C mapping.</p>
+        <div class="landmark-card__links">
+          <a href="publications/#2024">View citation</a>
+          <a href="https://github.com/yclab/m5C-UBSseq">Pipeline (GitHub)</a>
+        </div>
+      </article>
+      <article class="landmark-card">
+        <div class="landmark-card__top">
+          <span class="landmark-card__method">BID-seq · Pseudouridine (Ψ)</span>
+          <span class="landmark-card__venue">Nature Biotechnology · 2023</span>
+        </div>
+        <h3>Quantitative sequencing using BID-seq uncovers abundant pseudouridines in mammalian mRNA at base resolution</h3>
+        <p>Dai, Q., Zhang, L.-S., Sun, H.-L., Pajdzik, K., Yang, L., Ye, C., ..., He, C. — Bisulfite-induced deletion sequencing for stoichiometry-resolved Ψ maps.</p>
+        <div class="landmark-card__links">
+          <a href="publications/#2023">View citation</a>
+          <a href="https://github.com/yclab/pseudoU-BIDseq">Pipeline (GitHub)</a>
+        </div>
+      </article>
+      <article class="landmark-card">
+        <div class="landmark-card__top">
+          <span class="landmark-card__method">In Situ RT · RBP Footprinting</span>
+          <span class="landmark-card__venue">Nature Methods · 2024</span>
+        </div>
+        <h3>Profiling of RNA-binding protein binding sites by in situ reverse transcription-based sequencing</h3>
+        <p>Xiao, Y., Chen, Y.-M., Zou, Z., Ye, C., ..., He, C. — Direct transcriptome-wide mapping of protein-RNA interactions without crosslinking bias.</p>
+        <div class="landmark-card__links">
+          <a href="publications/#2024">View citation</a>
+          <a href="research/">Research context</a>
+        </div>
+      </article>
+      <article class="landmark-card">
+        <div class="landmark-card__top">
+          <span class="landmark-card__method">m6A-SAC-seq · N6-Methyladenosine</span>
+          <span class="landmark-card__venue">Nature Protocols · 2023</span>
+        </div>
+        <h3>m6A-SAC-seq for quantitative whole transcriptome m<sup>6</sup>A profiling</h3>
+        <p>Ge, R.<sup>‡</sup>, Ye, C.<sup>‡</sup>, Peng, Y., ..., Hu, L.<sup>*</sup>, He, C.<sup>*</sup> — Selective allyl chemical labeling and reverse-transcription signature for single-base m<sup>6</sup>A stoichiometry.</p>
+        <div class="landmark-card__links">
+          <a href="publications/#2023">View citation</a>
+          <a href="https://github.com/yclab/m6A-SACseq">Pipeline (GitHub)</a>
+        </div>
+      </article>
     </div>
   </section>
 

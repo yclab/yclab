@@ -196,46 +196,37 @@ function initLabPage() {
     else img.addEventListener('load', () => img.classList.add('loaded'));
   });
 
-  /* Subtle staggered scroll-reveal for cards and timeline items */
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const targets = document.querySelectorAll(
-      '.research-focus-card, .platform-card, .interest-card, .timeline-item, .team-member, .join-callout, .join-card, .resource-section, .news-list li'
-    );
-    if (targets.length && 'IntersectionObserver' in window) {
-      targets.forEach((el, idx) => {
-        if (el.classList.contains('is-visible')) return;
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.95) {
-          el.classList.add('lab-reveal', 'is-visible');
-          return;
-        }
-        el.classList.add('lab-reveal');
-        el.style.transitionDelay = `${(idx % 4) * 55}ms`;
-      });
+  /* Ensure all cards and timeline items are immediately visible (no opacity:0 trap) */
+  document.querySelectorAll(
+    '.research-focus-card, .platform-card, .interest-card, .timeline-item, .team-member, .join-callout, .join-card, .resource-section, .news-list li, .landmark-card'
+  ).forEach((el) => {
+    el.classList.remove('lab-reveal');
+    el.classList.add('is-visible');
+  });
 
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        });
-      }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
-
-      targets.forEach((el) => {
-        if (!el.classList.contains('is-visible')) observer.observe(el);
-      });
-    }
-
-    /* Staggered cascade entrance for Resources rows */
-    document.querySelectorAll('.resources-grid .resource-section').forEach((sec, sIdx) => {
-      sec.querySelectorAll('li').forEach((li, iIdx) => {
-        if (li.dataset.rowAnimInit) return;
-        li.dataset.rowAnimInit = '1';
-        li.style.animationDelay = `${sIdx * 60 + iIdx * 32}ms`;
-        li.classList.add('lab-row-anim');
-      });
+  /* Structure Resources rows into clean title+badge header and description */
+  document.querySelectorAll('.resources-grid .resource-section li').forEach((li) => {
+    if (li.dataset.rowStructured) return;
+    li.dataset.rowStructured = '1';
+    const sep = li.querySelector('.sep');
+    if (!sep) return;
+    const head = document.createElement('div');
+    head.className = 'resource-row-head';
+    const desc = document.createElement('div');
+    desc.className = 'resource-row-desc';
+    let passedSep = false;
+    Array.from(li.childNodes).forEach((node) => {
+      if (node === sep) {
+        passedSep = true;
+        return;
+      }
+      if (!passedSep) head.appendChild(node);
+      else desc.appendChild(node);
     });
-  }
+    li.textContent = '';
+    li.appendChild(head);
+    if (desc.textContent.trim()) li.appendChild(desc);
+  });
 
   /* Mouse-tracking molecular spotlight on cards */
   if (!window.matchMedia('(hover: none)').matches) {
@@ -253,22 +244,98 @@ function initLabPage() {
     });
   }
 
-  /* Publications year + lead-author + keyword filter toolbar */
+  /* Publications citation parser + year/lead/keyword filter toolbar */
   const pubH1 = document.getElementById('publications');
   if (pubH1 && !document.querySelector('.pub-filter-bar')) {
     const article = pubH1.closest('.md-typeset');
     const yearHeadings = article ? Array.from(article.querySelectorAll('h2')) : [];
     if (yearHeadings.length) {
+      function detectTopics(text) {
+        const topics = [];
+        if (/\bm6a\b|n6-methyladenosine|etam-seq|sac-seq|mettl3|ythdf2/i.test(text)) topics.push('m6A');
+        if (/pseudouridine|bid-seq|pus7|pum-seq/i.test(text)) topics.push('Ψ');
+        if (/5-methylcytosine|5mc|5hmc|5-hydroxymethylation|bisulfite|m3c|n3-methylcytidine|m1a|m7g|2'-o-methylation|nm-mut-seq|dihydrouridine|craci|dmn-seq/i.test(text)) topics.push('RNA/DNA Marks');
+        if (/lineage|phylogeny|barcoding|crispr\/cas9/i.test(text)) topics.push('Lineage');
+        if (/rbp|rna-binding|accessibility|structure|chromatin-associated/i.test(text)) topics.push('RBP & Structure');
+        if (/hieraptm|phosphosite|database|scrapdb|metabolomic/i.test(text)) topics.push('AI & Systems');
+        return topics.slice(0, 3);
+      }
+
+      function classifyVenue(venue) {
+        if (/^nature\b/i.test(venue)) return 'pub-venue-badge--nature';
+        if (/molecular cell|cell reports|cell research|embo|nucleic acids/i.test(venue)) return 'pub-venue-badge--cell';
+        if (/biorxiv/i.test(venue)) return 'pub-venue-badge--preprint';
+        return '';
+      }
+
+      function enhancePubItem(li) {
+        if (li.dataset.pubEnhanced) return;
+        li.dataset.pubEnhanced = '1';
+        const rawText = li.textContent || '';
+        const strongText = Array.from(li.querySelectorAll('strong')).map((s) => s.textContent).join(' ');
+        const isLead = strongText.includes('‡') || /^(\s*Ye,\s*C\.)/.test(rawText);
+        li.dataset.lead = isLead ? '1' : '0';
+        li.dataset.search = rawText.toLowerCase();
+
+        const em = li.querySelector('em');
+        const venue = em ? em.textContent.trim() : '';
+        const html = li.innerHTML;
+        const yearMatch = html.match(/\(([A-Za-z]*\s*\d{4})\)\.\s*([\s\S]*?)<em>/);
+        if (!yearMatch) return;
+
+        const pubDate = yearMatch[1].trim();
+        const titleHtml = yearMatch[2].trim().replace(/\.$/, '');
+        const authorsHtml = html.slice(0, yearMatch.index).trim().replace(/,\s*$/, '');
+        const afterEm = html.slice(html.indexOf('</em>') + 5).trim().replace(/^\s*/, '');
+
+        li.classList.add('pub-card');
+        const metaRow = document.createElement('div');
+        metaRow.className = 'pub-meta-row';
+
+        if (venue) {
+          const venueBadge = document.createElement('span');
+          venueBadge.className = `pub-venue-badge ${classifyVenue(venue)}`.trim();
+          venueBadge.textContent = venue;
+          metaRow.appendChild(venueBadge);
+        }
+
+        const dateBadge = document.createElement('span');
+        dateBadge.className = 'pub-date-badge';
+        dateBadge.textContent = afterEm ? `${pubDate} · ${afterEm.replace(/\.$/, '')}` : pubDate;
+        metaRow.appendChild(dateBadge);
+
+        if (isLead) {
+          const roleBadge = document.createElement('span');
+          roleBadge.className = 'pub-role-badge';
+          roleBadge.textContent = 'First / Co-first';
+          metaRow.appendChild(roleBadge);
+        }
+
+        detectTopics(rawText).forEach((topic) => {
+          const tag = document.createElement('span');
+          tag.className = 'pub-topic-tag';
+          tag.textContent = topic;
+          metaRow.appendChild(tag);
+        });
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'pub-title';
+        titleEl.innerHTML = titleHtml;
+
+        const authorsEl = document.createElement('div');
+        authorsEl.className = 'pub-authors';
+        authorsEl.innerHTML = authorsHtml;
+
+        li.innerHTML = '';
+        li.appendChild(metaRow);
+        li.appendChild(titleEl);
+        li.appendChild(authorsEl);
+      }
+
       const groups = yearHeadings.map((h2) => {
         const ul = h2.nextElementSibling && h2.nextElementSibling.tagName === 'UL' ? h2.nextElementSibling : null;
         const items = ul ? Array.from(ul.querySelectorAll(':scope > li')) : [];
-        items.forEach((li) => {
-          const strongText = Array.from(li.querySelectorAll('strong')).map((s) => s.textContent).join(' ');
-          const rawText = li.textContent || '';
-          const isLead = strongText.includes('‡') || /^(\s*Ye,\s*C\.)/.test(rawText);
-          li.dataset.lead = isLead ? '1' : '0';
-          li.dataset.search = rawText.toLowerCase();
-        });
+        items.forEach(enhancePubItem);
         const label = h2.textContent.trim();
         const bucket = ['2026', '2025', '2024', '2023'].includes(label) ? label : 'Earlier';
         return { h2, ul, items, label, bucket, count: items.length };
