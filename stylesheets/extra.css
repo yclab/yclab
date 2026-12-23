@@ -4294,3 +4294,43 @@ h1, h2, h3,
     transform: rotateX(8deg) rotateY(-18deg) !important;
   }
 }
+
+/* ============================================
+   HERO OVERLAY FIT FIX (PREVENT BUTTON CLIPPING)
+   ============================================ */
+.hero-carousel {
+  height: auto !important;
+  min-height: clamp(28rem, calc(100vh - 8.6rem), 35rem) !important;
+}
+
+.hero-overlay-content {
+  height: auto !important;
+  min-height: inherit;
+  padding: clamp(3.25rem, 6.5vh, 5rem) clamp(1.25rem, 5vw, 4rem) clamp(3.75rem, 7.5vh, 4.75rem) !important;
+}
+
+.carousel-dots {
+  bottom: 1rem !important;
+}
+
+@media (max-width: 76.1875em) {
+  .hero-carousel {
+    height: auto !important;
+    min-height: clamp(26rem, 58vh, 32rem) !important;
+  }
+  .hero-overlay-content {
+    min-height: inherit;
+    padding: clamp(3rem, 6vh, 4.5rem) 1.25rem 3.75rem !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-carousel {
+    height: auto !important;
+    min-height: 30rem !important;
+  }
+  .hero-overlay-content {
+    min-height: 30rem;
+    padding: 3rem 1.05rem 3.75rem !important;
+  }
+}
